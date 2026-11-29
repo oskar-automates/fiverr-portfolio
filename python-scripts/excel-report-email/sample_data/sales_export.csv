@@ -1,0 +1,1001 @@
+Order ID,Order Date,Region,Product,Category,Units,Unit Price,Discount,Status
+SO-10001,2026-10-05 07:15,East,Extended Warranty,Services,2,79.00,,Completed
+SO-10002,2026-10-05 07:29,East,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10003,2026-10-05 08:46,North,Wireless Mouse,Accessories,3,29.00,,Completed
+SO-10004,2026-10-05 08:59,North,Laptop Stand,Accessories,4,59.00,,Completed
+SO-10005,2026-10-05 09:15,north,Monitor Arm,Furniture,4,89.00,5%,Completed
+SO-10006,2026-10-05 09:24,South,Standing Desk,Furniture,2,499.00,,Completed
+SO-10007,2026-10-05 10:18,East,Laptop Stand,Accessories,2,59.00,15%,Completed
+SO-10008,2026-10-05 10:52,South,Standing Desk,Furniture,1,499.00,15%,Completed
+SO-10009,2026-10-05 14:07,North,USB-C Hub,Accessories,3,49.00,,Completed
+SO-10010,2026-10-05 16:27,North,Standing Desk,Furniture,1,499.00,,Completed
+SO-10011,2026-10-05 18:27,West,Standing Desk,Furniture,1,499.00,,Completed
+SO-10012,2026-10-05 18:34,East,Extended Warranty,Services,3,79.00,,Completed
+SO-10013,2026-10-05 19:27,West,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10014,2026-10-05 20:11,North,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10015,2026-10-05 20:14,South,Office Setup Service,Services,1,150.00,,Completed
+SO-10016,2026-10-05 21:06,North,Laptop Stand,Accessories,2,59.00,5%,Completed
+SO-10017,2026-10-05 21:19,West,USB-C Hub,Accessories,6,49.00,,Completed
+SO-10018,2026-10-05 21:23,West,Cloud Backup (1 year),Services,1,99.00,,Completed
+SO-10019,2026-10-06 10:08,North,Wireless Mouse,Accessories,8,29.00,5%,Completed
+SO-10020,2026-10-06 11:35,South,Ergonomic Chair,Furniture,2,249.00,,Cancelled
+SO-10021,2026-10-06 15:31,North,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10022,2026-10-06 16:38,North,Standing Desk,Furniture,2,499.00,15%,Completed
+SO-10023,2026-10-06 16:38,East,Extended Warranty,Services,1,79.00,15%,Completed
+SO-10024,2026-10-06 17:04,East,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10025,2026-10-06 17:06,East,Mechanical Keyboard,Accessories,2,119.00,15%,Completed
+SO-10026,2026-10-06 18:44,South,Mechanical Keyboard,Accessories,1,119.00,10%,Completed
+SO-10027,2026-10-06 19:36,North,Extended Warranty,Services,3,79.00,10%,Completed
+SO-10028,2026-10-06 19:51,South,Monitor Arm,Furniture,3,89.00,10%,Completed
+SO-10029,2026-10-07 07:00,North,Mechanical Keyboard,Accessories,2,119.00,5%,Completed
+SO-10030,2026-10-07 07:07,North,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10031,2026-10-07 08:32,East,Desk Lamp,Furniture,2,39.00,5%,Completed
+SO-10032,2026-10-07 09:37,West,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10033,2026-10-07 10:25,South,Laptop Stand,Accessories,4,59.00,,Completed
+SO-10034,2026-10-07 11:48,West,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10035,2026-10-07 11:56,West,USB-C Hub,Accessories,5,49.00,15%,Completed
+SO-10036,2026-10-07 12:54,West,Desk Lamp,Furniture,4,39.00,,Completed
+SO-10037,2026-10-07 13:44,North,Desk Lamp,Furniture,4,39.00,5%,Completed
+SO-10038,2026-10-07 15:48,South,Wireless Mouse,Accessories,4,29.00,20%,Completed
+SO-10039,2026-10-07 16:16,East,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10040,2026-10-07 16:39,West,Ergonomic Chair,Furniture,1,249.00,5%,Completed
+SO-10041,2026-10-07 18:25,South,Extended Warranty,Services,1,79.00,,Completed
+SO-10042,2026-10-07 18:50,East,Desk Lamp,Furniture,4,39.00,10%,Completed
+SO-10043,2026-10-07 20:30,North,Ergonomic Chair,Furniture,3,249.00,5%,Completed
+SO-10044,2026-10-07 21:04,South,Cloud Backup (1 year),Services,5,99.00,5%,Completed
+SO-10045,2026-10-08 07:24,East,Mechanical Keyboard,Accessories,2,119.00,10%,Completed
+SO-10046,2026-10-08 08:20,North,Desk Lamp,Furniture,5,39.00,10%,Completed
+SO-10047,2026-10-08 08:27,East,Extended Warranty,Services,3,79.00,,Completed
+SO-10048,2026-10-08 08:45,North,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10049,2026-10-08 09:03,South,Desk Lamp,Furniture,3,39.00,10%,Completed
+SO-10050,2026-10-08 10:12,South,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10051,2026-10-08 10:54,North,Noise-Cancelling Headset,Accessories,3,179.00,15%,Completed
+SO-10052,2026-10-08 12:17,West,Monitor Arm,Furniture,1,89.00,,Completed
+SO-10053,2026-10-08 12:17,West,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10054,2026-10-08 13:17,East,Extended Warranty,Services,3,79.00,,Completed
+SO-10055,2026-10-08 14:55,East,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10056,2026-10-08 15:00,West,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10057,2026-10-08 16:52,South,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10058,2026-10-08 18:09,North,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10059,2026-10-09 07:47,North,Desk Lamp,Furniture,5,39.00,,Cancelled
+SO-10060,2026-10-09 08:24,West,Mechanical Keyboard,Accessories,1,119.00,5%,Completed
+SO-10061,2026-10-09 09:16,East,Wireless Mouse,Accessories,4,29.00,5%,Completed
+SO-10062,2026-10-09 10:09,North,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10063,2026-10-09 10:37,North,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10064,2026-10-09 14:15,West,Noise-Cancelling Headset,Accessories,1,179.00,5%,Completed
+SO-10065,2026-10-09 15:01,East,Cloud Backup (1 year),Services,1,99.00,5%,Completed
+SO-10066,2026-10-09 15:09,North,Wireless Mouse,Accessories,1,29.00,10%,Completed
+SO-10067,2026-10-09 16:19,West,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10068,2026-10-09 17:17,West,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10069,2026-10-09 17:24,South,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10070,2026-10-09 19:02,South,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10071,2026-10-09 19:15,south,Laptop Stand,Accessories,4,59.00,,Refunded
+SO-10072,2026-10-09 19:17,South,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10073,2026-10-10 08:01,North,Laptop Stand,Accessories,1,59.00,5%,Completed
+SO-10074,2026-10-10 08:54,South,Monitor Arm,Furniture,4,89.00,10%,Completed
+SO-10075,2026-10-10 09:04,West,Wireless Mouse,Accessories,7,29.00,5%,Completed
+SO-10076,2026-10-10 11:32,South,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10077,2026-10-10 11:44,East,Cloud Backup (1 year),Services,2,99.00,,Completed
+SO-10078,2026-10-10 11:53,West,USB-C Hub,Accessories,2,49.00,,Completed
+SO-10079,2026-10-10 12:13,South,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10080,2026-10-10 12:15,North,Desk Lamp,Furniture,4,39.00,,Completed
+SO-10081,2026-10-10 12:29,East,Wireless Mouse,Accessories,3,29.00,5%,Completed
+SO-10082,2026-10-10 12:38,North,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10083,2026-10-10 13:31,North,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10084,2026-10-10 15:08,West,Desk Lamp,Furniture,6,39.00,15%,Completed
+SO-10085,2026-10-10 15:21,South,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10086,2026-10-10 15:26,East,Monitor Arm,Furniture,1,89.00,5%,Completed
+SO-10087,2026-10-10 15:34,East,Desk Lamp,Furniture,4,39.00,,Refunded
+SO-10088,2026-10-10 16:42,North,Noise-Cancelling Headset,Accessories,1,179.00,5%,Completed
+SO-10089,2026-10-10 16:56,East,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10090,2026-10-10 17:23,South,Wireless Mouse,Accessories,4,29.00,,Completed
+SO-10091,2026-10-10 17:39,West,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10092,2026-10-10 19:35,South,USB-C Hub,Accessories,2,49.00,15%,Completed
+SO-10093,2026-10-10 19:52,North,USB-C Hub,Accessories,2,49.00,,Completed
+SO-10094,2026-10-10 20:16,North,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10095,2026-10-10 20:47,North,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10096,2026-10-10 21:21,East,USB-C Hub,Accessories,3,49.00,,Completed
+SO-10097,2026-10-11 08:17,West,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10098,2026-10-11 08:29,South,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10099,2026-10-11 08:55,North,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10100,2026-10-11 09:04,West,Standing Desk,Furniture,2,499.00,,Completed
+SO-10101,2026-10-11 13:24,East,Cloud Backup (1 year),Services,5,99.00,,Completed
+SO-10102,2026-10-11 14:06,East,Cloud Backup (1 year),Services,4,99.00,,Cancelled
+SO-10103,2026-10-11 14:28,North,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10104,2026-10-11 14:30,East,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10105,2026-10-11 15:29,North,Mechanical Keyboard,Accessories,4,119.00,5%,Completed
+SO-10106,2026-10-11 15:38,North,Desk Lamp,Furniture,2,39.00,,Completed
+SO-10107,2026-10-11 16:14,South,Noise-Cancelling Headset,Accessories,2,179.00,10%,Refunded
+SO-10108,2026-10-11 17:15,East,Ergonomic Chair,Furniture,3,249.00,10%,Completed
+SO-10109,2026-10-11 17:33,West,Standing Desk,Furniture,1,499.00,15%,Completed
+SO-10110,2026-10-11 17:52,North,Desk Lamp,Furniture,4,39.00,,Completed
+SO-10111,2026-10-11 17:54,West,Wireless Mouse,Accessories,8,29.00,10%,Completed
+SO-10112,2026-10-11 20:06,North,Desk Lamp,Furniture,4,39.00,,Completed
+SO-10113,2026-10-11 20:26,north,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10114,2026-10-11 21:04,West,Wireless Mouse,Accessories,1,29.00,5%,Completed
+SO-10115,2026-10-12 07:16,North,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10116,2026-10-12 08:42,South,USB-C Hub,Accessories,6,49.00,,Completed
+SO-10117,2026-10-12 08:47,South,Wireless Mouse,Accessories,3,29.00,,Completed
+SO-10118,2026-10-12 10:40,South,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10119,2026-10-12 11:05,North,Noise-Cancelling Headset,Accessories,1,179.00,10%,Completed
+SO-10120,2026-10-12 11:29,North,Wireless Mouse,Accessories,2,29.00,5%,Cancelled
+SO-10121,2026-10-12 11:31,North,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10122,2026-10-12 11:34,South,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10123,2026-10-12 12:14,West,Standing Desk,Furniture,2,499.00,10%,Completed
+SO-10124,2026-10-12 12:50,North,Ergonomic Chair,Furniture,1,249.00,10%,Completed
+SO-10125,2026-10-12 12:59,South,Desk Lamp,Furniture,4,39.00,,Completed
+SO-10126,2026-10-12 13:01,North,Wireless Mouse,Accessories,7,29.00,,Completed
+SO-10127,2026-10-12 13:23,South,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10128,2026-10-12 13:32,North,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10129,2026-10-12 13:54,South,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10130,2026-10-12 14:54,East,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10131,2026-10-12 15:41,West,Monitor Arm,Furniture,3,89.00,10%,Completed
+SO-10132,2026-10-12 16:38,South,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10133,2026-10-12 20:05,North,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10134,2026-10-13 08:18,North,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10135,2026-10-13 09:24,North,Wireless Mouse,Accessories,6,29.00,,Completed
+SO-10136,2026-10-13 09:50,West,Wireless Mouse,Accessories,5,29.00,10%,Completed
+SO-10137,2026-10-13 10:50,South,Wireless Mouse,Accessories,8,29.00,10%,Completed
+SO-10138,2026-10-13 11:13,East,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10139,2026-10-13 11:22,North,Office Setup Service,Services,1,150.00,,Completed
+SO-10140,2026-10-13 11:51,West,Noise-Cancelling Headset,Accessories,3,179.00,15%,Cancelled
+SO-10141,2026-10-13 12:59,North,USB-C Hub,Accessories,6,49.00,10%,Completed
+SO-10142,2026-10-13 16:26,East,Monitor Arm,Furniture,3,89.00,,Completed
+SO-10143,2026-10-13 17:44,East,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10144,2026-10-13 19:08,East,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10145,2026-10-13 19:36,West,Monitor Arm,Furniture,2,89.00,10%,Completed
+SO-10146,2026-10-13 20:16,South,Standing Desk,Furniture,1,499.00,5%,Completed
+SO-10147,2026-10-13 20:28,West,Cloud Backup (1 year),Services,4,99.00,,Completed
+SO-10148,2026-10-13 20:43,West,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10149,2026-10-14 07:08,East,Laptop Stand,Accessories,4,59.00,,Completed
+SO-10150,2026-10-14 08:03,East,Desk Lamp,Furniture,1,39.00,,Completed
+SO-10151,2026-10-14 08:43,North,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10152,2026-10-14 09:02,South,Mechanical Keyboard,Accessories,4,119.00,20%,Completed
+SO-10153,2026-10-14 09:28,South,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10154,2026-10-14 10:21,North,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10155,2026-10-14 12:06,East,Ergonomic Chair,Furniture,3,249.00,5%,Completed
+SO-10156,2026-10-14 12:23,North,Wireless Mouse,Accessories,3,29.00,,Completed
+SO-10157,2026-10-14 12:46,East,Extended Warranty,Services,1,79.00,,Completed
+SO-10158,2026-10-14 13:55,North,USB-C Hub,Accessories,2,49.00,10%,Completed
+SO-10159,2026-10-14 15:35,North,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10160,2026-10-14 16:19,South,USB-C Hub,Accessories,3,49.00,,Completed
+SO-10161,2026-10-14 16:19,East,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10162,2026-10-14 17:00,South,Cloud Backup (1 year),Services,5,99.00,,Completed
+SO-10163,2026-10-14 17:46,South,Desk Lamp,Furniture,6,39.00,10%,Completed
+SO-10164,2026-10-14 17:48,East,Laptop Stand,Accessories,1,59.00,15%,Completed
+SO-10165,2026-10-14 18:05,North,Wireless Mouse,Accessories,8,29.00,20%,Completed
+SO-10166,2026-10-14 19:25,South,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10167,2026-10-14 19:28,South,Standing Desk,Furniture,2,499.00,,Completed
+SO-10168,2026-10-14 20:05,East,Desk Lamp,Furniture,2,39.00,5%,Completed
+SO-10169,2026-10-14 21:53,West,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10170,2026-10-15 08:15,South,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10171,2026-10-15 10:07,North,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10172,2026-10-15 11:00,East,USB-C Hub,Accessories,1,49.00,15%,Completed
+SO-10173,2026-10-15 11:07,West,Mechanical Keyboard,Accessories,4,119.00,10%,Completed
+SO-10174,2026-10-15 12:28,West,Standing Desk,Furniture,2,499.00,,Cancelled
+SO-10175,2026-10-15 15:28,North,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10176,2026-10-15 16:19,East,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10177,2026-10-15 16:40,West,Standing Desk,Furniture,2,499.00,,Completed
+SO-10178,2026-10-15 17:27,South,Wireless Mouse,Accessories,2,29.00,,Completed
+SO-10179,2026-10-15 18:06,South,Desk Lamp,Furniture,2,39.00,5%,Completed
+SO-10180,2026-10-15 18:28,South,Cloud Backup (1 year),Services,4,99.00,5%,Completed
+SO-10181,2026-10-15 19:18,South,Noise-Cancelling Headset,Accessories,1,179.00,10%,Completed
+SO-10182,2026-10-15 21:35,East,Ergonomic Chair,Furniture,1,249.00,20%,Completed
+SO-10183,2026-10-16 07:02,East,Standing Desk,Furniture,2,499.00,,Completed
+SO-10184,2026-10-16 07:38,South,Monitor Arm,Furniture,4,89.00,10%,Completed
+SO-10185,2026-10-16 08:28,West ,Wireless Mouse,Accessories,5,29.00,,Cancelled
+SO-10186,2026-10-16 09:04,East,Ergonomic Chair,Furniture,3,249.00,,Refunded
+SO-10187,2026-10-16 09:20,South,Office Setup Service,Services,1,150.00,20%,Completed
+SO-10188,2026-10-16 09:23,South,Mechanical Keyboard,Accessories,3,119.00,5%,Completed
+SO-10189,2026-10-16 09:38,North,Mechanical Keyboard,Accessories,2,119.00,5%,Completed
+SO-10190,2026-10-16 09:48,North,Laptop Stand,Accessories,4,59.00,,Completed
+SO-10191,2026-10-16 11:29,South,Wireless Mouse,Accessories,2,29.00,10%,Completed
+SO-10192,2026-10-16 12:01,North,Mechanical Keyboard,Accessories,4,119.00,,Refunded
+SO-10193,2026-10-16 12:25,North,Desk Lamp,Furniture,1,39.00,5%,Completed
+SO-10194,2026-10-16 13:17,South,Standing Desk,Furniture,1,499.00,10%,Completed
+SO-10195,2026-10-16 14:43,East,Cloud Backup (1 year),Services,5,99.00,,Cancelled
+SO-10196,2026-10-16 15:01,East,USB-C Hub,Accessories,3,49.00,,Completed
+SO-10197,2026-10-16 15:21,South,Laptop Stand,Accessories,4,59.00,10%,Completed
+SO-10198,2026-10-16 19:32,South,Wireless Mouse,Accessories,7,29.00,20%,Completed
+SO-10199,2026-10-16 20:09,East,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10200,2026-10-16 20:32,East,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10201,2026-10-16 21:05,South,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10202,2026-10-17 08:40,West,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10203,2026-10-17 10:20,South,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10204,2026-10-17 12:12,South,Noise-Cancelling Headset,Accessories,2,179.00,10%,Completed
+SO-10205,2026-10-17 12:34,East,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10206,2026-10-17 13:08,West,USB-C Hub,Accessories,4,49.00,5%,Completed
+SO-10207,2026-10-17 13:19,East,Wireless Mouse,Accessories,7,29.00,,Completed
+SO-10208,2026-10-17 17:21,North,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10209,2026-10-17 17:37,East ,Wireless Mouse,Accessories,7,29.00,20%,Completed
+SO-10210,2026-10-17 18:34,East,Mechanical Keyboard,Accessories,4,119.00,5%,Completed
+SO-10211,2026-10-17 18:55,North,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10212,2026-10-17 18:59,North,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10213,2026-10-17 19:49,North,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10214,2026-10-17 20:20,East,USB-C Hub,Accessories,3,49.00,10%,Completed
+SO-10215,2026-10-18 08:33,North,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10216,2026-10-18 09:07,north,USB-C Hub,Accessories,2,49.00,,Completed
+SO-10217,2026-10-18 09:50,North,Cloud Backup (1 year),Services,2,99.00,20%,Completed
+SO-10218,2026-10-18 11:58,North,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10219,2026-10-18 13:39,South,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10220,2026-10-18 14:51,West,Desk Lamp,Furniture,4,39.00,15%,Completed
+SO-10221,2026-10-18 15:17,East,Noise-Cancelling Headset,Accessories,3,179.00,20%,Completed
+SO-10222,2026-10-18 15:23,North,Ergonomic Chair,Furniture,2,249.00,10%,Cancelled
+SO-10223,2026-10-18 15:46,South,Office Setup Service,Services,1,150.00,,Completed
+SO-10224,2026-10-18 16:04,South,Ergonomic Chair,Furniture,2,249.00,5%,Completed
+SO-10225,2026-10-18 16:38,North,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10226,2026-10-18 16:39,East,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10227,2026-10-18 16:43,North,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10228,2026-10-18 17:43,East,Wireless Mouse,Accessories,7,29.00,,Completed
+SO-10229,2026-10-18 19:35,North,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10230,2026-10-18 20:01,West,Ergonomic Chair,Furniture,2,249.00,5%,Completed
+SO-10231,2026-10-18 20:29,North,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10232,2026-10-18 21:57,West,Desk Lamp,Furniture,3,39.00,,Completed
+SO-10233,2026-10-19 08:17,East,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10234,2026-10-19 08:40,South,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10235,2026-10-19 09:19,South,Standing Desk,Furniture,2,499.00,10%,Completed
+SO-10236,2026-10-19 09:48,East,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10237,2026-10-19 11:26,North,Cloud Backup (1 year),Services,2,99.00,,Completed
+SO-10238,2026-10-19 11:28,North,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10239,2026-10-19 11:41,North,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10240,2026-10-19 12:42,North,Cloud Backup (1 year),Services,3,99.00,5%,Completed
+SO-10241,2026-10-19 15:03,North,Cloud Backup (1 year),Services,1,99.00,,Completed
+SO-10242,2026-10-19 15:47,North,Extended Warranty,Services,1,79.00,,Completed
+SO-10243,2026-10-19 18:08,East,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10244,2026-10-19 18:13,East,Monitor Arm,Furniture,1,89.00,,Completed
+SO-10245,2026-10-19 19:48,North,Monitor Arm,Furniture,3,89.00,,Completed
+SO-10246,2026-10-19 19:57,North,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10247,2026-10-20 07:16,South,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10248,2026-10-20 07:17,East ,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10249,2026-10-20 11:13,North,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10250,2026-10-20 11:35,West,Desk Lamp,Furniture,3,39.00,5%,Completed
+SO-10251,2026-10-20 12:44,South,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10252,2026-10-20 12:54,North,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10253,2026-10-20 13:05,North,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10254,2026-10-20 13:36,South,Office Setup Service,Services,1,150.00,,Completed
+SO-10255,2026-10-20 14:09,West,Wireless Mouse,Accessories,8,29.00,5%,Completed
+SO-10256,2026-10-20 14:20,South,Monitor Arm,Furniture,4,89.00,15%,Completed
+SO-10257,2026-10-20 14:58,East,Wireless Mouse,Accessories,5,29.00,,Completed
+SO-10258,2026-10-20 15:20,South,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10259,2026-10-20 15:29,East,Mechanical Keyboard,Accessories,4,119.00,5%,Completed
+SO-10260,2026-10-20 17:14,South,Standing Desk,Furniture,1,499.00,5%,Completed
+SO-10261,2026-10-20 17:42,North,Wireless Mouse,Accessories,4,29.00,,Completed
+SO-10262,2026-10-20 17:49,West,Wireless Mouse,Accessories,4,29.00,,Completed
+SO-10263,2026-10-20 18:07,East,Laptop Stand,Accessories,5,59.00,5%,Completed
+SO-10264,2026-10-20 19:30,east,Extended Warranty,Services,1,79.00,,Completed
+SO-10265,2026-10-20 19:41,East,Extended Warranty,Services,2,79.00,,Completed
+SO-10266,2026-10-20 19:52,South,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10267,2026-10-20 20:32,North,Wireless Mouse,Accessories,3,29.00,5%,Completed
+SO-10268,2026-10-20 21:56,East,Wireless Mouse,Accessories,1,29.00,10%,Completed
+SO-10269,2026-10-21 08:58,North,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10270,2026-10-21 12:18,West,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10271,2026-10-21 12:35,East,USB-C Hub,Accessories,3,49.00,10%,Completed
+SO-10272,2026-10-21 13:17,South,Noise-Cancelling Headset,Accessories,3,179.00,,Refunded
+SO-10273,2026-10-21 13:52,East,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10274,2026-10-21 15:52,East,Laptop Stand,Accessories,2,59.00,20%,Completed
+SO-10275,2026-10-21 17:05,East,Desk Lamp,Furniture,3,39.00,10%,Completed
+SO-10276,2026-10-21 19:27,North,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10277,2026-10-22 07:00,West,Laptop Stand,Accessories,4,59.00,5%,Completed
+SO-10278,2026-10-22 07:36,east,Office Setup Service,Services,1,150.00,,Completed
+SO-10279,2026-10-22 09:08,North,Desk Lamp,Furniture,2,39.00,,Completed
+SO-10280,2026-10-22 09:26,South,Laptop Stand,Accessories,4,59.00,10%,Completed
+SO-10281,2026-10-22 10:44,West,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10282,2026-10-22 12:30,West,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10283,2026-10-22 12:46,East,Monitor Arm,Furniture,4,89.00,10%,Completed
+SO-10284,2026-10-22 13:05,East,Laptop Stand,Accessories,3,59.00,,Refunded
+SO-10285,2026-10-22 13:09,North,Desk Lamp,Furniture,2,39.00,10%,Completed
+SO-10286,2026-10-22 13:11,East,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10287,2026-10-22 13:49,West,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10288,2026-10-22 14:06,East,Noise-Cancelling Headset,Accessories,2,179.00,15%,Completed
+SO-10289,2026-10-22 15:08,north,Laptop Stand,Accessories,1,59.00,20%,Completed
+SO-10290,2026-10-22 15:31,South,Standing Desk,Furniture,2,499.00,10%,Completed
+SO-10291,2026-10-22 17:05,North,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10292,2026-10-22 19:04,West,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10293,2026-10-22 20:07,North,Noise-Cancelling Headset,Accessories,3,179.00,5%,Completed
+SO-10294,2026-10-22 20:27,North,Wireless Mouse,Accessories,3,29.00,20%,Completed
+SO-10295,2026-10-23 07:28,East ,USB-C Hub,Accessories,6,49.00,,Completed
+SO-10296,2026-10-23 07:55,East,Noise-Cancelling Headset,Accessories,2,179.00,5%,Completed
+SO-10297,2026-10-23 09:23,South,Desk Lamp,Furniture,4,39.00,,Completed
+SO-10298,2026-10-23 09:35,East,Monitor Arm,Furniture,2,89.00,10%,Completed
+SO-10299,2026-10-23 10:26,North,Desk Lamp,Furniture,6,39.00,15%,Completed
+SO-10300,2026-10-23 10:28,South,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10301,2026-10-23 10:48,North,Office Setup Service,Services,1,150.00,,Completed
+SO-10302,2026-10-23 11:38,South,Wireless Mouse,Accessories,5,29.00,,Completed
+SO-10303,2026-10-23 11:52,West,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10304,2026-10-23 12:36,East,USB-C Hub,Accessories,3,49.00,10%,Refunded
+SO-10305,2026-10-23 13:06,South,Standing Desk,Furniture,2,499.00,10%,Completed
+SO-10306,2026-10-23 13:39,North,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10307,2026-10-23 13:49,East,Desk Lamp,Furniture,4,39.00,,Completed
+SO-10308,2026-10-23 13:57,West,Extended Warranty,Services,1,79.00,,Completed
+SO-10309,2026-10-23 14:03,East,USB-C Hub,Accessories,4,49.00,5%,Completed
+SO-10310,2026-10-23 15:26,East,Standing Desk,Furniture,2,499.00,,Completed
+SO-10311,2026-10-23 15:41,East,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10312,2026-10-23 16:06,South,Cloud Backup (1 year),Services,5,99.00,,Completed
+SO-10313,2026-10-23 17:27,North,Monitor Arm,Furniture,2,89.00,10%,Completed
+SO-10314,2026-10-23 18:17,East,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10315,2026-10-23 18:58,West,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10316,2026-10-23 19:53,West,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10317,2026-10-23 21:00,West,Extended Warranty,Services,3,79.00,,Completed
+SO-10318,2026-10-23 21:10,West,Mechanical Keyboard,Accessories,4,119.00,5%,Completed
+SO-10319,2026-10-23 21:43,North,Noise-Cancelling Headset,Accessories,2,179.00,15%,Refunded
+SO-10320,2026-10-23 21:57,East,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10321,2026-10-24 07:25,North,Desk Lamp,Furniture,1,39.00,,Completed
+SO-10322,2026-10-24 08:22,East,Cloud Backup (1 year),Services,2,99.00,,Completed
+SO-10323,2026-10-24 08:52,West,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10324,2026-10-24 09:00,West,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10325,2026-10-24 09:45,South,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10326,2026-10-24 09:51,North,Wireless Mouse,Accessories,7,29.00,,Completed
+SO-10327,2026-10-24 10:19,West,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10328,2026-10-24 12:10,North,USB-C Hub,Accessories,6,49.00,5%,Cancelled
+SO-10329,2026-10-24 13:31,East,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10330,2026-10-24 13:51,North,Cloud Backup (1 year),Services,5,99.00,,Completed
+SO-10331,2026-10-24 15:27,West,Wireless Mouse,Accessories,6,29.00,,Completed
+SO-10332,2026-10-24 17:35,North,Monitor Arm,Furniture,3,89.00,15%,Completed
+SO-10333,2026-10-24 17:47,North,Wireless Mouse,Accessories,3,29.00,,Completed
+SO-10334,2026-10-24 19:07,East,Standing Desk,Furniture,1,499.00,,Completed
+SO-10335,2026-10-24 19:19,East,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10336,2026-10-24 19:49,South,Wireless Mouse,Accessories,5,29.00,10%,Completed
+SO-10337,2026-10-24 21:17,East ,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10338,2026-10-25 07:29,South,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10339,2026-10-25 08:25,North,Wireless Mouse,Accessories,6,29.00,,Completed
+SO-10340,2026-10-25 08:50,North,Wireless Mouse,Accessories,4,29.00,,Completed
+SO-10341,2026-10-25 08:57,North,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10342,2026-10-25 10:33,South,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10343,2026-10-25 10:48,East,Desk Lamp,Furniture,1,39.00,,Completed
+SO-10344,2026-10-25 13:43,South,Cloud Backup (1 year),Services,2,99.00,10%,Completed
+SO-10345,2026-10-25 13:50,West,Wireless Mouse,Accessories,5,29.00,10%,Completed
+SO-10346,2026-10-25 14:39,south,Standing Desk,Furniture,1,499.00,,Completed
+SO-10347,2026-10-25 17:03,South,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10348,2026-10-25 17:08,North,Laptop Stand,Accessories,3,59.00,10%,Completed
+SO-10349,2026-10-25 17:48,West ,Desk Lamp,Furniture,3,39.00,,Completed
+SO-10350,2026-10-25 18:07,South,Standing Desk,Furniture,1,499.00,15%,Completed
+SO-10351,2026-10-25 18:26,West,Wireless Mouse,Accessories,2,29.00,,Completed
+SO-10352,2026-10-25 20:08,East,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10353,2026-10-25 20:42,North,Cloud Backup (1 year),Services,2,99.00,5%,Completed
+SO-10354,2026-10-25 21:02,North,Cloud Backup (1 year),Services,2,99.00,15%,Completed
+SO-10355,2026-10-26 07:25,West,USB-C Hub,Accessories,3,49.00,,Completed
+SO-10356,2026-10-26 08:21,South,Monitor Arm,Furniture,1,89.00,,Refunded
+SO-10357,2026-10-26 09:44,West,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10358,2026-10-26 09:59,West,USB-C Hub,Accessories,1,49.00,,Completed
+SO-10359,2026-10-26 10:38,east,Monitor Arm,Furniture,2,89.00,10%,Completed
+SO-10360,2026-10-26 12:22,West,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10361,2026-10-26 14:56,North,Monitor Arm,Furniture,3,89.00,,Completed
+SO-10362,2026-10-26 19:18,West,Office Setup Service,Services,1,150.00,,Completed
+SO-10363,2026-10-26 19:25,East,Wireless Mouse,Accessories,7,29.00,,Completed
+SO-10364,2026-10-26 19:57,West,Standing Desk,Furniture,1,499.00,,Cancelled
+SO-10365,2026-10-26 21:29,East,Office Setup Service,Services,1,150.00,,Completed
+SO-10366,2026-10-26 21:36,North,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10367,2026-10-27 07:00,West,Laptop Stand,Accessories,4,59.00,,Completed
+SO-10368,2026-10-27 07:25,East,Office Setup Service,Services,1,150.00,,Completed
+SO-10369,2026-10-27 07:30,West,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10370,2026-10-27 08:00,West,Ergonomic Chair,Furniture,1,249.00,10%,Completed
+SO-10371,2026-10-27 08:45,South,Desk Lamp,Furniture,6,39.00,,Completed
+SO-10372,2026-10-27 09:06,North,Desk Lamp,Furniture,6,39.00,,Refunded
+SO-10373,2026-10-27 09:12,West,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10374,2026-10-27 10:26,East,Laptop Stand,Accessories,3,59.00,5%,Completed
+SO-10375,2026-10-27 10:46,South,Standing Desk,Furniture,1,499.00,,Completed
+SO-10376,2026-10-27 11:36,East,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10377,2026-10-27 14:08,East,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10378,2026-10-27 15:20,East,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10379,2026-10-27 15:22,east,USB-C Hub,Accessories,3,49.00,,Completed
+SO-10380,2026-10-27 16:54,South,Extended Warranty,Services,1,79.00,,Completed
+SO-10381,2026-10-27 17:57,North,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10382,2026-10-27 18:00,West,Extended Warranty,Services,3,79.00,,Completed
+SO-10383,2026-10-27 18:04,West,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10384,2026-10-27 18:17,West,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10385,2026-10-27 18:27,West,Noise-Cancelling Headset,Accessories,1,179.00,5%,Completed
+SO-10386,2026-10-27 19:05,East,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10387,2026-10-27 19:12,South,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10388,2026-10-27 20:03,South,Desk Lamp,Furniture,6,39.00,,Completed
+SO-10389,2026-10-27 20:38,West,Desk Lamp,Furniture,1,39.00,,Completed
+SO-10390,2026-10-27 21:26,South,Wireless Mouse,Accessories,2,29.00,10%,Completed
+SO-10391,2026-10-27 21:51,SOUTH,Office Setup Service,Services,1,150.00,10%,Completed
+SO-10392,2026-10-28 07:24,West,Standing Desk,Furniture,1,499.00,10%,Completed
+SO-10393,2026-10-28 07:32,East,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10394,2026-10-28 07:45,East,Office Setup Service,Services,1,150.00,20%,Completed
+SO-10395,2026-10-28 08:32,North,Laptop Stand,Accessories,5,59.00,20%,Completed
+SO-10396,2026-10-28 08:50,North,Ergonomic Chair,Furniture,2,249.00,10%,Cancelled
+SO-10397,2026-10-28 09:06,East,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10398,2026-10-28 09:40,North,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10399,2026-10-28 10:58,North,Monitor Arm,Furniture,1,89.00,,Completed
+SO-10400,2026-10-28 11:17,West,Office Setup Service,Services,1,150.00,,Cancelled
+SO-10401,2026-10-28 11:37,West,Desk Lamp,Furniture,6,39.00,,Completed
+SO-10402,2026-10-28 11:43,North,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10403,2026-10-28 13:57,South,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10404,2026-10-28 14:17,West,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10405,2026-10-28 14:34,South,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10406,2026-10-28 15:33,East,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10407,2026-10-28 16:14,West,Standing Desk,Furniture,2,499.00,,Completed
+SO-10408,2026-10-28 18:15,South,Standing Desk,Furniture,2,499.00,,Completed
+SO-10409,2026-10-28 18:26,North,Desk Lamp,Furniture,2,39.00,5%,Completed
+SO-10410,2026-10-28 18:32,West,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10411,2026-10-28 19:12,West,Monitor Arm,Furniture,1,89.00,,Completed
+SO-10412,2026-10-28 19:53,north,Wireless Mouse,Accessories,4,29.00,,Completed
+SO-10413,2026-10-28 21:26,East,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10414,2026-10-28 21:28,North,Extended Warranty,Services,2,79.00,10%,Completed
+SO-10415,2026-10-29 07:06,West,Noise-Cancelling Headset,Accessories,2,179.00,10%,Completed
+SO-10416,2026-10-29 08:26,East,Monitor Arm,Furniture,1,89.00,15%,Completed
+SO-10417,2026-10-29 09:23,South,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10418,2026-10-29 13:02,North,Wireless Mouse,Accessories,5,29.00,10%,Completed
+SO-10419,2026-10-29 13:07,South,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10420,2026-10-29 13:27,South ,Extended Warranty,Services,1,79.00,5%,Completed
+SO-10421,2026-10-29 13:29,South,Desk Lamp,Furniture,4,39.00,5%,Completed
+SO-10422,2026-10-29 14:20,East,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10423,2026-10-29 15:25,North ,USB-C Hub,Accessories,3,49.00,,Completed
+SO-10424,2026-10-29 16:56,South,Desk Lamp,Furniture,6,39.00,,Completed
+SO-10425,2026-10-29 17:08,North,Desk Lamp,Furniture,4,39.00,5%,Completed
+SO-10426,2026-10-29 18:01,East,Wireless Mouse,Accessories,7,29.00,,Completed
+SO-10427,2026-10-29 18:05,South,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10428,2026-10-29 19:37,North,Monitor Arm,Furniture,4,89.00,15%,Completed
+SO-10429,2026-10-29 19:52,East,Desk Lamp,Furniture,1,39.00,,Completed
+SO-10430,2026-10-29 20:07,South,Desk Lamp,Furniture,6,39.00,,Completed
+SO-10431,2026-10-30 08:46,West,Laptop Stand,Accessories,4,59.00,20%,Completed
+SO-10432,2026-10-30 10:53,West,Extended Warranty,Services,2,79.00,,Completed
+SO-10433,2026-10-30 12:54,South,Desk Lamp,Furniture,6,39.00,5%,Completed
+SO-10434,2026-10-30 13:37,South,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10435,2026-10-30 14:02,South,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10436,2026-10-30 14:05,South,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10437,2026-10-30 15:50,North,Noise-Cancelling Headset,Accessories,3,179.00,10%,Completed
+SO-10438,2026-10-30 17:48,North,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10439,2026-10-30 19:22,East,Monitor Arm,Furniture,3,89.00,5%,Completed
+SO-10440,2026-10-30 19:36,East,Laptop Stand,Accessories,4,59.00,,Cancelled
+SO-10441,2026-10-30 20:30,West,Office Setup Service,Services,1,150.00,,Completed
+SO-10442,2026-10-31 08:06,west,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10443,2026-10-31 08:31,South,Wireless Mouse,Accessories,3,29.00,,Completed
+SO-10444,2026-10-31 09:38,North,Noise-Cancelling Headset,Accessories,2,179.00,5%,Completed
+SO-10445,2026-10-31 10:17,South,USB-C Hub,Accessories,6,49.00,,Completed
+SO-10446,2026-10-31 11:31,East,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10447,2026-10-31 13:09,East,Office Setup Service,Services,1,150.00,,Completed
+SO-10448,2026-10-31 14:51,West,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10449,2026-10-31 15:17,East,USB-C Hub,Accessories,1,49.00,,Completed
+SO-10450,2026-10-31 15:34,North,USB-C Hub,Accessories,5,49.00,15%,Cancelled
+SO-10451,2026-10-31 15:38,South,Wireless Mouse,Accessories,3,29.00,,Completed
+SO-10452,2026-10-31 15:40,West,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10453,2026-10-31 17:05,North,USB-C Hub,Accessories,1,49.00,20%,Completed
+SO-10454,2026-10-31 17:26,North,Monitor Arm,Furniture,3,89.00,,Completed
+SO-10455,2026-10-31 17:29,South,Extended Warranty,Services,1,79.00,10%,Completed
+SO-10456,2026-10-31 17:47,North,Monitor Arm,Furniture,1,89.00,,Completed
+SO-10457,2026-10-31 18:57,North,USB-C Hub,Accessories,2,49.00,10%,Completed
+SO-10458,2026-10-31 20:43,East,USB-C Hub,Accessories,6,49.00,,Completed
+SO-10459,2026-10-31 21:08,South,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10460,2026-10-31 21:35,North,Monitor Arm,Furniture,3,89.00,5%,Completed
+SO-10461,2026-10-31 21:51,East,Wireless Mouse,Accessories,1,29.00,20%,Completed
+SO-10462,2026-11-01 08:05,East,Monitor Arm,Furniture,1,89.00,,Completed
+SO-10463,2026-11-01 10:03,West,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10464,2026-11-01 11:36,East,Ergonomic Chair,Furniture,1,249.00,5%,Completed
+SO-10465,2026-11-01 12:04,West,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10466,2026-11-01 13:13,West,Wireless Mouse,Accessories,2,29.00,5%,Completed
+SO-10467,2026-11-01 13:47,South,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10468,2026-11-01 14:37,South,Wireless Mouse,Accessories,5,29.00,5%,Completed
+SO-10469,2026-11-01 15:39,West,Standing Desk,Furniture,1,499.00,,Completed
+SO-10470,2026-11-01 16:14,North,USB-C Hub,Accessories,3,49.00,5%,Completed
+SO-10471,2026-11-01 16:38,East,Wireless Mouse,Accessories,2,29.00,,Completed
+SO-10472,2026-11-01 16:43,East,Wireless Mouse,Accessories,1,29.00,10%,Completed
+SO-10473,2026-11-01 17:40,NORTH,USB-C Hub,Accessories,2,49.00,5%,Cancelled
+SO-10474,2026-11-01 18:44,East,Mechanical Keyboard,Accessories,3,119.00,15%,Completed
+SO-10475,2026-11-01 18:46,North,Desk Lamp,Furniture,4,39.00,,Completed
+SO-10476,2026-11-01 19:10,North,USB-C Hub,Accessories,1,49.00,,Completed
+SO-10477,2026-11-01 19:12,East,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10478,2026-11-01 19:38,South,Mechanical Keyboard,Accessories,1,119.00,5%,Refunded
+SO-10479,2026-11-02 10:10,North,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10480,2026-11-02 13:40,East,Desk Lamp,Furniture,6,39.00,5%,Completed
+SO-10481,2026-11-02 13:43,North,Ergonomic Chair,Furniture,1,249.00,5%,Completed
+SO-10482,2026-11-02 15:55,north,Wireless Mouse,Accessories,7,29.00,,Completed
+SO-10483,2026-11-02 17:56,West,Desk Lamp,Furniture,4,39.00,,Completed
+SO-10484,2026-11-02 18:04,West,Cloud Backup (1 year),Services,5,99.00,,Completed
+SO-10485,2026-11-02 18:24,South,Cloud Backup (1 year),Services,3,99.00,5%,Completed
+SO-10486,2026-11-02 20:09,East,Wireless Mouse,Accessories,5,29.00,,Completed
+SO-10487,2026-11-02 20:48,North,Extended Warranty,Services,1,79.00,,Completed
+SO-10488,2026-11-02 21:05,East,Laptop Stand,Accessories,5,59.00,15%,Completed
+SO-10489,2026-11-02 21:33,South,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10490,2026-11-02 21:49,South,Laptop Stand,Accessories,1,59.00,5%,Completed
+SO-10491,2026-11-02 21:50,East,Wireless Mouse,Accessories,3,29.00,15%,Completed
+SO-10492,2026-11-03 07:08,North,USB-C Hub,Accessories,1,49.00,10%,Completed
+SO-10493,2026-11-03 07:50,South,USB-C Hub,Accessories,2,49.00,5%,Completed
+SO-10494,2026-11-03 08:18,East,Desk Lamp,Furniture,2,39.00,,Completed
+SO-10495,2026-11-03 09:33,South,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10496,2026-11-03 11:43,West,Desk Lamp,Furniture,3,39.00,,Completed
+SO-10497,2026-11-03 11:59,West,Monitor Arm,Furniture,1,89.00,10%,Completed
+SO-10498,2026-11-03 12:26,West,Desk Lamp,Furniture,4,39.00,5%,Completed
+SO-10499,2026-11-03 12:56,East,Standing Desk,Furniture,1,499.00,5%,Completed
+SO-10500,2026-11-03 14:10,West,Monitor Arm,Furniture,2,89.00,5%,Completed
+SO-10501,2026-11-03 15:43,East,Wireless Mouse,Accessories,6,29.00,,Completed
+SO-10502,2026-11-03 15:50,East,Noise-Cancelling Headset,Accessories,1,179.00,15%,Completed
+SO-10503,2026-11-03 17:21,South,Mechanical Keyboard,Accessories,4,119.00,20%,Completed
+SO-10504,2026-11-03 17:46,South,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10505,2026-11-03 18:02,East,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10506,2026-11-03 18:34,East,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10507,2026-11-03 18:37,West,Monitor Arm,Furniture,3,89.00,,Completed
+SO-10508,2026-11-03 19:17,South,USB-C Hub,Accessories,1,49.00,,Completed
+SO-10509,2026-11-03 21:02,East,Wireless Mouse,Accessories,8,29.00,5%,Completed
+SO-10510,2026-11-04 07:00,East,Wireless Mouse,Accessories,5,29.00,,Completed
+SO-10511,2026-11-04 07:14,North,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10512,2026-11-04 10:15,South,Laptop Stand,Accessories,5,59.00,10%,Completed
+SO-10513,2026-11-04 10:26,South,Cloud Backup (1 year),Services,4,99.00,10%,Completed
+SO-10514,2026-11-04 10:47,East,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10515,2026-11-04 12:08,North,Laptop Stand,Accessories,1,59.00,15%,Completed
+SO-10516,2026-11-04 13:23,South,Ergonomic Chair,Furniture,2,249.00,10%,Completed
+SO-10517,2026-11-04 14:45,North,Cloud Backup (1 year),Services,5,99.00,,Completed
+SO-10518,2026-11-04 14:49,West,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10519,2026-11-04 15:00,West,USB-C Hub,Accessories,5,49.00,5%,Completed
+SO-10520,2026-11-04 15:35,West,Wireless Mouse,Accessories,7,29.00,5%,Completed
+SO-10521,2026-11-04 16:17,South,Extended Warranty,Services,3,79.00,10%,Completed
+SO-10522,2026-11-04 16:20,West,Wireless Mouse,Accessories,5,29.00,,Cancelled
+SO-10523,2026-11-04 18:07,South,Wireless Mouse,Accessories,3,29.00,5%,Completed
+SO-10524,2026-11-04 19:35,East,USB-C Hub,Accessories,4,49.00,15%,Completed
+SO-10525,2026-11-04 20:16,South,Wireless Mouse,Accessories,7,29.00,5%,Completed
+SO-10526,2026-11-04 20:28,West,Ergonomic Chair,Furniture,1,249.00,5%,Completed
+SO-10527,2026-11-04 21:20,East,Monitor Arm,Furniture,1,89.00,,Completed
+SO-10528,2026-11-04 21:22,North,Wireless Mouse,Accessories,5,29.00,,Completed
+SO-10529,2026-11-04 21:29,North,USB-C Hub,Accessories,2,49.00,,Completed
+SO-10530,2026-11-05 07:33,East,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10531,2026-11-05 09:00,West,Desk Lamp,Furniture,6,39.00,,Completed
+SO-10532,2026-11-05 10:57,East,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10533,2026-11-05 12:22,East,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10534,2026-11-05 12:39,East,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10535,2026-11-05 13:10,North,Monitor Arm,Furniture,3,89.00,15%,Completed
+SO-10536,2026-11-05 13:25,North,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10537,2026-11-05 15:48,North,Extended Warranty,Services,1,79.00,5%,Completed
+SO-10538,2026-11-05 16:44,South,Cloud Backup (1 year),Services,5,99.00,10%,Completed
+SO-10539,2026-11-05 19:30,East,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10540,2026-11-05 20:58,North,Ergonomic Chair,Furniture,2,249.00,5%,Completed
+SO-10541,2026-11-06 07:47,West,Laptop Stand,Accessories,5,59.00,15%,Completed
+SO-10542,2026-11-06 08:24,North,Standing Desk,Furniture,1,499.00,,Completed
+SO-10543,2026-11-06 08:35,South,Ergonomic Chair,Furniture,3,249.00,15%,Completed
+SO-10544,2026-11-06 08:36,West,Noise-Cancelling Headset,Accessories,2,179.00,5%,Completed
+SO-10545,2026-11-06 09:34,East,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10546,2026-11-06 09:49,South,Desk Lamp,Furniture,6,39.00,,Completed
+SO-10547,2026-11-06 09:50,East,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10548,2026-11-06 10:49,North,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10549,2026-11-06 11:15,West,Desk Lamp,Furniture,2,39.00,,Completed
+SO-10550,2026-11-06 11:25,East,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10551,2026-11-06 11:29,North,USB-C Hub,Accessories,3,49.00,,Completed
+SO-10552,2026-11-06 12:25,East,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10553,2026-11-06 14:17,South,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10554,2026-11-06 14:41,South,Wireless Mouse,Accessories,2,29.00,,Completed
+SO-10555,2026-11-06 16:42,East,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10556,2026-11-06 17:13,East,Monitor Arm,Furniture,3,89.00,15%,Completed
+SO-10557,2026-11-06 17:17,North,Monitor Arm,Furniture,1,89.00,5%,Completed
+SO-10558,2026-11-06 17:25,South,Desk Lamp,Furniture,3,39.00,5%,Completed
+SO-10559,2026-11-06 17:57,South,Office Setup Service,Services,1,150.00,,Completed
+SO-10560,2026-11-06 19:41,West,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10561,2026-11-06 20:16,North,Monitor Arm,Furniture,1,89.00,10%,Completed
+SO-10562,2026-11-06 20:23,North,Noise-Cancelling Headset,Accessories,3,179.00,15%,Completed
+SO-10563,2026-11-06 20:42,West,Desk Lamp,Furniture,1,39.00,10%,Completed
+SO-10564,2026-11-06 21:44,North,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10565,2026-11-07 07:00,South,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10566,2026-11-07 07:07,South,USB-C Hub,Accessories,5,49.00,15%,Completed
+SO-10567,2026-11-07 07:10,North,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10568,2026-11-07 08:47,West,Monitor Arm,Furniture,1,89.00,,Completed
+SO-10569,2026-11-07 09:16,South,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10570,2026-11-07 09:30,North,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10571,2026-11-07 10:20,West,Wireless Mouse,Accessories,1,29.00,5%,Completed
+SO-10572,2026-11-07 10:55,North,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10573,2026-11-07 12:55,West,Cloud Backup (1 year),Services,5,99.00,15%,Completed
+SO-10574,2026-11-07 15:51,North,Desk Lamp,Furniture,2,39.00,,Completed
+SO-10575,2026-11-07 16:05,West,Office Setup Service,Services,1,150.00,,Completed
+SO-10576,2026-11-07 16:09,North,Mechanical Keyboard,Accessories,1,119.00,5%,Completed
+SO-10577,2026-11-07 17:09,East ,Standing Desk,Furniture,1,499.00,,Completed
+SO-10578,2026-11-07 17:11,East,Wireless Mouse,Accessories,2,29.00,10%,Completed
+SO-10579,2026-11-07 18:50,East,Standing Desk,Furniture,2,499.00,5%,Completed
+SO-10580,2026-11-07 19:13,South,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10581,2026-11-07 19:23,South,Mechanical Keyboard,Accessories,2,119.00,20%,Completed
+SO-10582,2026-11-07 20:04,South,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10583,2026-11-07 20:17,North,Office Setup Service,Services,1,150.00,,Completed
+SO-10584,2026-11-08 07:33,South,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10585,2026-11-08 08:46,North,Desk Lamp,Furniture,4,39.00,,Completed
+SO-10586,2026-11-08 10:43,West,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10587,2026-11-08 11:05,East,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10588,2026-11-08 11:14,North,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10589,2026-11-08 11:15,South,Desk Lamp,Furniture,3,39.00,,Completed
+SO-10590,2026-11-08 11:22,North,Standing Desk,Furniture,1,499.00,,Completed
+SO-10591,2026-11-08 11:30,North,Office Setup Service,Services,1,150.00,,Completed
+SO-10592,2026-11-08 11:52,North,Mechanical Keyboard,Accessories,2,119.00,,Cancelled
+SO-10593,2026-11-08 12:24,South ,Wireless Mouse,Accessories,6,29.00,,Cancelled
+SO-10594,2026-11-08 12:31,west,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10595,2026-11-08 14:19,West ,Desk Lamp,Furniture,1,39.00,5%,Completed
+SO-10596,2026-11-08 14:43,EAST,Wireless Mouse,Accessories,2,29.00,,Completed
+SO-10597,2026-11-08 14:50,South,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10598,2026-11-08 14:53,East,Monitor Arm,Furniture,3,89.00,5%,Completed
+SO-10599,2026-11-08 17:03,East,Standing Desk,Furniture,1,499.00,,Completed
+SO-10600,2026-11-08 17:20,North,Extended Warranty,Services,1,79.00,5%,Completed
+SO-10601,2026-11-08 19:36,South,Desk Lamp,Furniture,4,39.00,10%,Completed
+SO-10602,2026-11-08 20:11,South,USB-C Hub,Accessories,6,49.00,15%,Completed
+SO-10603,2026-11-08 20:34,East,Desk Lamp,Furniture,6,39.00,5%,Completed
+SO-10604,2026-11-08 21:32,West,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10605,2026-11-09 07:36,South,USB-C Hub,Accessories,5,49.00,5%,Completed
+SO-10606,2026-11-09 08:54,South,USB-C Hub,Accessories,6,49.00,,Cancelled
+SO-10607,2026-11-09 09:46,West,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10608,2026-11-09 09:54,East,Standing Desk,Furniture,2,499.00,15%,Completed
+SO-10609,2026-11-09 11:19,south,Wireless Mouse,Accessories,6,29.00,,Completed
+SO-10610,2026-11-09 11:26,West,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10611,2026-11-09 11:41,South,USB-C Hub,Accessories,2,49.00,5%,Completed
+SO-10612,2026-11-09 11:59,West,Standing Desk,Furniture,2,499.00,,Completed
+SO-10613,2026-11-09 11:59,South,Noise-Cancelling Headset,Accessories,3,179.00,5%,Completed
+SO-10614,2026-11-09 12:50,North,Standing Desk,Furniture,1,499.00,10%,Completed
+SO-10615,2026-11-09 13:06,East,Wireless Mouse,Accessories,5,29.00,,Completed
+SO-10616,2026-11-09 13:24,North,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10617,2026-11-09 14:22,North,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10618,2026-11-09 15:08,South,Extended Warranty,Services,1,79.00,,Completed
+SO-10619,2026-11-09 15:42,West,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10620,2026-11-09 16:25,North,USB-C Hub,Accessories,3,49.00,10%,Completed
+SO-10621,2026-11-09 17:16,North,Laptop Stand,Accessories,4,59.00,,Completed
+SO-10622,2026-11-09 18:11,South,Desk Lamp,Furniture,6,39.00,,Refunded
+SO-10623,2026-11-09 19:27,North,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10624,2026-11-09 20:39,North,Desk Lamp,Furniture,3,39.00,,Completed
+SO-10625,2026-11-10 07:07,East,Standing Desk,Furniture,1,499.00,10%,Refunded
+SO-10626,2026-11-10 07:22,South,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10627,2026-11-10 07:39,North,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10628,2026-11-10 09:01,East,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10629,2026-11-10 10:21,East,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10630,2026-11-10 13:15,South,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10631,2026-11-10 14:35,South,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10632,2026-11-10 15:21,West,Laptop Stand,Accessories,1,59.00,5%,Completed
+SO-10633,2026-11-10 15:47,East,Wireless Mouse,Accessories,6,29.00,5%,Completed
+SO-10634,2026-11-10 16:25,South,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10635,2026-11-10 17:01,East,Mechanical Keyboard,Accessories,4,119.00,5%,Completed
+SO-10636,2026-11-10 17:08,East,USB-C Hub,Accessories,2,49.00,,Completed
+SO-10637,2026-11-10 18:44,South,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10638,2026-11-10 19:37,East,Cloud Backup (1 year),Services,4,99.00,,Completed
+SO-10639,2026-11-10 20:57,West,USB-C Hub,Accessories,6,49.00,15%,Completed
+SO-10640,2026-11-10 21:21,East,USB-C Hub,Accessories,2,49.00,,Completed
+SO-10641,2026-11-11 07:23,west,Cloud Backup (1 year),Services,5,99.00,10%,Completed
+SO-10642,2026-11-11 10:38,North,Laptop Stand,Accessories,4,59.00,15%,Completed
+SO-10643,2026-11-11 10:47,North,Wireless Mouse,Accessories,5,29.00,,Completed
+SO-10644,2026-11-11 10:50,North,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10645,2026-11-11 11:08,North,USB-C Hub,Accessories,6,49.00,,Completed
+SO-10646,2026-11-11 13:14,West,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10647,2026-11-11 15:20,East,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10648,2026-11-11 15:36,South,Monitor Arm,Furniture,1,89.00,5%,Refunded
+SO-10649,2026-11-11 16:15,South,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10650,2026-11-11 16:41,South,Standing Desk,Furniture,2,499.00,5%,Completed
+SO-10651,2026-11-11 19:22,North,USB-C Hub,Accessories,6,49.00,10%,Completed
+SO-10652,2026-11-11 21:24,WEST,Cloud Backup (1 year),Services,5,99.00,15%,Completed
+SO-10653,2026-11-11 21:25,North,USB-C Hub,Accessories,6,49.00,,Completed
+SO-10654,2026-11-12 07:21,West,Mechanical Keyboard,Accessories,2,119.00,5%,Completed
+SO-10655,2026-11-12 08:49,East,Standing Desk,Furniture,2,499.00,,Completed
+SO-10656,2026-11-12 09:10,East,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10657,2026-11-12 09:18,East,Extended Warranty,Services,1,79.00,5%,Completed
+SO-10658,2026-11-12 09:41,West,USB-C Hub,Accessories,3,49.00,,Completed
+SO-10659,2026-11-12 10:13,South,USB-C Hub,Accessories,1,49.00,,Completed
+SO-10660,2026-11-12 11:19,West,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10661,2026-11-12 11:28,West,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10662,2026-11-12 12:43,North,Cloud Backup (1 year),Services,4,99.00,,Completed
+SO-10663,2026-11-12 13:04,West,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10664,2026-11-12 15:13,South,USB-C Hub,Accessories,4,49.00,10%,Completed
+SO-10665,2026-11-12 15:46,South,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10666,2026-11-12 15:59,North,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10667,2026-11-12 16:00,West,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10668,2026-11-12 16:00,West,Wireless Mouse,Accessories,7,29.00,,Completed
+SO-10669,2026-11-12 16:47,South,Standing Desk,Furniture,2,499.00,10%,Completed
+SO-10670,2026-11-12 16:57,North,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10671,2026-11-12 17:27,North,Extended Warranty,Services,2,79.00,10%,Completed
+SO-10672,2026-11-12 18:16,North,Ergonomic Chair,Furniture,2,249.00,10%,Completed
+SO-10673,2026-11-12 18:37,North,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10674,2026-11-12 19:24,South,Desk Lamp,Furniture,2,39.00,,Completed
+SO-10675,2026-11-12 19:38,North,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10676,2026-11-12 19:40,East,Ergonomic Chair,Furniture,2,249.00,10%,Completed
+SO-10677,2026-11-12 20:39,South,Wireless Mouse,Accessories,4,29.00,,Completed
+SO-10678,2026-11-12 21:06,North,Monitor Arm,Furniture,3,89.00,5%,Completed
+SO-10679,2026-11-13 07:53,South,Monitor Arm,Furniture,4,89.00,15%,Completed
+SO-10680,2026-11-13 08:03,East,Cloud Backup (1 year),Services,5,99.00,5%,Completed
+SO-10681,2026-11-13 08:06,East,Laptop Stand,Accessories,5,59.00,5%,Completed
+SO-10682,2026-11-13 08:15,East,Wireless Mouse,Accessories,2,29.00,5%,Completed
+SO-10683,2026-11-13 11:39,West,USB-C Hub,Accessories,2,49.00,,Completed
+SO-10684,2026-11-13 11:39,South,Standing Desk,Furniture,2,499.00,,Completed
+SO-10685,2026-11-13 12:02,East,Extended Warranty,Services,1,79.00,,Cancelled
+SO-10686,2026-11-13 13:33,North,Monitor Arm,Furniture,1,89.00,,Completed
+SO-10687,2026-11-13 14:20,West,Wireless Mouse,Accessories,7,29.00,,Completed
+SO-10688,2026-11-13 14:59,South,Mechanical Keyboard,Accessories,3,119.00,10%,Completed
+SO-10689,2026-11-13 15:32,East,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10690,2026-11-13 16:28,East,Monitor Arm,Furniture,3,89.00,15%,Completed
+SO-10691,2026-11-13 17:22,South,Extended Warranty,Services,2,79.00,,Completed
+SO-10692,2026-11-13 18:06,South,Cloud Backup (1 year),Services,1,99.00,,Completed
+SO-10693,2026-11-13 18:09,South,USB-C Hub,Accessories,6,49.00,,Completed
+SO-10694,2026-11-13 18:19,East,Laptop Stand,Accessories,4,59.00,,Completed
+SO-10695,2026-11-13 18:21,West,Wireless Mouse,Accessories,5,29.00,,Completed
+SO-10696,2026-11-13 18:52,South,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10697,2026-11-13 19:42,North,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10698,2026-11-13 20:02,North,Mechanical Keyboard,Accessories,2,119.00,10%,Completed
+SO-10699,2026-11-13 20:10,South,USB-C Hub,Accessories,3,49.00,5%,Completed
+SO-10700,2026-11-13 21:03,West,Laptop Stand,Accessories,4,59.00,,Completed
+SO-10701,2026-11-13 21:08,West,Wireless Mouse,Accessories,3,29.00,,Completed
+SO-10702,2026-11-13 21:09,west,Office Setup Service,Services,1,150.00,,Completed
+SO-10703,2026-11-13 21:48,North,USB-C Hub,Accessories,2,49.00,,Completed
+SO-10704,2026-11-14 07:06,North,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10705,2026-11-14 07:12,South,Desk Lamp,Furniture,3,39.00,,Completed
+SO-10706,2026-11-14 07:53,East,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10707,2026-11-14 08:11,West,Desk Lamp,Furniture,3,39.00,10%,Completed
+SO-10708,2026-11-14 08:50,South,Desk Lamp,Furniture,2,39.00,5%,Completed
+SO-10709,2026-11-14 09:30,South,Monitor Arm,Furniture,3,89.00,,Completed
+SO-10710,2026-11-14 10:11,North,USB-C Hub,Accessories,5,49.00,10%,Completed
+SO-10711,2026-11-14 11:23,South,Extended Warranty,Services,3,79.00,,Completed
+SO-10712,2026-11-14 11:51,North,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10713,2026-11-14 13:46,South,Noise-Cancelling Headset,Accessories,2,179.00,,Completed
+SO-10714,2026-11-14 13:52,East,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10715,2026-11-14 16:59,North,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10716,2026-11-14 19:10,North,Laptop Stand,Accessories,4,59.00,5%,Completed
+SO-10717,2026-11-14 20:58,west,USB-C Hub,Accessories,6,49.00,,Cancelled
+SO-10718,2026-11-14 21:22,East,Extended Warranty,Services,3,79.00,,Completed
+SO-10719,2026-11-15 10:12,North,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10720,2026-11-15 10:45,West,Laptop Stand,Accessories,4,59.00,,Completed
+SO-10721,2026-11-15 11:55,South,Standing Desk,Furniture,2,499.00,5%,Completed
+SO-10722,2026-11-15 13:31,North,Wireless Mouse,Accessories,7,29.00,10%,Completed
+SO-10723,2026-11-15 13:44,East,Cloud Backup (1 year),Services,2,99.00,10%,Completed
+SO-10724,2026-11-15 15:43,North ,Extended Warranty,Services,2,79.00,5%,Completed
+SO-10725,2026-11-15 16:49,South,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10726,2026-11-15 18:18,West,Wireless Mouse,Accessories,6,29.00,15%,Completed
+SO-10727,2026-11-15 19:14,West,Laptop Stand,Accessories,4,59.00,,Completed
+SO-10728,2026-11-15 20:44,West,Noise-Cancelling Headset,Accessories,3,179.00,15%,Completed
+SO-10729,2026-11-15 21:02,North,Cloud Backup (1 year),Services,1,99.00,,Completed
+SO-10730,2026-11-15 21:20,North,Wireless Mouse,Accessories,6,29.00,,Completed
+SO-10731,2026-11-15 21:34,East,Desk Lamp,Furniture,3,39.00,,Completed
+SO-10732,2026-11-15 21:44,West,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10733,2026-11-15 21:44,South,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10734,2026-11-15 21:56,North,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10735,2026-11-16 08:01,East ,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10736,2026-11-16 08:09,East,Mechanical Keyboard,Accessories,2,119.00,,Cancelled
+SO-10737,2026-11-16 08:20,South,Wireless Mouse,Accessories,5,29.00,5%,Completed
+SO-10738,2026-11-16 08:25,South,Cloud Backup (1 year),Services,1,99.00,,Completed
+SO-10739,2026-11-16 14:42,East,Desk Lamp,Furniture,6,39.00,,Cancelled
+SO-10740,2026-11-16 15:58,West,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10741,2026-11-16 16:47,South,Mechanical Keyboard,Accessories,3,119.00,5%,Completed
+SO-10742,2026-11-16 16:48,South,Monitor Arm,Furniture,3,89.00,,Completed
+SO-10743,2026-11-16 17:13,North,Office Setup Service,Services,1,150.00,,Completed
+SO-10744,2026-11-16 17:45,North,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10745,2026-11-16 18:06,West,Cloud Backup (1 year),Services,4,99.00,,Completed
+SO-10746,2026-11-16 20:08,South,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10747,2026-11-16 20:19,North,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10748,2026-11-16 20:40,West,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10749,2026-11-16 21:38,West,Monitor Arm,Furniture,3,89.00,,Completed
+SO-10750,2026-11-17 07:05,South,Wireless Mouse,Accessories,2,29.00,20%,Completed
+SO-10751,2026-11-17 07:06,West,Laptop Stand,Accessories,1,59.00,20%,Completed
+SO-10752,2026-11-17 07:47,South,Wireless Mouse,Accessories,5,29.00,,Completed
+SO-10753,2026-11-17 07:50,North,Standing Desk,Furniture,2,499.00,,Completed
+SO-10754,2026-11-17 08:26,South,Office Setup Service,Services,1,150.00,10%,Completed
+SO-10755,2026-11-17 11:28,West,Mechanical Keyboard,Accessories,3,119.00,5%,Completed
+SO-10756,2026-11-17 12:08,East,Standing Desk,Furniture,1,499.00,10%,Completed
+SO-10757,2026-11-17 13:16,West,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10758,2026-11-17 14:09,East,Cloud Backup (1 year),Services,3,99.00,,Completed
+SO-10759,2026-11-17 14:15,North,Cloud Backup (1 year),Services,5,99.00,,Completed
+SO-10760,2026-11-17 14:22,EAST,Wireless Mouse,Accessories,4,29.00,,Completed
+SO-10761,2026-11-17 15:26,West,Desk Lamp,Furniture,1,39.00,10%,Completed
+SO-10762,2026-11-17 15:45,South,Standing Desk,Furniture,2,499.00,,Cancelled
+SO-10763,2026-11-17 16:47,East,Extended Warranty,Services,3,79.00,,Completed
+SO-10764,2026-11-17 16:59,East,Monitor Arm,Furniture,2,89.00,10%,Completed
+SO-10765,2026-11-17 19:21,South,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10766,2026-11-17 20:33,South,USB-C Hub,Accessories,6,49.00,10%,Completed
+SO-10767,2026-11-17 21:36,South ,Cloud Backup (1 year),Services,4,99.00,5%,Completed
+SO-10768,2026-11-17 21:39,South,Wireless Mouse,Accessories,4,29.00,5%,Cancelled
+SO-10769,2026-11-18 07:18,East,Desk Lamp,Furniture,2,39.00,10%,Completed
+SO-10770,2026-11-18 07:21,North,Noise-Cancelling Headset,Accessories,3,179.00,5%,Completed
+SO-10771,2026-11-18 08:20,East,Standing Desk,Furniture,1,499.00,10%,Completed
+SO-10772,2026-11-18 08:34,west,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10773,2026-11-18 08:53,East,Wireless Mouse,Accessories,3,29.00,,Cancelled
+SO-10774,2026-11-18 09:41,North,Wireless Mouse,Accessories,4,29.00,,Completed
+SO-10775,2026-11-18 10:38,South,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10776,2026-11-18 12:43,North,Desk Lamp,Furniture,6,39.00,,Completed
+SO-10777,2026-11-18 12:57,East,Desk Lamp,Furniture,1,39.00,,Completed
+SO-10778,2026-11-18 13:00,North,Wireless Mouse,Accessories,2,29.00,,Completed
+SO-10779,2026-11-18 13:11,East,Wireless Mouse,Accessories,3,29.00,,Completed
+SO-10780,2026-11-18 13:11,East,Wireless Mouse,Accessories,2,29.00,10%,Completed
+SO-10781,2026-11-18 13:12,West,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10782,2026-11-18 13:22,North,Standing Desk,Furniture,2,499.00,,Completed
+SO-10783,2026-11-18 14:56,South,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10784,2026-11-18 15:31,West,Standing Desk,Furniture,2,499.00,,Completed
+SO-10785,2026-11-18 16:19,West,Office Setup Service,Services,1,150.00,5%,Completed
+SO-10786,2026-11-18 19:43,West,Extended Warranty,Services,1,79.00,,Completed
+SO-10787,2026-11-18 19:47,East,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10788,2026-11-18 20:50,East,Ergonomic Chair,Furniture,1,249.00,10%,Completed
+SO-10789,2026-11-19 08:00,West,Standing Desk,Furniture,2,499.00,,Completed
+SO-10790,2026-11-19 09:15,East,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10791,2026-11-19 09:19,South,Laptop Stand,Accessories,4,59.00,5%,Completed
+SO-10792,2026-11-19 10:07,North,Monitor Arm,Furniture,3,89.00,,Completed
+SO-10793,2026-11-19 12:24,South,Mechanical Keyboard,Accessories,4,119.00,10%,Completed
+SO-10794,2026-11-19 12:36,South,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10795,2026-11-19 12:38,West,USB-C Hub,Accessories,3,49.00,,Completed
+SO-10796,2026-11-19 12:58,North,Cloud Backup (1 year),Services,2,99.00,10%,Completed
+SO-10797,2026-11-19 13:41,North,Cloud Backup (1 year),Services,1,99.00,,Completed
+SO-10798,2026-11-19 14:02,East,Standing Desk,Furniture,2,499.00,10%,Completed
+SO-10799,2026-11-19 14:32,East,Desk Lamp,Furniture,3,39.00,,Completed
+SO-10800,2026-11-19 15:25,West,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10801,2026-11-19 16:51,North,USB-C Hub,Accessories,3,49.00,10%,Cancelled
+SO-10802,2026-11-19 17:06,South,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10803,2026-11-19 18:12,North,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10804,2026-11-19 18:57,West,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10805,2026-11-19 19:08,South,Cloud Backup (1 year),Services,3,99.00,5%,Completed
+SO-10806,2026-11-19 20:46,North,Office Setup Service,Services,1,150.00,,Completed
+SO-10807,2026-11-19 21:02,East,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10808,2026-11-20 07:30,North,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10809,2026-11-20 07:48,South,Standing Desk,Furniture,2,499.00,,Completed
+SO-10810,2026-11-20 08:41,West,Wireless Mouse,Accessories,4,29.00,5%,Completed
+SO-10811,2026-11-20 09:10,South,Noise-Cancelling Headset,Accessories,1,179.00,5%,Completed
+SO-10812,2026-11-20 11:07,South,Cloud Backup (1 year),Services,2,99.00,15%,Completed
+SO-10813,2026-11-20 13:30,West,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10814,2026-11-20 14:30,North,USB-C Hub,Accessories,3,49.00,,Cancelled
+SO-10815,2026-11-20 15:14,East,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10816,2026-11-20 15:48,North,Extended Warranty,Services,3,79.00,10%,Completed
+SO-10817,2026-11-20 15:53,East,Ergonomic Chair,Furniture,3,249.00,10%,Completed
+SO-10818,2026-11-20 15:57,North,Wireless Mouse,Accessories,1,29.00,20%,Completed
+SO-10819,2026-11-20 16:44,East,Office Setup Service,Services,1,150.00,,Completed
+SO-10820,2026-11-20 17:22,South,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10821,2026-11-20 18:02,East,USB-C Hub,Accessories,1,49.00,5%,Completed
+SO-10822,2026-11-21 07:30,East,Cloud Backup (1 year),Services,2,99.00,,Completed
+SO-10823,2026-11-21 10:19,West,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10824,2026-11-21 11:37,North,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10825,2026-11-21 12:09,East,Desk Lamp,Furniture,6,39.00,5%,Completed
+SO-10826,2026-11-21 12:11,East,Standing Desk,Furniture,2,499.00,,Completed
+SO-10827,2026-11-21 13:20,East,Ergonomic Chair,Furniture,2,249.00,10%,Completed
+SO-10828,2026-11-21 13:47,North,Cloud Backup (1 year),Services,2,99.00,10%,Completed
+SO-10829,2026-11-21 13:55,West,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10830,2026-11-21 15:11,North,USB-C Hub,Accessories,1,49.00,,Completed
+SO-10831,2026-11-21 15:20,South,Monitor Arm,Furniture,4,89.00,5%,Completed
+SO-10832,2026-11-21 16:34,North,USB-C Hub,Accessories,5,49.00,10%,Completed
+SO-10833,2026-11-21 18:33,South,Office Setup Service,Services,1,150.00,10%,Completed
+SO-10834,2026-11-21 19:09,North,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10835,2026-11-21 19:37,East,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10836,2026-11-21 20:07,east,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10837,2026-11-21 20:55,East,Wireless Mouse,Accessories,2,29.00,,Completed
+SO-10838,2026-11-21 20:58,North,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10839,2026-11-21 21:28,South,Laptop Stand,Accessories,2,59.00,10%,Cancelled
+SO-10840,2026-11-22 07:37,North,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10841,2026-11-22 07:44,West,Laptop Stand,Accessories,3,59.00,,Refunded
+SO-10842,2026-11-22 08:53,North,Office Setup Service,Services,1,150.00,20%,Completed
+SO-10843,2026-11-22 11:01,West ,USB-C Hub,Accessories,6,49.00,5%,Completed
+SO-10844,2026-11-22 11:14,West,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10845,2026-11-22 12:07,South,Wireless Mouse,Accessories,6,29.00,5%,Completed
+SO-10846,2026-11-22 14:12,South,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10847,2026-11-22 14:44,North,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10848,2026-11-22 15:21,West,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10849,2026-11-22 15:30,South,Wireless Mouse,Accessories,5,29.00,,Completed
+SO-10850,2026-11-22 15:41,East,Desk Lamp,Furniture,4,39.00,15%,Completed
+SO-10851,2026-11-22 16:42,East,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10852,2026-11-22 16:47,East,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10853,2026-11-22 16:48,North,Standing Desk,Furniture,2,499.00,,Completed
+SO-10854,2026-11-22 16:54,South,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10855,2026-11-22 17:21,South,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10856,2026-11-22 18:09,South,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10857,2026-11-22 19:04,North,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10858,2026-11-22 21:33,West,Desk Lamp,Furniture,1,39.00,10%,Completed
+SO-10859,2026-11-23 07:08,South,Desk Lamp,Furniture,3,39.00,,Completed
+SO-10860,2026-11-23 07:27,South,Cloud Backup (1 year),Services,3,99.00,5%,Completed
+SO-10861,2026-11-23 09:15,West,Wireless Mouse,Accessories,3,29.00,10%,Completed
+SO-10862,2026-11-23 09:19,East,Extended Warranty,Services,2,79.00,,Completed
+SO-10863,2026-11-23 10:15,East,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10864,2026-11-23 11:31,East,Cloud Backup (1 year),Services,2,99.00,20%,Completed
+SO-10865,2026-11-23 11:39,North,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10866,2026-11-23 11:43,North,Extended Warranty,Services,1,79.00,10%,Completed
+SO-10867,2026-11-23 12:00,North,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10868,2026-11-23 12:29,NORTH,Wireless Mouse,Accessories,4,29.00,15%,Completed
+SO-10869,2026-11-23 13:30,South,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10870,2026-11-23 13:36,North,Desk Lamp,Furniture,4,39.00,10%,Completed
+SO-10871,2026-11-23 13:39,North,Wireless Mouse,Accessories,6,29.00,,Completed
+SO-10872,2026-11-23 14:53,South,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10873,2026-11-23 15:03,West,Standing Desk,Furniture,2,499.00,20%,Completed
+SO-10874,2026-11-23 15:04,South,Cloud Backup (1 year),Services,4,99.00,,Completed
+SO-10875,2026-11-23 16:14,North,Ergonomic Chair,Furniture,2,249.00,10%,Completed
+SO-10876,2026-11-23 16:54,North,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10877,2026-11-23 17:39,South,Extended Warranty,Services,3,79.00,15%,Completed
+SO-10878,2026-11-23 18:33,West,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10879,2026-11-23 19:26,South,Extended Warranty,Services,3,79.00,,Completed
+SO-10880,2026-11-23 20:08,West,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10881,2026-11-23 20:17,South,USB-C Hub,Accessories,6,49.00,5%,Completed
+SO-10882,2026-11-23 20:40,East,Wireless Mouse,Accessories,3,29.00,10%,Completed
+SO-10883,2026-11-23 21:02,West,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10884,2026-11-23 21:28,West,Noise-Cancelling Headset,Accessories,1,179.00,10%,Completed
+SO-10885,2026-11-23 21:58,East,Wireless Mouse,Accessories,7,29.00,20%,Completed
+SO-10886,2026-11-24 07:15,East,Wireless Mouse,Accessories,7,29.00,,Cancelled
+SO-10887,2026-11-24 07:17,South,Cloud Backup (1 year),Services,4,99.00,,Completed
+SO-10888,2026-11-24 07:30,East,Desk Lamp,Furniture,4,39.00,,Completed
+SO-10889,2026-11-24 08:49,South,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10890,2026-11-24 08:52,West,Standing Desk,Furniture,1,499.00,,Completed
+SO-10891,2026-11-24 08:52,North,USB-C Hub,Accessories,2,49.00,20%,Cancelled
+SO-10892,2026-11-24 10:55,East,Standing Desk,Furniture,1,499.00,5%,Completed
+SO-10893,2026-11-24 13:49,East,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10894,2026-11-24 13:53,East,USB-C Hub,Accessories,3,49.00,10%,Completed
+SO-10895,2026-11-24 14:55,North,Extended Warranty,Services,2,79.00,,Completed
+SO-10896,2026-11-24 16:28,South,Cloud Backup (1 year),Services,4,99.00,,Completed
+SO-10897,2026-11-24 16:53,North,Wireless Mouse,Accessories,2,29.00,,Completed
+SO-10898,2026-11-24 17:28,North,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10899,2026-11-24 18:18,East,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10900,2026-11-24 19:11,North,Office Setup Service,Services,1,150.00,,Completed
+SO-10901,2026-11-24 19:48,East,Wireless Mouse,Accessories,7,29.00,,Completed
+SO-10902,2026-11-24 20:18,North,Laptop Stand,Accessories,2,59.00,,Cancelled
+SO-10903,2026-11-24 20:52,North,Noise-Cancelling Headset,Accessories,1,179.00,,Completed
+SO-10904,2026-11-25 08:51,East,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10905,2026-11-25 08:59,North,Noise-Cancelling Headset,Accessories,1,179.00,15%,Completed
+SO-10906,2026-11-25 11:04,North,USB-C Hub,Accessories,1,49.00,,Completed
+SO-10907,2026-11-25 11:32,North,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10908,2026-11-25 12:13,east,Wireless Mouse,Accessories,3,29.00,5%,Completed
+SO-10909,2026-11-25 12:19,North,Desk Lamp,Furniture,5,39.00,,Completed
+SO-10910,2026-11-25 12:43,East,Monitor Arm,Furniture,1,89.00,10%,Completed
+SO-10911,2026-11-25 13:06,South,Desk Lamp,Furniture,4,39.00,15%,Completed
+SO-10912,2026-11-25 13:16,West,Ergonomic Chair,Furniture,2,249.00,,Completed
+SO-10913,2026-11-25 13:38,South,Laptop Stand,Accessories,1,59.00,10%,Completed
+SO-10914,2026-11-25 16:11,South ,Wireless Mouse,Accessories,6,29.00,20%,Completed
+SO-10915,2026-11-25 16:12,North,Ergonomic Chair,Furniture,3,249.00,10%,Completed
+SO-10916,2026-11-25 20:16,South,Desk Lamp,Furniture,1,39.00,10%,Completed
+SO-10917,2026-11-25 20:35,North,Desk Lamp,Furniture,3,39.00,15%,Completed
+SO-10918,2026-11-25 21:12,north,Wireless Mouse,Accessories,5,29.00,5%,Completed
+SO-10919,2026-11-25 21:18,East,Monitor Arm,Furniture,1,89.00,,Completed
+SO-10920,2026-11-25 21:29,South,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10921,2026-11-25 21:43,East,Extended Warranty,Services,3,79.00,,Completed
+SO-10922,2026-11-26 07:07,North,Monitor Arm,Furniture,4,89.00,,Completed
+SO-10923,2026-11-26 07:57,North,Standing Desk,Furniture,2,499.00,10%,Completed
+SO-10924,2026-11-26 08:39,North,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10925,2026-11-26 12:11,South,Mechanical Keyboard,Accessories,2,119.00,,Completed
+SO-10926,2026-11-26 14:44,East,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10927,2026-11-26 16:02,West,Wireless Mouse,Accessories,3,29.00,,Completed
+SO-10928,2026-11-26 18:22,East,Cloud Backup (1 year),Services,2,99.00,10%,Completed
+SO-10929,2026-11-26 18:26,North,Noise-Cancelling Headset,Accessories,3,179.00,,Cancelled
+SO-10930,2026-11-26 18:49,South,Extended Warranty,Services,1,79.00,,Completed
+SO-10931,2026-11-26 18:51,West,Cloud Backup (1 year),Services,3,99.00,5%,Completed
+SO-10932,2026-11-26 20:33,SOUTH,Noise-Cancelling Headset,Accessories,1,179.00,10%,Completed
+SO-10933,2026-11-26 21:35,North,Wireless Mouse,Accessories,5,29.00,5%,Completed
+SO-10934,2026-11-27 08:05,South,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10935,2026-11-27 09:40,South,Wireless Mouse,Accessories,8,29.00,,Completed
+SO-10936,2026-11-27 09:48,East,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10937,2026-11-27 10:12,East,Desk Lamp,Furniture,3,39.00,,Completed
+SO-10938,2026-11-27 10:18,North,Laptop Stand,Accessories,2,59.00,,Completed
+SO-10939,2026-11-27 10:31,South,Wireless Mouse,Accessories,7,29.00,,Completed
+SO-10940,2026-11-27 10:37,South,Cloud Backup (1 year),Services,4,99.00,,Completed
+SO-10941,2026-11-27 11:33,EAST,Mechanical Keyboard,Accessories,3,119.00,,Completed
+SO-10942,2026-11-27 11:55,south,Laptop Stand,Accessories,4,59.00,,Completed
+SO-10943,2026-11-27 12:24,East,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10944,2026-11-27 12:44,East,Laptop Stand,Accessories,3,59.00,,Completed
+SO-10945,2026-11-27 13:05,North,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10946,2026-11-27 15:12,south,Laptop Stand,Accessories,5,59.00,,Completed
+SO-10947,2026-11-27 15:49,North,Mechanical Keyboard,Accessories,4,119.00,20%,Completed
+SO-10948,2026-11-27 16:11,North,Ergonomic Chair,Furniture,2,249.00,15%,Completed
+SO-10949,2026-11-27 16:12,South,Noise-Cancelling Headset,Accessories,3,179.00,,Completed
+SO-10950,2026-11-27 16:43,East,Ergonomic Chair,Furniture,1,249.00,,Completed
+SO-10951,2026-11-27 16:45,East,Cloud Backup (1 year),Services,5,99.00,,Completed
+SO-10952,2026-11-27 16:46,East,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10953,2026-11-27 17:22,South,Wireless Mouse,Accessories,4,29.00,,Completed
+SO-10954,2026-11-27 17:39,West,USB-C Hub,Accessories,2,49.00,,Completed
+SO-10955,2026-11-27 18:50,EAST,Desk Lamp,Furniture,6,39.00,5%,Completed
+SO-10956,2026-11-27 19:01,North,Extended Warranty,Services,1,79.00,15%,Completed
+SO-10957,2026-11-27 19:36,West,Monitor Arm,Furniture,4,89.00,5%,Completed
+SO-10958,2026-11-27 20:15,South,Office Setup Service,Services,1,150.00,15%,Completed
+SO-10959,2026-11-27 20:16,East,Mechanical Keyboard,Accessories,1,119.00,,Completed
+SO-10960,2026-11-27 20:33,North,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10961,2026-11-27 20:48,South,Cloud Backup (1 year),Services,2,99.00,,Refunded
+SO-10962,2026-11-27 21:09,South,Laptop Stand,Accessories,5,59.00,5%,Completed
+SO-10963,2026-11-28 09:24,West,USB-C Hub,Accessories,2,49.00,,Completed
+SO-10964,2026-11-28 11:35,East,USB-C Hub,Accessories,5,49.00,,Completed
+SO-10965,2026-11-28 12:08,South,Extended Warranty,Services,2,79.00,,Completed
+SO-10966,2026-11-28 12:54,West,USB-C Hub,Accessories,4,49.00,,Completed
+SO-10967,2026-11-28 13:26,East,Office Setup Service,Services,1,150.00,,Completed
+SO-10968,2026-11-28 13:26,East,Office Setup Service,Services,1,150.00,10%,Completed
+SO-10969,2026-11-28 13:32,North,Ergonomic Chair,Furniture,3,249.00,,Completed
+SO-10970,2026-11-28 15:31,North,Wireless Mouse,Accessories,3,29.00,,Completed
+SO-10971,2026-11-28 15:55,East,Desk Lamp,Furniture,1,39.00,10%,Completed
+SO-10972,2026-11-28 15:56,West,Wireless Mouse,Accessories,1,29.00,10%,Completed
+SO-10973,2026-11-28 17:45,South,Monitor Arm,Furniture,1,89.00,,Completed
+SO-10974,2026-11-28 19:52,East,Laptop Stand,Accessories,5,59.00,5%,Completed
+SO-10975,2026-11-28 21:12,South,Noise-Cancelling Headset,Accessories,3,179.00,5%,Completed
+SO-10976,2026-11-28 21:28,East,Laptop Stand,Accessories,1,59.00,,Completed
+SO-10977,2026-11-28 21:41,South,Monitor Arm,Furniture,3,89.00,,Completed
+SO-10978,2026-11-28 21:50,North,Laptop Stand,Accessories,3,59.00,15%,Completed
+SO-10979,2026-11-29 08:52,South,USB-C Hub,Accessories,1,49.00,10%,Completed
+SO-10980,2026-11-29 09:07,South,Office Setup Service,Services,1,150.00,,Completed
+SO-10981,2026-11-29 09:09,East,Wireless Mouse,Accessories,1,29.00,,Completed
+SO-10982,2026-11-29 09:35,East,Office Setup Service,Services,1,150.00,,Completed
+SO-10983,2026-11-29 10:15,East,Noise-Cancelling Headset,Accessories,1,179.00,10%,Completed
+SO-10984,2026-11-29 11:11,East,Office Setup Service,Services,1,150.00,,Cancelled
+SO-10985,2026-11-29 12:02,North,Extended Warranty,Services,1,79.00,10%,Completed
+SO-10986,2026-11-29 12:28,East,Wireless Mouse,Accessories,6,29.00,10%,Completed
+SO-10987,2026-11-29 12:42,South,Monitor Arm,Furniture,4,89.00,10%,Completed
+SO-10988,2026-11-29 12:44,North,Mechanical Keyboard,Accessories,4,119.00,5%,Completed
+SO-10989,2026-11-29 12:45,West,Wireless Mouse,Accessories,3,29.00,5%,Completed
+SO-10990,2026-11-29 13:17,South,Ergonomic Chair,Furniture,3,249.00,5%,Completed
+SO-10991,2026-11-29 13:52,South,USB-C Hub,Accessories,6,49.00,20%,Completed
+SO-10992,2026-11-29 13:56,North,USB-C Hub,Accessories,6,49.00,10%,Completed
+SO-10993,2026-11-29 14:19,North,Monitor Arm,Furniture,2,89.00,,Completed
+SO-10994,2026-11-29 16:45,North,Laptop Stand,Accessories,5,59.00,,Cancelled
+SO-10995,2026-11-29 17:07,south,Wireless Mouse,Accessories,6,29.00,20%,Completed
+SO-10996,2026-11-29 17:28,North,USB-C Hub,Accessories,2,49.00,,Completed
+SO-10997,2026-11-29 19:41,North,Mechanical Keyboard,Accessories,4,119.00,,Completed
+SO-10998,2026-11-29 21:02,West,Wireless Mouse,Accessories,4,29.00,,Completed
+SO-10999,2026-11-29 21:35,North,Desk Lamp,Furniture,5,39.00,,Completed
+SO-11000,2026-11-29 21:41,South,USB-C Hub,Accessories,6,49.00,,Completed
