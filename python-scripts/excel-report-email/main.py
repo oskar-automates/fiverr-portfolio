@@ -119,6 +119,10 @@ def week_label(start: date) -> str:
     return f"{start:%b} {start.day} - {end:%b} {end.day}, {end.year}"
 
 
+def short_date(day: date) -> str:
+    return f"{day:%b} {day.day}"
+
+
 def is_blank(value) -> bool:
     if value is None:
         return True
@@ -382,18 +386,26 @@ def _change_colours(ws, cell_range: str) -> None:
         operator="lessThan", formula=["0"], fill=PatternFill("solid", bgColor=RED), font=Font(color="9C0006")))
 
 
-def _bar_chart(title: str, y_title: str, money_format: str):
+def _bar_chart(title: str, money_format: str, kind: str = "col"):
     from openpyxl.chart import BarChart
 
     chart = BarChart()
-    chart.type = "col"
+    chart.type = kind
     chart.title = title
-    chart.y_axis.title = y_title
+    chart.title.overlay = False
+    chart.varyColors = False  # one colour per series, not per bar
     chart.y_axis.numFmt = money_format.replace(".00", "")
     chart.x_axis.delete = False  # openpyxl 3.1 hides axes by default
     chart.y_axis.delete = False
+    chart.gapWidth = 60
     chart.height, chart.width = 8, 16
     return chart
+
+
+def _colour_series(chart, colours: list[str]) -> None:
+    for series, colour in zip(chart.series, colours):
+        series.graphicalProperties.solidFill = colour
+        series.graphicalProperties.line.solidFill = colour
 
 
 def write_summary(wb, report: dict, cfg: dict, source_name: str) -> None:
@@ -429,17 +441,17 @@ def write_summary(wb, report: dict, cfg: dict, source_name: str) -> None:
     header_row = ws.max_row
     _style_header(ws, header_row, 1, 4)
     for start, revenue, orders, units in report["trend"]:
-        ws.append([start, revenue, orders, units])
+        ws.append([short_date(start), revenue, orders, units])  # text, so the chart shows one bar per week
         row = ws.max_row
-        ws.cell(row=row, column=1).number_format = "YYYY-MM-DD"
         ws.cell(row=row, column=2).number_format = money
         ws.cell(row=row, column=3).number_format = ws.cell(row=row, column=4).number_format = "#,##0"
     last_row = ws.max_row
 
-    chart = _bar_chart(f"Revenue per week ({cfg['currency']})", "Revenue", money)
+    chart = _bar_chart(f"Revenue per week ({cfg['currency']})", money)
     chart.add_data(Reference(ws, min_col=2, min_row=header_row, max_row=last_row), titles_from_data=True)
     chart.set_categories(Reference(ws, min_col=1, min_row=header_row + 1, max_row=last_row))
     chart.legend = None
+    _colour_series(chart, [HEADER_FILL])
     ws.add_chart(chart, "F4")
     _fit_columns(ws, skip_rows=2)
     ws.column_dimensions["A"].width = 24
@@ -453,7 +465,7 @@ def write_by_region(wb, report: dict, cfg: dict) -> None:
     money = _money_format(cfg)
     ws = wb.create_sheet("By region")
     weeks = report["weeks"]
-    ws.append(["Region"] + [f"{w:%b} {w.day}" for w in weeks] + [f"Total ({len(weeks)} weeks)", "Change vs previous week"])
+    ws.append(["Region"] + [short_date(w) for w in weeks] + [f"Total ({len(weeks)} weeks)", "Change vs previous week"])
     n = len(weeks)
     _style_header(ws, 1, 1, n + 3)
     for region, values, change in report["regions"]:
@@ -477,10 +489,12 @@ def write_by_region(wb, report: dict, cfg: dict) -> None:
     _change_colours(ws, f"{change_col}2:{change_col}{total_row}")
     ws.freeze_panes = "B2"
 
-    chart = _bar_chart("This week vs previous week", "Revenue", money)
-    chart.type = "bar"
+    chart = _bar_chart("This week vs previous week", money, kind="bar")
     chart.add_data(Reference(ws, min_col=max(2, n), max_col=n + 1, min_row=1, max_row=last), titles_from_data=True)
     chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=last))
+    _colour_series(chart, ["A6A6A6", HEADER_FILL] if n > 1 else [HEADER_FILL])
+    chart.legend.position = "b"
+    chart.legend.overlay = False
     ws.add_chart(chart, f"A{total_row + 3}")
     _fit_columns(ws)
 
