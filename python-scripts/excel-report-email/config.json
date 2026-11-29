@@ -1,0 +1,28 @@
+{
+  "input": {
+    "path": "sample_data/sales_export.csv",
+    "dayfirst": false,
+    "columns": {
+      "order_id": "Order ID",
+      "order_date": "Order Date",
+      "region": "Region",
+      "product": "Product",
+      "category": "Category",
+      "units": "Units",
+      "unit_price": "Unit Price",
+      "discount": "Discount",
+      "status": "Status"
+    }
+  },
+  "exclude_status": ["Cancelled", "Refunded"],
+  "currency": "USD",
+  "report_week": "latest",
+  "weeks_in_trend": 8,
+  "output_dir": "output",
+  "email": {
+    "from": "Sales Reports <reports@example.com>",
+    "to": ["sales.manager@example.com"],
+    "cc": ["north.lead@example.com", "west.lead@example.com"],
+    "subject": "Weekly sales report: {week}"
+  }
+}
