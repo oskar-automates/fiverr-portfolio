@@ -1,0 +1,4 @@
+# Demo files are recreated by make_sample_data.py (git does not keep file dates)
+sample_files/
+# Your own moves: keep the log on your computer
+output/rename_log.csv
