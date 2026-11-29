@@ -1,0 +1,301 @@
+Email,First Name,Last Name,Phone,Signup Date,City,Orders
+mark.lewis@mail.example.com,mark,Lewis,,2025-01-27,seattle,11
+michael.edwards@mail.example.com   ,Michael,edwards,01134960033,1/28/2026,Leeds,5
+Chloe.Davis@example.net,chloe,Davis,+1 415 555 0134,07/09/2026,San Francisco,10
+oliver.brown@example.org,OLIVER   ,brown,  +1 212 555 0131,08/30/2024,new york,7
+Andrew.Thomas@example.com,Andrew,Thomas,0044 113 496 0861   ,02/11/2025,Leeds,4
+Matthew.Jones2@example.net,  matthew,JONES,,"Dec 22, 2024",,1
+KAREN.CARTER@EXAMPLE.COM,Karen,  carter,+44 (0)121 496 0801,03/25/2024,Birmingham,5
+william.cooper@example.net,William,Cooper,0117 496 0627,,Bristol,1
+LINDA.EVANS@EXAMPLE.NET,Linda,Evans,,04/15/2024,bristol,11
+james.anderson@mail.example.com,James,  anderson,  +44 (0)161 496 0076,2026-08-19,MANCHESTER,9
+  sarah.turner@example.com,sarah,  Turner,0161 496 0278,11/18/2025,manchester,3
+sarah.murphy@example.net,sarah,Murphy,(206) 555-0167,"Aug 26, 2025",Seattle,12
+joseph.thomas@mail.example.com   ,joseph   ,Thomas,415.555.0115,"Jul 23, 2026",San Francisco,1
+HARRY.JONES@MAIL.EXAMPLE.COM,Harry,Jones,+1 617 555 0167,5/29/2025,Boston,6
+Andrew.Carter@example.com   ,Andrew,Carter,512-555-0183,2026-05-09,austin,6
+robert.hughes@mail.example.com,Robert   ,  hughes,  +44 121 496 0607,08/11/2024,Birmingham,1
+  karen.harris@example.org,karen,Harris,,"Oct 21, 2025",seattle,11
+AMELIA.EVANS@EXAMPLE.ORG,Amelia,evans   ,+44 (0)117 496 0506,03/29/2026,Bristol,10
+Lucy.Walker@example.org,LUCY,Walker,206.555.0143,"Dec 24, 2024",Seattle,8
+  lucy.morgan@example.com,LUCY,Morgan,206.555.0183,01/20/2025,Seattle,1
+sarah.evans@example.net,SARAH,Evans,+44 117 496 0019,4/16/2024,bristol,6
+JENNIFER.ROBERTS@EXAMPLE.COM,Jennifer,Roberts   ,1-206-555-0151   ,06/10/2024,,6
+,,,,,,
+jennifer.roberts@example.org,jennifer,  Roberts,0161 496 0051   ,6/16/2025,Manchester,6
+ella.young@example.org,  ella,Young   ,02079460677,"Apr 11, 2025",London,6
+john.clark@example.net,John,Clark,  +44 20 7946 0920,2026-01-02,London,4
+anthony.miller@example.net,anthony,  miller,+44 (0)121 496 0270   ,03/29/2024,Birmingham,11
+john.harris@example.org   ,John,Harris,1-415-555-0105,"Oct 8, 2025",San Francisco,8
+Anthony.Hughes@example.com,anthony,hughes   ,  312.555.0132,2/3/2024,chicago,4
+Hannah.Jones@example.org,HANNAH,Jones,617-555-0188,2026-08-20,Boston,8
+emily.garcia@example.org,EMILY,Garcia,1-512-555-0156,"Jun 18, 2026",AUSTIN,6
+robert.white@mail.example.com,Robert,WHITE,,"Jan 6, 2024",,11
+jessica.hughes@mail.example.com,JESSICA   ,hughes,212-555-0184   ,6/1/2026,NEW YORK,4
+  andrew.edwards@example.net,Andrew   ,Edwards,  +44 (0)20 7946 0094,"May 17, 2026",London,12
+robert.carter@example.com,robert,Carter   ,212.555.0172,5/19/2025,new york,12
+Patricia.Wright@example.net,PATRICIA,wright,02079460254,"Jan 27, 2025",LONDON,1
+paul.king@mail.example.com   ,Paul,King,0044 7700 900155,2024-03-16,Bristol,8
+  jennifer.white@mail.example.com,Jennifer,White,6175550177   ,6/24/2026,boston,8
+  ANTHONY.WALKER@EXAMPLE.ORG,  anthony,Walker,+1 617 555 0147   ,06/30/2025,Boston,1
+  oliver.king@example.org,OLIVER,king,0117 496 0044,10/13/2025,bristol,7
+William.Ward@example.net,William   ,Ward,3125550161,8/27/2025,,9
+mark.king@example.org,Mark,king,3125550151,01/01/2024,Chicago,11
+  DAVID.CLARK2@MAIL.EXAMPLE.COM,David   ,Clark   ,212-555-0159,"Aug 28, 2024",New York,4
+MARY.YOUNG@EXAMPLE.NET,Mary   ,Young   ,1-415-555-0143,"Sep 22, 2026",san francisco,11
+Robert.Jackson@example.net,ROBERT,Jackson,6175550150   ,2026-07-28,Boston,1
+Linda.Harris@mail.example.com,Linda,Harris,415.555.0150,4/22/2024,San Francisco,10
+Patricia.Jackson@mail.example.com,Patricia   ,JACKSON,206-555-0189,"Feb 10, 2024",Seattle,6
+lucy.king@example.net   ,LUCY,  king,212.555.0179,"Nov 2, 2025",new york,11
+  sarah.davis@example.net,sarah,DAVIS,617.555.0195,06/19/2026,Boston,3
+paul.jones@example.com,paul,jones   ,020 7946 0442,2024-07-16,,2
+Michael.Morgan@mail.example.com   ,Michael,morgan   ,  1-512-555-0184,"Nov 3, 2024",austin,3
+joshua.anderson at example.org,Joshua,anderson,0044 161 496 0500   ,2/9/2024,Manchester,9
+susan.jackson@example.net,susan,Jackson,415-555-0130,2024-12-21,SAN FRANCISCO,1
+Daniel.Ward@example.com,DANIEL,Ward,4155550149,2024-11-08,SAN FRANCISCO,8
+Sophie.Wilson@example.net   ,  Sophie,Wilson,1-212-555-0140,5/10/2025,New York,6
+william.carter@example.com,william   ,Carter,  (617) 555-0182,"Nov 3, 2025",boston,11
+Barbara.Davis@example.com,barbara,Davis,312-555-0130,10/25/2025,Chicago,9
+sarah.evans@example.net,  SARAH,evans,  0044 117 496 0019,4/16/2024,bristol,7
+mark.cooper@example.net,  Mark,Cooper,+1 312 555 0192,10/26/2025,CHICAGO,5
+ella.taylor@mail.example.com,Ella,TAYLOR,5125550130,,austin,5
+hannah.jackson@example.org,HANNAH,Jackson,0161 496 0336,10/29/2024,Manchester,6
+Mark.Ward@example.org,Mark   ,Ward,312-555-0155   ,"Sep 21, 2026",chicago,9
+Harry.Smith@example.net,  HARRY,  smith,0044 161 496 0133,5/28/2025,Manchester,7
+mark.bennett@example.com,mark,bennett,312.555.0182,2024-05-31,chicago,3
+Mary.Cooper@example.com,mary,Cooper,01214960439,"Apr 8, 2026",,12
+,,,,,,
+AMELIA.DAVIS@EXAMPLE.NET,  amelia,davis,4155550112,2024-04-13,san francisco,11
+  CHARLES.LEWIS@EXAMPLE.COM,CHARLES,Lewis,1-415-555-0116,2/17/2026,san francisco,12
+jennifer.roberts2@mail.example.com,  Jennifer,ROBERTS   ,415-555-0169,"Aug 24, 2025",san francisco,9
+STEVEN.OBRIEN@EXAMPLE.ORG,Steven,O'BRIEN,02079460744,"Sep 9, 2025",London,10
+paul.lee@mail.example.com,PAUL   ,Lee,(617) 555-0124,10/6/2024,Boston,1
+olivia.taylor@example.net,Olivia,Taylor,1-512-555-0134   ,"May 26, 2024",Austin,3
+Emily.Davis@example.net,Emily,Davis,  (617) 555-0100,"Jun 23, 2025",boston,9
+matthew.evans@example.net,Matthew,Evans   ,212.555.0120,2025-11-06,New York,7
+karen.murphy@example.com,Karen,Murphy,(415) 555-0175,"Nov 11, 2024",san francisco,4
+Andrew.Smith@mail.example.com   ,ANDREW,Smith   ,1-415-555-0166,2026-01-10,San Francisco,11
+emily.hall@example.com   ,Emily,  hall,415.555.0172,3/31/2026,san francisco,4
+Emily.Carter@example.com,Emily,CARTER,+44 7700 900342,11/6/2025,London,9
+JOSHUA.MOORE@EXAMPLE.NET,  joshua,moore,(312) 555-0156   ,2026-07-13,chicago,4
+  patricia.walker@example.org,  Patricia,  Walker,0121 496 0210,05/20/2024,Birmingham,10
+SOPHIE.MORGAN@EXAMPLE.NET,  Sophie,Morgan   ,(617) 555-0101,6/25/2025,Boston,6
+RICHARD.JOHNSON@EXAMPLE.ORG,Richard   ,Johnson,  1-617-555-0185,,Boston,8
+robert.clark@mail.example.com   ,Robert,  Clark,+44 7700 900490,2026-04-21,Birmingham,12
+Sarah.Thomas@mail.example.com   ,Sarah,Thomas   ,+1 617 555 0111,"Aug 20, 2026",BOSTON,2
+jennifer.harris@example.net,Jennifer,Harris   ,,9/27/2025,SAN FRANCISCO,3
+harry.roberts@example.net,Harry,roberts   ,+44 113 496 0446,2024-08-24,LEEDS,4
+ella.hall@example.org,Ella   ,Hall,415.555.0185,06/24/2024,SAN FRANCISCO,11
+Amelia.Turner@mail.example.com,  AMELIA,  Turner,1-206-555-0160,"Dec 13, 2024",seattle,7
+HARRY.HALL@EXAMPLE.ORG,  HARRY,HALL,1-206-555-0132,"Oct 7, 2024",Seattle,12
+chloe.ward@example.org,chloe   ,Ward,1-212-555-0185,"Nov 7, 2025",NEW YORK,3
+joseph.martin@example.com,JOSEPH,  Martin,6175550142,7/24/2025,Boston,7
+jessica.young@example.net   ,  Jessica,Young,(206) 555-0190   ,9/11/2025,Seattle,4
+STEVEN.COOPER@EXAMPLE.NET,  steven,Cooper,+1 206 555 0181,01/07/2025,seattle,7
+linda.white@example.org,LINDA,white,+44 (0)121 496 0997,02/23/2024,BIRMINGHAM,8
+WILLIAM.SMITH-JONES@EXAMPLE.COM,WILLIAM,Smith-Jones,,2026-01-11,Boston,9
+Michael.Williams@example.net   ,  Michael,Williams,0044 20 7946 0593,01/17/2026,London,10
+jessica.taylor@example.org,jessica   ,taylor,+44 20 7946 0183,11/11/2025,London,11
+THOMAS.BROWN@MAIL.EXAMPLE.COM,Thomas,  Brown,+44 (0)121 496 0956,2024-07-29,Birmingham,3
+Mark.Lewis@mail.example.com,mark,Lewis,  206-555-0116,2025-01-27,Seattle,6
+amelia.lewis@example.com,Amelia,  lewis,  206.555.0172,07/23/2024,Seattle,5
+john.wilson@example.com,john,wilson,512.555.0146,2026-01-11,Austin,12
+ELLA.MARTIN@EXAMPLE.COM,ELLA,martin,(617) 555-0189,2025-09-10,Boston,9
+charles.clark@mail.example.com,Charles,CLARK   ,0117 496 0551,09/18/2026,BRISTOL,10
+steven.lee@mail.example.com,Steven,lee,5125550148   ,11/19/2025,austin,3
+olivia.obrien2@example.com,Olivia,O'Brien,  01614960242,10/08/2026,Manchester,6
+RICHARD.KING@MAIL.EXAMPLE.COM,Richard,King,,,boston,1
+William.Ward@example.net,William,ward,,08/27/2025,Chicago,9
+  oliver.jackson@mail.example.com,oliver,Jackson,(312) 555-0121   ,"Aug 22, 2024",Chicago,6
+  STEVEN.JACKSON@EXAMPLE.NET,steven,JACKSON,6175550125,09/08/2024,boston,9
+amelia.roberts@example.net,AMELIA,Roberts,+1 415 555 0111,7/25/2025,San Francisco,11
+OLIVER.HARRIS@EXAMPLE.NET,Oliver,HARRIS,512.555.0150,7/16/2025,Austin,12
+  susan.turner@mail.example.com,  susan,Turner,0044 113 496 0101   ,2026-01-22,LEEDS,11
+  Joshua.Martin@example.net,joshua,MARTIN,1-512-555-0105,"Jun 12, 2026",Austin,4
+olivia.roberts@example.org   ,  olivia,roberts,6175550172,01/03/2025,BOSTON,8
+thomas.walker@mail.example.com,Thomas,walker,+1 312 555 0186,"Feb 17, 2026",Chicago,2
+  matthew.roberts@mail.example.com,MATTHEW,Roberts,512.555.0106,7/20/2024,Austin,6
+amelia.lewis@example.com   ,Amelia,Lewis,+1 206 555 0172,07/23/2024,Seattle,9
+  hannah.smith@example.com,Hannah,Smith,1-206-555-0196,6/30/2025,Seattle,8
+  elizabeth.thompson@example.org,elizabeth,thompson   ,1-206-555-0168,2025-06-22,SEATTLE,7
+olivia.obrien@example.org,Olivia,o'brien,01614960869,6/16/2026,MANCHESTER,3
+  Robert.Hughes2@example.net,  Robert,  Hughes,0121 496 0057,"Dec 21, 2025",Birmingham,6
+linda.miller@example.org,Linda,MILLER,  0044 161 496 0397,7/18/2026,manchester,6
+david.clark2@example.com,david,Clark,212-555-0137,"Jan 4, 2026",New York,3
+Lucy.Martin@example.com,  Lucy,Martin,,,,7
+  paul.turner@example.com,  paul,Turner   ,,"Mar 17, 2025",London,2
+mary.king@example.net   ,Mary,King,1-617-555-0192,2024-12-04,Boston,5
+  DAVID.TAYLOR@EXAMPLE.NET,david,Taylor,01614960354,"Aug 4, 2025",Manchester,8
+grace.turner2@example.com,grace,turner   ,415-555-0108,2024-09-15,san francisco,9
+  william.thompson@example.com,William,Thompson,+44 (0)7700 900566,"Jul 11, 2025",manchester,5
+Chloe.Obrien@example.org,Chloe,O'Brien   ,+44 113 496 0359,10/29/2024,Leeds,3
+William.Williams@example.net,william,williams,+44 117 496 0712,2024-10-11,Bristol,12
+DANIEL.CARTER@MAIL.EXAMPLE.COM   ,Daniel,  Carter,1-212-555-0157,7/30/2024,New York,11
+JOSHUA.DAVIS@MAIL.EXAMPLE.COM,Joshua,davis,  512-555-0186,6/20/2025,Austin,5
+elizabeth.morgan@mail.example.com,  Elizabeth,Morgan,,04/07/2024,Chicago,12
+elizabeth.thompson@example.org   ,ELIZABETH   ,THOMPSON,+1 206 555 0168,6/22/2025,Seattle,2
+matthew.ward@mail.example.com,matthew,WARD,+1 212 555 0164,11/29/2025,New York,12
+elizabeth.edwards@example.net,  Elizabeth,  Edwards,312-555-0153,2026-09-15,Chicago,5
+John.Moore@example.net   ,  John,MOORE,212.555.0183,,new york,11
+chloe.young@example.com,Chloe,  YOUNG,01214960519,2024-02-11,BIRMINGHAM,7
+elizabeth.young@example.org,ELIZABETH,  Young,+1 206 555 0100,"Oct 25, 2025",,5
+Grace.Price@example.org,  grace,Price,1-512-555-0132,7/30/2026,,11
+  william.obrien@example.net,William   ,  O'BRIEN,0117 496 0102,07/24/2026,Bristol,2
+mary.young2@mail.example.com,Mary   ,Young,0044 121 496 0132,6/25/2024,Birmingham,5
+sophie.clark@example.net,Sophie,Clark   ,  +1 415 555 0109,08/21/2024,San Francisco,10
+jennifer.williams@example.net,JENNIFER,williams,(206) 555-0153,"Mar 3, 2024",SEATTLE,9
+CHARLES.CARTER@EXAMPLE.NET   ,CHARLES,Carter,,2025-03-11,Seattle,9
+olivia.wilson@example.com,  olivia,Wilson,  206-555-0171,"Nov 6, 2025",Seattle,10
+amelia.hughes@example.org,amelia,hughes,+44 (0)20 7946 0733,2026-07-26,London,1
+mary.edwards@example.net,MARY,EDWARDS,(415) 555-0145   ,06/13/2025,San Francisco,6
+EMILY.DAVIS@EXAMPLE.NET,emily,Davis,617-555-0100,06/23/2025,Boston,9
+LINDA.JOHNSON@EXAMPLE.NET   ,LINDA,JOHNSON,(415) 555-0194,07/28/2024,San Francisco,8
+ella.harris@mail.example.com,Ella,Harris,  415.555.0139,08/18/2026,san francisco,7
+James.Evans@mail.example.com,james,  Evans,312.555.0181,"Jul 30, 2026",,1
+charles.carter@example.org,Charles,Carter,  0044 161 496 0703,06/24/2025,Manchester,7
+Matthew.Cooper@example.net,MATTHEW,cooper   ,  (512) 555-0124,"Oct 8, 2025",Austin,5
+DAVID.KING@EXAMPLE.COM,David,King,+44 (0)113 496 0948,2026-07-20,Leeds,10
+  OLIVER.MURPHY@EXAMPLE.NET,  Oliver,Murphy,0044 7700 900323,06/19/2026,Manchester,2
+anthony.bennett@example.com,ANTHONY,Bennett,1-512-555-0157   ,1/29/2026,Austin,9
+amelia.ward@example.com,Amelia,Ward,+44 117 496 0080   ,"Aug 23, 2025",bristol,10
+richard.king@mail.example.com,Richard,king   ,  1-617-555-0173,"Jan 5, 2026",BOSTON,9
+Oliver.Carter@example.com,Oliver,Carter,+44 161 496 0161,04/11/2024,Manchester,6
+  JOSEPH.JOHNSON@EXAMPLE.NET,JOSEPH,JOHNSON,+44 7700 900665,10/26/2024,Leeds,9
+thomas.jackson@example.net,THOMAS,jackson,(617) 555-0116,09/06/2025,Boston,12
+susan.jones@mail.example.com,Susan,Jones   ,(206) 555-0159,2026-05-01,,1
+,,,,,,
+Michael.Lewis@mail.example.com,michael,lewis,3125550147,11/8/2024,chicago,3
+Charlotte.Walker@example.net,charlotte,Walker,312-555-0113,7/8/2024,Chicago,2
+  William.Hughes@example.org,WILLIAM,hughes,+1 206 555 0154,"Mar 9, 2025",Seattle,5
+AMELIA.JOHNSON@EXAMPLE.COM,amelia,Johnson   ,01174960436,2024-08-09,Bristol,4
+PAUL.MURPHY@,  Paul,murphy,+1 512 555 0116,"Jan 30, 2024",Austin,12
+John.Moore@example.net,John,MOORE,  +1 212 555 0183,11/10/2025,New York,8
+steven.morgan@example.com,steven,Morgan,206.555.0101,2024-07-10,seattle,11
+Charles.Jones@example.com,Charles,Jones,(206) 555-0149,"Aug 5, 2026",SEATTLE,3
+linda.ward@example.org,  Linda,Ward,(512) 555-0161,"Jul 20, 2025",AUSTIN,11
+emily.murphy@example.org,emily,Murphy   ,415-555-0120   ,1/5/2025,San Francisco,1
+JOSEPH.GARCIA@MAIL.EXAMPLE.COM,Joseph,Garcia,07700 900720,"Jun 27, 2026",london,2
+grace.johnson@example.com,  Grace,  Johnson,+44 113 496 0245,"Apr 28, 2024",Leeds,11
+Anthony.Bennett@example.org,anthony,bennett,  512-555-0155,01/04/2024,Austin,10
+amelia.garcia@example.net,Amelia,  Garcia,(212) 555-0198   ,4/7/2026,new york,8
+charles.williams@example.org,Charles,williams,,07/18/2026,chicago,5
+linda.lee@example.org,Linda   ,  LEE,212-555-0175,4/16/2025,new york,4
+  charlotte.turner@example.org,Charlotte,turner,  6175550151,5/1/2026,Boston,10
+Sarah.Bennett@example.com,Sarah,  Bennett,+44 161 496 0481,2026-06-24,Manchester,11
+Jessica.Evans@mail.example.com,  jessica,Evans,415.555.0188,"Sep 2, 2026",San Francisco,10
+matthew.walker@mail.example.com   ,Matthew,Walker,1-312-555-0124,"May 4, 2025",,5
+OLIVER.HARRIS@MAIL.EXAMPLE.COM,OLIVER,HARRIS,312-555-0123   ,2024-04-15,Chicago,5
+daniel.white@example.org,daniel,White,+44 (0)20 7946 0753,1/16/2025,london,1
+charles.turner@mail.example.com,Charles,turner,  1-512-555-0177,05/05/2025,AUSTIN,10
+Anthony.Lewis@example.org   ,  Anthony,LEWIS,,"Feb 15, 2026",Chicago,11
+Harry.Taylor@example.org   ,harry,Taylor   ,+1 617 555 0134   ,3/25/2025,boston,10
+daniel.brown@example.org   ,Daniel,Brown   ,+44 113 496 0410,2025-07-02,Leeds,3
+Olivia.Thomas@example.net,OLIVIA,Thomas,312-555-0105,"Apr 21, 2024",Chicago,7
+joshua.garcia@mail.example.com,joshua   ,  Garcia,212.555.0127,"Apr 21, 2025",New York,4
+  grace.price@example.org,grace,Price,1-512-555-0132,7/30/2026,Austin,12
+andrew.smith-jones@example.org   ,ANDREW,Smith-Jones   ,(206) 555-0110,2025-01-15,,4
+ANDREW.JONES@EXAMPLE.NET,Andrew   ,Jones,212.555.0107   ,"Jan 25, 2026",New York,4
+  William.Jones@mail.example.com,william,JONES,(212) 555-0187,10/16/2025,NEW YORK,9
+steven.hall@example.net,  Steven,hall   ,  312-555-0158,2025-09-10,chicago,4
+hannah.evans@example.org,Hannah,EVANS,+44 117 496 0461,6/25/2026,Bristol,2
+AMELIA.WILSON@EXAMPLE.COM,Amelia,Wilson,  01214960577,"Feb 25, 2024",Birmingham,2
+Mark.Harris@example.com   ,mark,Harris,  (206) 555-0158,2026-01-11,Seattle,2
+  ella.lewis@example.com,Ella,Lewis,+44 (0)113 496 0519,9/25/2025,Leeds,2
+robert.anderson@example.com   ,robert,Anderson   ,206.555.0127,2026-02-09,Seattle,8
+thomas.hughes@example.com,Thomas,Hughes,+44 117 496 0503,2024-05-31,Bristol,5
+robert.moore@mail.example.com,robert   ,  Moore,617.555.0141,13/45/2026,Boston,1
+joseph.turner@example.net   ,Joseph,  Turner,02079460777,11/22/2024,London,10
+andrew.bennett@example.org,Andrew,  Bennett,+44 (0)113 496 0439,01/04/2024,Leeds,5
+patricia.taylor@example.net,Patricia,Taylor,2065550136,6/18/2026,SEATTLE,4
+Jennifer.Thompson@example.org,jennifer,thompson,2065550135,2024-09-13,seattle,2
+james.bennett@example.com   ,James,Bennett   ,,4/16/2025,Leeds,5
+Grace.Smith-Jones@mail.example.com,grace,Smith-Jones,02079460268,"Jun 17, 2025",london,7
+mark.edwards@example.net,Mark   ,  Edwards,6175550197,2024-03-16,boston,12
+  ROBERT.WHITE@MAIL.EXAMPLE.COM,robert,WHITE,2065550134,1/6/2024,Seattle,5
+lucy.smith-jones@example.net   ,LUCY,Smith-Jones   ,+44 (0)161 496 0303   ,2025-04-10,manchester,11
+MATTHEW.MURPHY@MAIL.EXAMPLE.COM,  MATTHEW,Murphy,1-512-555-0181   ,"Apr 11, 2026",Austin,2
+robert.white@example.net,Robert,White,+1 617 555 0186   ,11/09/2025,Boston,3
+daniel.edwards@example.com   ,Daniel,EDWARDS   ,415-555-0180,08/11/2025,san francisco,7
+Thomas.Smith@mail.example.com,thomas   ,smith,  0044 7700 900559,2024-05-31,Manchester,3
+ANDREW.ANDERSON@MAIL.EXAMPLE.COM,andrew   ,Anderson,4155550157,2025-12-16,San Francisco,6
+  Olivia.Turner@example.com,olivia,turner,(206) 555-0146,3/26/2026,Seattle,1
+Olivia.Ward@mail.example.com,Olivia   ,Ward   ,+1 512 555 0119,4/29/2026,Austin,6
+Robert.Thomas@mail.example.com   ,robert,thomas   ,(206) 555-0197,7/8/2026,seattle,7
+Jessica.Miller@example.org,Jessica,MILLER,(415) 555-0177,11/09/2024,San Francisco,9
+lucy.carter@example.com,  LUCY,Carter,6175550184,"Oct 9, 2025",Boston,8
+william.garcia@example.net,william,Garcia,+1 617 555 0122   ,02/15/2025,boston,2
+thomas.lee@example.net   ,Thomas,lee,+44 121 496 0496,05/04/2025,Birmingham,8
+,,,,,,
+  grace.ward@example.net,Grace,Ward   ,(617) 555-0138   ,"Jul 17, 2026",boston,7
+matthew.martin@example.com,Matthew,Martin,+44 (0)7700 900041,2025-05-21,london,1
+  JAMES.JACKSON@EXAMPLE.NET,James   ,Jackson,+44 161 496 0782,6/7/2025,Manchester,6
+  Robert.Ward@example.org,  Robert,Ward,  +1 415 555 0144,2024-05-20,San Francisco,4
+,Barbara,brown,  020 7946 0467,"Dec 15, 2024",LONDON,1
+Daniel.Miller@example.com,daniel   ,  Miller,  3125550139,7/2/2026,Chicago,3
+LINDA.COOPER@EXAMPLE.NET,LINDA,cooper,1-312-555-0164,2026-10-08,CHICAGO,7
+richard.martin@example.org,RICHARD   ,Martin,3125550112,"Mar 18, 2024",CHICAGO,6
+susan.ward@example.org,  Susan,Ward   ,+44 121 496 0590,2026-08-26,birmingham,7
+HARRY.ROBERTS@EXAMPLE.ORG   ,harry,Roberts,+1 312 555 0157,2024-03-27,Chicago,7
+jessica.anderson@example.com,Jessica,Anderson,020 7946 0797,5/20/2026,london,11
+Jennifer.Brown@example.com   ,jennifer,Brown,415.555.0187,"May 14, 2026",San Francisco,11
+lucy.jones@example.com,  lucy,jones,555-12,2025-03-27,SEATTLE,9
+amelia.obrien@mail.example.com,Amelia,O'Brien,(512) 555-0114   ,"Mar 16, 2025",Austin,1
+charles.garcia@example.org,CHARLES,garcia   ,+44 (0)117 496 0284   ,7/17/2026,BRISTOL,5
+Richard.Ward@mail.example.com,Richard,Ward,+1 617 555 0131,6/3/2024,boston,11
+Anthony.Lewis@example.org   ,Anthony   ,lewis,  312.555.0197,2/15/2026,Chicago,4
+joshua.williams@example.net   ,JOSHUA,Williams,  (415) 555-0155,09/18/2024,San Francisco,9
+joseph.moore@example.org   ,Joseph,Moore,  4155550160,05/29/2024,san francisco,10
+sophie.moore@example.com,Sophie,  Moore,+1 512 555 0131,"Jul 27, 2024",Austin,5
+mark.davis@example.org,mark,Davis,1-212-555-0138,10/05/2026,new york,3
+  Sarah.Williams@example.com,SARAH,williams,  (415) 555-0181,6/20/2025,san francisco,11
+elizabeth.hughes@example.org,ELIZABETH   ,hughes   ,+44 (0)113 496 0865,"Jan 22, 2026",Leeds,6
+robert.brown@example.org,Robert   ,Brown,+1 617 555 0159   ,02/21/2025,,12
+  JESSICA.TAYLOR@MAIL.EXAMPLE.COM,Jessica,Taylor   ,415.555.0151,"Apr 30, 2024",San Francisco,7
+Elizabeth.Roberts@example.org   ,  Elizabeth,ROBERTS   ,07700 900276,9/17/2026,Birmingham,3
+emily.white@example.net   ,EMILY   ,  WHITE,1-206-555-0124,6/24/2024,Seattle,2
+ella.smith-jones@example.com,ella,  Smith-Jones,+1 206 555 0138,7/31/2024,Seattle,11
+david.murphy@example.net,DAVID,  Murphy,0121 496 0042,"Feb 28, 2024",birmingham,10
+emily.davis@mail.example.com,Emily,Davis,+44 161 496 0772   ,"Apr 7, 2025",MANCHESTER,3
+matthew.jones@example.net,matthew,Jones,1-512-555-0180,"Jul 31, 2024",Austin,1
+mark.lee@example.net,mark,lee,5125550113,02/22/2026,austin,10
+charlotte.morgan@mail.example.com,Charlotte   ,morgan,+44 (0)7700 900882,07/10/2026,Bristol,4
+Andrew.Smith-Jones@mail.example.com,ANDREW,SMITH-JONES,+44 161 496 0820,2024-10-10,manchester,9
+robert.williams@example.net,Robert,Williams,415-555-0135,9/21/2026,San Francisco,1
+patricia.wright@example.net   ,Patricia,Wright,,2025-01-27,london,12
+KAREN.OBRIEN@MAIL.EXAMPLE.COM   ,KAREN,O'BRIEN,  +44 (0)121 496 0484,06/02/2025,BIRMINGHAM,3
+  lucy.ward@example.com,Lucy,  Ward,  020 7946 0051,9/3/2026,LONDON,9
+karen.price@mail.example.com   ,Karen,price,1-206-555-0107,07/22/2024,SEATTLE,8
+Mark.White@example.org,mark,White,  0044 20 7946 0353,05/30/2026,london,9
+paul.morgan@example.net,Paul,MORGAN,+1 512 555 0170,"Nov 8, 2025",Austin,4
+chloe.smith-jones@example.org,Chloe,  Smith-Jones,(312) 555-0149,4/17/2026,Chicago,9
+mary.garcia@example.org,  Mary,Garcia   ,0044 121 496 0601,2/12/2024,Birmingham,5
+david.turner@mail.example.com,david,  Turner,2125550109   ,11/01/2024,New York,10
+robert.martin@example.net,ROBERT,martin,07700 900603,2025-02-09,glasgow,12
+emily.carter@example.org,  EMILY,Carter,+1 512 555 0140,"Dec 8, 2025",Austin,8
+john.hughes@example.org,John   ,Hughes,617.555.0144,09/17/2025,Boston,9
+charlotte.davis@example.org,Charlotte,Davis   ,+1 312 555 0118,"May 26, 2024",Chicago,6
+CHARLES.KING@MAIL.EXAMPLE.COM,charles,King,(415) 555-0141,"Oct 2, 2025",San Francisco,5
+grace.turner@example.com,  Grace,turner   ,3125550184   ,1/25/2026,Chicago,9
+emily.garcia2@example.net,  emily,  Garcia,,2026-03-13,Austin,7
+JOSHUA.HALL@EXAMPLE.COM,Joshua,HALL,512-555-0127,02/13/2024,Austin,12
+Mary.Evans@example.com,mary   ,Evans,+1 617 555 0110,02/06/2026,Boston,2
+Steven.Garcia@example.com,Steven,garcia,07700 900330,"May 27, 2025",birmingham,3
+charles.roberts@mail.example.com,Charles,Roberts,312-555-0127   ,4/29/2024,chicago,11
+mary.davis@example.net,mary,Davis,3125550104,8/10/2024,chicago,8
+WILLIAM.ROBERTS@EXAMPLE.COM,William,Roberts,+44 121 496 0156,"Sep 14, 2025",Birmingham,10
+matthew.murphy@mail.example.com,  matthew,  Murphy,5125550181,04/11/2026,austin,12
+lucy.roberts@mail.example.com,Lucy,Roberts,415.555.0165,10/07/2026,San Francisco,11
+  Oliver.King@mail.example.com,Oliver,KING   ,312-555-0138,2026-03-09,CHICAGO,5
+David.Clark@example.com   ,David,Clark,312.555.0173,"Feb 7, 2026",Chicago,4
+steven.hall@example.net,  Steven,Hall,(312) 555-0158,09/10/2025,,12
+  Lucy.Martin@example.com,lucy   ,  Martin,512-555-0107,"Apr 13, 2025",Austin,11
+susan.lee@example.com,Susan,Lee,1-206-555-0152   ,"Nov 12, 2024",seattle,8
+jessica.bennett@example.com,Jessica,Bennett,+1 617 555 0108,09/14/2024,Boston,9
+JESSICA.EVANS2@EXAMPLE.COM,Jessica,Evans,617-555-0176   ,2/3/2024,BOSTON,1
+mary.thomas@example.net,Mary,Thomas   ,512.555.0153,2024-08-20,Austin,2
+ella.edwards@mail.example.com,ella,edwards,+44 161 496 0273,2024-09-25,Manchester,2
+richard.young@mail.example.com   ,Richard,Young,1-312-555-0199,2026-02-21,Chicago,10
+hannah.harris@example.org,Hannah,harris,  617-555-0113,"Jan 26, 2024",BOSTON,4
+,,,,,,
+  david.thomas@example.com,david,Thomas,617-555-0179,05/08/2025,boston,6
+harry.white@example.com,Harry   ,White,512.555.0197,9/24/2025,Austin,12
