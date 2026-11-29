@@ -1,0 +1,26 @@
+{
+  "folder": "sample_files",
+  "output_dir": "output",
+  "dayfirst": false,
+  "remove_words": ["copy of", "copy", "final"],
+  "max_name_length": 60,
+  "categories": [
+    {"folder": "Images", "label": "image",
+     "extensions": [".jpg", ".jpeg", ".png", ".gif", ".heic", ".webp", ".bmp", ".tif", ".tiff", ".svg"]},
+    {"folder": "Documents", "label": "doc",
+     "extensions": [".pdf", ".doc", ".docx", ".txt", ".md", ".rtf", ".odt", ".ppt", ".pptx"]},
+    {"folder": "Spreadsheets", "label": "sheet",
+     "extensions": [".xlsx", ".xls", ".xlsm", ".csv", ".ods"]},
+    {"folder": "Audio", "label": "audio",
+     "extensions": [".mp3", ".wav", ".m4a", ".flac", ".ogg"]},
+    {"folder": "Video", "label": "video",
+     "extensions": [".mp4", ".mov", ".avi", ".mkv", ".webm"]},
+    {"folder": "Archives", "label": "archive",
+     "extensions": [".zip", ".rar", ".7z", ".tar", ".gz"]}
+  ],
+  "other": {"folder": "Other", "label": "file"},
+  "ignore": ["desktop.ini", "Thumbs.db", "~$*"],
+  "limits": {
+    "max_files": 200
+  }
+}
