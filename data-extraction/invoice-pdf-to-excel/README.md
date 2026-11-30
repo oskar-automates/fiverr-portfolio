@@ -51,6 +51,16 @@ Business cards, 500 pack            1     £45.00      £45.00
 **Totals for the sample data:** 20 PDF files (21 pages), 87 line items, **16 invoices OK, 4 to check** (1 total that does not add up, 1 duplicate, 2 scans).
 See [`output/extraction_report.md`](output/extraction_report.md) for the report.
 
+## Screenshots
+
+Invoice `BOS-1077` next to the Excel result: the total on the invoice does not add up, so the cell is yellow and `Check` says why.
+
+![Invoice PDF next to invoices.xlsx](screenshots/invoice-pdf-vs-excel.png)
+
+Sheet `Invoices` for all 20 files: 16 OK, a wrong total, a duplicate and 2 scans to check.
+
+![invoices.xlsx, sheet Invoices](screenshots/invoices-xlsx.png)
+
 ## What you get
 
 `output/invoices.xlsx` with 3 sheets:
