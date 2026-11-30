@@ -1,0 +1,29 @@
+{
+  "input_dir": "sample_data/invoices",
+  "output_dir": "output",
+  "known_vendors": [
+    "Brightline Office Supply",
+    "Pinecrest IT Services",
+    "Kestrel Print Ltd",
+    "Harbourside Coffee Ltd",
+    "Summitstack Hosting LLC"
+  ],
+  "labels": {
+    "invoice_number": ["Invoice #", "Invoice No.", "Invoice Number", "Invoice no"],
+    "invoice_date": ["Invoice Date", "Date of issue", "Issued", "Date"],
+    "due_date": ["Due Date", "Payment due", "Due"],
+    "subtotal": ["Subtotal", "Net amount", "Net total"],
+    "tax": ["Sales Tax", "VAT", "Tax"],
+    "total": ["Total due", "Amount due", "Balance due", "Total"]
+  },
+  "date_order": {
+    "USD": "month_first",
+    "GBP": "day_first",
+    "EUR": "day_first"
+  },
+  "default_currency": "USD",
+  "tolerance": 0.01,
+  "limits": {
+    "max_pages": 50
+  }
+}
