@@ -24,8 +24,9 @@ Each script comes with `requirements.txt` and sample files.
 
 ### 4. Data extraction (`data-extraction/`)
 
-Scripts that extract structured data from public websites, PDFs and documents into clean CSV, Excel or JSON.
-Only publicly available data is used.
+Scripts that extract structured data from PDFs and public websites into clean Excel and CSV, with checks on the result:
+PDF invoices to Excel with total checks, PDF bank statements to Excel with balance reconciliation, and a product catalogue scraper with a Shopify import file.
+Only publicly available data is scraped. See [`data-extraction/README.md`](data-extraction/README.md).
 
 ## Status
 
