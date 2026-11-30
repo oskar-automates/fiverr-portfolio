@@ -43,6 +43,16 @@ Sheet `By region`: revenue per week for each region, with the change against the
 In Excel the change cells are green or red, the week cells are shaded from light to dark, and a bar chart compares this week with the previous one.
 The e-mail (`output/weekly_report.eml`) has the same numbers, the top 3 products and the report attached. Double-click it to open it in Outlook or Mail.
 
+## Screenshots
+
+Sheet `Summary`: this week against last week, and revenue for the last 8 weeks.
+
+![weekly_report.xlsx, sheet Summary](screenshots/summary-xlsx.png)
+
+Sheet `By region`: 8 weeks per region with a colour scale, the change against last week, and a chart.
+
+![weekly_report.xlsx, sheet By region](screenshots/by-region-xlsx.png)
+
 ## What you get
 
 `output/weekly_report.xlsx` with 4 sheets:
