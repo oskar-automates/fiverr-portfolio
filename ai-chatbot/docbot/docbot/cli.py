@@ -59,6 +59,26 @@ def write_index_report(cfg: dict, report, path: Path):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def append_update_log(report, path: Path) -> Path:
+    """One line per build, so you can see when which document changed."""
+    from datetime import datetime
+
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# Knowledge base update log\n\n| When | New | Changed | Removed | Skipped | Total |\n"
+                        "|---|---|---|---|---|---|\n", encoding="utf-8")
+
+    def names(items):
+        return ", ".join(f"`{f}`" for f in items) or "-"
+
+    row = (f"| {datetime.now():%Y-%m-%d %H:%M} | {names(report.new)} | {names(report.changed)} | "
+           f"{names(report.removed)} | {names([f for f, _ in report.problems])} | "
+           f"{report.files} files, {report.chunks} passages |\n")
+    with path.open("a", encoding="utf-8") as f:
+        f.write(row)
+    return path
+
+
 def print_eval(summary) -> None:
     for r in summary.results:
         mark = "PASS" if r.passed else "FAIL"
@@ -129,7 +149,9 @@ def main(demo_dir: Path | str, argv: list[str] | None = None) -> int:
                 print(f"  Skipped {f}: {reason}")
             out = Path(cfg["index_dir"]).parent / "index_report.md"
             write_index_report(cfg, report, out)
+            log_path = append_update_log(report, out.parent / "update_log.md")
             print(f"Saved {out}")
+            print(f"Saved {log_path}")
             return 0
 
         if args.command == "eval":

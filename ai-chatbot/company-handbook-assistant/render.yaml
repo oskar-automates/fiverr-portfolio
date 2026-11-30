@@ -1,0 +1,23 @@
+# Render Blueprint for the handbook assistant (free web service).
+# Secrets are NOT in this file: add ANTHROPIC_API_KEY (and, for Telegram,
+# TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET) in the Render dashboard.
+# An internal assistant should not be public: set allowed_origins in config.json
+# to your intranet address, or put the service behind your company sign-in.
+services:
+  - type: web
+    name: halvorsen-handbook-assistant
+    runtime: python
+    plan: free
+    rootDir: ai-chatbot/company-handbook-assistant
+    buildCommand: pip install -r requirements.txt && python main.py build
+    startCommand: python main.py serve --host 0.0.0.0
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
