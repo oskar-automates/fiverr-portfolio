@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docbot"
+version = "1.0.0"
+description = "Small RAG engine behind the ai-chatbot demos: documents in, answers with sources out."
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.80",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "httpx>=0.27",
+    "numpy>=1.26",
+    "pypdf>=4.0",
+    "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "reportlab>=4.0"]
+
+[tool.setuptools]
+packages = ["docbot"]
+
+[tool.setuptools.package-data]
+docbot = ["static/*"]

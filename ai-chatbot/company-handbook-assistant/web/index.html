@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halvorsen intranet (demo)</title>
+<style>
+  :root { --blue: #1f4e79; --ink: #1b2430; --muted: #5b6878; --line: #e3e8ef; --bg: #f5f7fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  .demo { background: #0f2238; color: #dfe7f1; font-size: 13px; text-align: center; padding: 8px 16px; }
+  header { background: var(--blue); color: #fff; display: flex; align-items: center; gap: 28px; padding: 14px 32px; }
+  .logo { font-weight: 700; font-size: 19px; letter-spacing: .03em; }
+  header nav a { color: #d7e3f1; text-decoration: none; margin-right: 22px; font-size: 14px; }
+  header .search { margin-left: auto; background: rgba(255,255,255,.15); border-radius: 6px; padding: 7px 14px; color: #d7e3f1; font-size: 13px; width: 260px; }
+  main { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; padding: 28px 32px; max-width: 1280px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 20px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .news { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .news:first-of-type { border-top: 0; }
+  .thumb { height: 74px; border-radius: 8px; }
+  .links a { display: block; padding: 8px 0; border-top: 1px solid var(--line); color: var(--blue); text-decoration: none; }
+  .links a:first-child { border-top: 0; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; padding: 18px; } header nav, header .search { display: none; } }
+</style>
+</head>
+<body>
+<div class="demo">Demo intranet. Halvorsen Freight is a made-up company: the assistant in the corner answers from its staff handbook.</div>
+<header>
+  <div class="logo">HALVORSEN</div>
+  <nav><a href="#">News</a><a href="#">Handbook</a><a href="#">Halvorsen People</a><a href="#">Spendline</a><a href="#">IT service desk</a></nav>
+  <div class="search">Search the intranet</div>
+</header>
+<main>
+  <div>
+    <div class="card">
+      <h1>Good morning</h1>
+      <div class="muted">Rotterdam head office · Warehouses Venlo, Antwerp and Duisburg</div>
+    </div>
+    <div class="card">
+      <h2>News</h2>
+      <div class="news"><div class="thumb" style="background:linear-gradient(135deg,#7aa6d1,#1f4e79)"></div><div><b>Peak season planning is live</b><div class="muted">Shift schedules for November and December are in the planning app. Leave in this period: at most 2 weeks in a row.</div></div></div>
+      <div class="news"><div class="thumb" style="background:linear-gradient(135deg,#f2c46d,#c9802b)"></div><div><b>New: ask the handbook</b><div class="muted">Questions about leave, expenses, IT or safety? Ask the assistant in the bottom right corner, in English, Polish or German.</div></div></div>
+      <div class="news"><div class="thumb" style="background:linear-gradient(135deg,#9ed0a8,#3f8a5a)"></div><div><b>Duisburg celebrates 500 days without a lost-time accident</b><div class="muted">Thank you for reporting every near miss.</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="card links">
+      <h2>Quick links</h2>
+      <a href="#">Request leave</a><a href="#">Submit expenses</a><a href="#">Report an incident</a><a href="#">Report a lost device</a><a href="#">Speak-up line</a>
+    </div>
+    <div class="card"><h2>Payday</h2><div class="muted">Salary is paid on the 25th. Payslips are in Halvorsen People from the 23rd.</div></div>
+  </div>
+</main>
+<script src="/widget.js" defer></script>
+</body>
+</html>

@@ -15,8 +15,9 @@ and invoice PDFs to Google Sheets with total and duplicate checks. See [`n8n-wor
 
 ### 2. AI chatbot (`ai-chatbot/`)
 
-A RAG chatbot that answers questions from your own documents (PDF, DOCX, website pages).
-It shows document ingestion, vector search and answers that cite their source, with a simple chat interface.
+Chatbots that answer questions from a company's own documents (PDF, Word, Markdown, web pages), with the source of every answer and "I don't know" instead of guessing:
+a customer support bot with a website widget, a staff handbook assistant (English, Polish, German, Telegram, updates with a log) and a quality report that tests a bot on questions with known answers.
+See [`ai-chatbot/README.md`](ai-chatbot/README.md).
 
 ### 3. Python scripts (`python-scripts/`)
 
@@ -31,4 +32,4 @@ Only publicly available data is scraped. See [`data-extraction/README.md`](data-
 
 ## Status
 
-Demos are being added folder by folder. Empty folders are placeholders for upcoming demos.
+All four folders have working demos: 3 n8n workflows, 3 chatbot demos, 3 Python scripts and 3 data extraction scripts.

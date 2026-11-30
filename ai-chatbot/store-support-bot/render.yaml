@@ -1,0 +1,17 @@
+# Render Blueprint for the store support bot (free web service).
+# The API key is NOT in this file: add ANTHROPIC_API_KEY in the Render dashboard
+# (Environment tab) so it never ends up in the repository.
+services:
+  - type: web
+    name: alderbrook-support-bot
+    runtime: python
+    plan: free
+    rootDir: ai-chatbot/store-support-bot
+    buildCommand: pip install -r requirements.txt && python main.py build
+    startCommand: python main.py serve --host 0.0.0.0
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ANTHROPIC_API_KEY
+        sync: false

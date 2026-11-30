@@ -1,0 +1,32 @@
+{
+  "bot_name": "Alderbrook Assistant",
+  "company": "Alderbrook Home & Garden",
+  "audience": "online shop customers",
+  "docs_dir": "sample_data/docs",
+  "index_dir": "output/index",
+
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "server_side_fallbacks": true,
+  "max_answer_words": 100,
+  "top_k": 5,
+  "chunk_words": 140,
+  "min_relevance": {"coverage": 0.25, "bm25": 1.0},
+
+  "handoff": {
+    "label": "Contact customer service",
+    "url": "https://alderbrook.example.com/contact",
+    "topics": ["\\blawyers?\\b", "\\bsue\\b", "\\bcourt\\b", "legal advice", "chargeback", "\\bcomplain(t)? to\\b"]
+  },
+
+  "greeting": "Hi! I'm the Alderbrook assistant. I answer questions about delivery, returns, warranty and payments from our help documents, and I show you where each answer comes from.",
+  "suggestions": [
+    "How long do I have to return something?",
+    "When is delivery free?",
+    "What is the warranty on garden furniture?"
+  ],
+  "accent_color": "#2f6f4f",
+  "limits": {"per_ip_per_hour": 30, "per_day": 100, "max_question_chars": 500},
+  "allowed_origins": ["*"],
+  "telegram": {"enabled": false}
+}

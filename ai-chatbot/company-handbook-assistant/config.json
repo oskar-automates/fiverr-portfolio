@@ -1,0 +1,33 @@
+{
+  "bot_name": "Halvorsen Help",
+  "company": "Halvorsen Freight",
+  "audience": "employees (office staff, drivers and warehouse staff)",
+  "docs_dir": "sample_data/docs",
+  "documents_language": "en",
+  "index_dir": "output/index",
+
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "server_side_fallbacks": true,
+  "max_answer_words": 120,
+  "top_k": 5,
+  "chunk_words": 140,
+  "min_relevance": {"coverage": 0.25, "bm25": 1.0},
+
+  "handoff": {
+    "label": "Ask HR in the Halvorsen People portal",
+    "url": "https://people.halvorsen.example.com/hr-request",
+    "topics": ["\\bmy (salary|pay rise|raise|contract)\\b", "\\bharass", "\\bdiscriminat", "\\bdisciplinary\\b", "\\bdismiss", "\\bfired\\b", "\\blawyer\\b", "\\bmoje? wynagrodzeni", "\\bmein(e|en)? (gehalt|vertrag)\\b"]
+  },
+
+  "greeting": "Hi! I answer questions about the Halvorsen handbook: leave, expenses, IT and safety. You can ask in English, Polish or German. For questions about your own contract or salary, I'll send you to HR.",
+  "suggestions": [
+    "How many days of annual leave do I get?",
+    "What is the hotel limit in Munich?",
+    "Ile dni urlopu mogę przenieść na następny rok?"
+  ],
+  "accent_color": "#1f4e79",
+  "limits": {"per_ip_per_hour": 30, "per_day": 300, "max_question_chars": 500},
+  "allowed_origins": ["*"],
+  "telegram": {"enabled": true}
+}

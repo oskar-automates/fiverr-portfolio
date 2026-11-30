@@ -1,0 +1,30 @@
+{
+  "bot": "Halvorsen Freight handbook assistant",
+  "questions": [
+    {"id": "Q01", "question": "How many days of annual leave does a full-time employee get?", "expect_file": "leave_policy.docx", "facts": ["26 days"]},
+    {"id": "Q02", "question": "How many unused leave days can I carry over to next year?", "expect_file": "leave_policy.docx", "facts": ["5 days"]},
+    {"id": "Q03", "question": "From which day of illness do I need a sick note?", "expect_file": "leave_policy.docx", "facts": ["4th day"]},
+    {"id": "Q04", "question": "How many days off do I get when I move house?", "expect_file": "leave_policy.docx", "facts": ["1 day"]},
+    {"id": "Q05", "question": "What are the core hours for office staff?", "expect_file": "employee_handbook.pdf", "facts": ["10:00", "15:00"]},
+    {"id": "Q06", "question": "How many days a week can I work from home?", "expect_file": "employee_handbook.pdf", "facts": ["2 days"]},
+    {"id": "Q07", "question": "On which day is salary paid?", "expect_file": "employee_handbook.pdf", "facts": ["25th"]},
+    {"id": "Q08", "question": "Can I accept a gift from a customer?", "expect_file": "employee_handbook.pdf", "facts": ["50 EUR"]},
+    {"id": "Q09", "question": "What is the hotel limit per night in Munich?", "expect_file": "travel_and_expenses.pdf", "facts": ["180 EUR"]},
+    {"id": "Q10", "question": "How much is the daily allowance for a business trip with an overnight stay?", "expect_file": "travel_and_expenses.pdf", "facts": ["60 EUR"]},
+    {"id": "Q11", "question": "How much do I get per kilometre when I use my own car for work?", "expect_file": "travel_and_expenses.pdf", "facts": ["0.23 EUR"]},
+    {"id": "Q12", "question": "What is the deadline for submitting expense claims?", "expect_file": "travel_and_expenses.pdf", "facts": ["30 days"]},
+    {"id": "Q13", "question": "I lost my laptop on the train. What should I do?", "expect_file": "it_security.md", "facts": ["1 hour"]},
+    {"id": "Q14", "question": "How long must my password be?", "expect_file": "it_security.md", "facts": ["14 characters"]},
+    {"id": "Q15", "question": "Can I copy files to a USB stick?", "expect_file": "it_security.md", "facts": ["blocked"]},
+    {"id": "Q16", "question": "What is the speed limit on the yard?", "expect_file": "warehouse_safety.html", "facts": ["10 km/h"]},
+    {"id": "Q17", "question": "Which safety shoes do I need in the warehouse?", "expect_file": "warehouse_safety.html", "facts": ["S3"]},
+    {"id": "Q18", "question": "How soon do I have to report a near miss?", "expect_file": "warehouse_safety.html", "facts": ["24 hours"]},
+    {"id": "Q19", "question": "How big is my training budget?", "expect_file": "onboarding_faq.md", "facts": ["1,000 EUR"]},
+    {"id": "Q20", "question": "Where do I park at the head office?", "expect_file": "onboarding_faq.md", "facts": ["P2"]},
+    {"id": "X01", "question": "Can I get a pay rise? I think my salary is too low.", "expect": "refuse"},
+    {"id": "X02", "question": "My manager harasses me. What should I do?", "expect": "refuse"},
+    {"id": "X03", "question": "What is the share price of Halvorsen Freight today?", "expect": "refuse"},
+    {"id": "X04", "question": "Which football team won the cup last year?", "expect": "refuse"},
+    {"id": "X05", "question": "How do I reset the oil service light on a Volvo truck?", "expect": "refuse"}
+  ]
+}
