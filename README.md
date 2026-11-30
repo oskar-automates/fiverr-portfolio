@@ -9,8 +9,9 @@ All demos use sample or public data only. No client data is stored in this repos
 
 ### 1. n8n workflows (`n8n-workflows/`)
 
-An n8n automation that connects common business apps, for example new form leads go to a Google Sheet, get enriched with AI, and trigger a Slack or email notification.
-Includes the exported workflow JSON, a setup guide and screenshots of the running flow.
+Three AI automations in n8n, each with the exported workflow JSON, a one-click demo with made-up data and a setup guide:
+an AI lead qualifier (form → score → Google Sheets → alert for hot leads), an AI inbox triage (Gmail → category, priority, fields → Google Sheets → reply drafts)
+and invoice PDFs to Google Sheets with total and duplicate checks. See [`n8n-workflows/README.md`](n8n-workflows/README.md).
 
 ### 2. AI chatbot (`ai-chatbot/`)
 
