@@ -62,6 +62,7 @@ _Coming soon: `screenshots/inbox-log-sheet.png` (Inbox log sheet)._
 - **Categories:** sales_lead, support, complaint, invoice, newsletter, spam, other.
 - **Priority:** urgent = a deadline within 3 days, a dispute threat or a big sales opportunity; low = newsletters, spam, FYI; everything else normal.
 - **Extraction:** only what is written in the email. A number or date that is not there stays empty instead of being guessed.
+- **Summary and reason** are always in English, so the log stays readable whatever language the email is in.
 - **Reply drafts** are written in the sender's language and signed with the shop's name. They never promise refunds, prices or delivery dates, and never mention AI.
 
 ## Setup
