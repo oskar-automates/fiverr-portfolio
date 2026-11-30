@@ -39,11 +39,11 @@ It is the n8n version of the Python demo [data-extraction/invoice-pdf-to-excel](
 
 The workflow in n8n: PDF upload or demo files → text → AI → rule checks → Google Sheets.
 
-_Coming soon: `screenshots/workflow.png` (Workflow in n8n)._
+![Workflow in n8n](screenshots/workflow.png)
 
 Sheet `Invoices` after the demo run: 5 OK, a wrong total, a duplicate and a scan to check.
 
-_Coming soon: `screenshots/invoices-sheet.png` (Invoices sheet)._
+![Invoices sheet](screenshots/invoices-sheet.png)
 
 ## How it works
 
