@@ -1,0 +1,36 @@
+{
+  "start_url": "https://books.toscrape.com/index.html",
+  "categories": [],
+  "details": true,
+  "max_products": 0,
+  "delay_seconds": 1.0,
+  "timeout_seconds": 20,
+  "max_retries": 3,
+  "user_agent": "product-catalog-scraper/1.0 (portfolio demo; +https://github.com/oskar-automates/fiverr-portfolio)",
+  "currency": "GBP",
+  "output_dir": "output",
+  "selectors": {
+    "category_links": ".side_categories ul li ul li a",
+    "product": "article.product_pod",
+    "product_link": "h3 a",
+    "title": "h3 a[title]",
+    "price": ".price_color",
+    "availability": ".availability",
+    "rating": ".star-rating",
+    "next_page": "li.next a",
+    "detail_title": ".product_main h1",
+    "detail_price": ".product_main .price_color",
+    "detail_availability": ".product_main .availability",
+    "detail_description": "#product_description + p",
+    "detail_image": "#product_gallery img",
+    "detail_category": ".breadcrumb li:nth-last-child(2) a",
+    "detail_table_rows": "table.table tr"
+  },
+  "shopify": {
+    "vendor": "Books to Scrape (practice site)",
+    "status": "draft"
+  },
+  "limits": {
+    "max_rows": 1000
+  }
+}
