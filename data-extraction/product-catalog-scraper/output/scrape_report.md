@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Source | https://sample-shop.example.com/index.html |
-| Scraped at (UTC) | 2026-11-30 00:23 |
+| Scraped at (UTC) | 2026-11-30 00:52 |
 | Categories | 6 |
 | Category pages read | 7 |
 | Requests | 83 |

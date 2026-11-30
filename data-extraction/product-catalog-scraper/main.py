@@ -468,15 +468,20 @@ def write_excel(path: Path, result: dict) -> None:
     header_font, header_fill = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor="2F5597")
     check_fill = PatternFill("solid", fgColor="FFF2CC")
 
-    def sheet(ws, headers, rows, widths=None):
+    def sheet(ws, headers, rows, widths=None, formats=None, extra=()):
         ws.append(headers)
         for cell in ws[1]:
             cell.font, cell.fill = header_font, header_fill
         for row in rows:
             ws.append([float(v) if isinstance(v, Decimal) else v for v in row])
         for col, name in enumerate(headers, start=1):
-            longest = max([len(name)] + [len(str(r[col - 1])) for r in rows if r[col - 1] is not None])
+            values = [str(r[col - 1]) for r in rows if r[col - 1] is not None]
+            values += [str(e[col - 1]) for e in extra if len(e) >= col and col == 1]
+            longest = max([len(name) + 2] + [len(v) for v in values])  # +2 leaves room for the filter button
             ws.column_dimensions[get_column_letter(col)].width = min((widths or {}).get(name, longest + 2), 50)
+            for r in range(2, len(rows) + 2):
+                if name in (formats or {}):
+                    ws.cell(row=r, column=col).number_format = formats[name]
         ws.freeze_panes = "A2"
         ws.auto_filter.ref = ws.dimensions
 
@@ -493,13 +498,18 @@ def write_excel(path: Path, result: dict) -> None:
         if p.checks:
             ws.cell(row=r, column=len(COLUMNS)).fill = check_fill
 
+    money = "#,##0.00"
     sheet(wb.create_sheet("By category"), ["Category", "Products", "In stock", "Average price", "Lowest price",
-                                           "Highest price", "Average rating"], category_summary(products))
+                                           "Highest price", "Average rating"], category_summary(products),
+          formats={"Average price": money, "Lowest price": money, "Highest price": money, "Average rating": "0.0"})
     ws3 = wb.create_sheet("Data quality")
-    sheet(ws3, ["Column", "Filled", "Empty", "% complete"], completeness(products))
+    facts = run_facts(result)
+    sheet(ws3, ["Column", "Filled", "Empty", "% complete"], completeness(products), formats={"% complete": "0.0"},
+          extra=facts)
     ws3.append([])
-    for label, value in run_facts(result):
+    for label, value in facts:
         ws3.append([label, value])
+        ws3.cell(row=ws3.max_row, column=1).font = Font(bold=True)
     try:
         wb.save(path)
     except PermissionError:
