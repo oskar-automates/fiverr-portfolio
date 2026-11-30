@@ -1,0 +1,799 @@
+{
+  "name": "AI Lead Qualifier (demo)",
+  "nodes": [
+    {
+      "id": "c0844b79-f7dc-48b0-b3bb-aee6660c86b2",
+      "name": "Lead Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "Get a free quote",
+        "formDescription": "Tell us about your project. We reply within one business day.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full name",
+              "fieldName": "name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Work email",
+              "fieldName": "email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company",
+              "fieldName": "company",
+              "fieldType": "text"
+            },
+            {
+              "fieldLabel": "Company size",
+              "fieldName": "company_size",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1-10"
+                  },
+                  {
+                    "option": "11-50"
+                  },
+                  {
+                    "option": "51-200"
+                  },
+                  {
+                    "option": "200+"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Budget",
+              "fieldName": "budget",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Under $1,000"
+                  },
+                  {
+                    "option": "$1,000 - $5,000"
+                  },
+                  {
+                    "option": "$5,000 - $20,000"
+                  },
+                  {
+                    "option": "Over $20,000"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "When do you want to start?",
+              "fieldName": "timeline",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "This month"
+                  },
+                  {
+                    "option": "In 1-3 months"
+                  },
+                  {
+                    "option": "Just researching"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "What do you need?",
+              "fieldName": "message",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Send",
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "Thanks! We will get back to you within one business day."
+            }
+          }
+        }
+      },
+      "webhookId": "367d5b28-fa3d-4e48-970b-67576eb199e0"
+    },
+    {
+      "id": "edd56fcf-1ea9-402c-99f8-9220ffc1382c",
+      "name": "Normalize Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        150
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "lead-id",
+              "name": "lead_id",
+              "value": "={{ \"L-\" + $now.toFormat(\"yyyyMMddHHmmss\") + \"-\" + $itemIndex }}",
+              "type": "string"
+            },
+            {
+              "id": "received",
+              "name": "received_at",
+              "value": "={{ $json.submittedAt ?? $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "name",
+              "name": "name",
+              "value": "={{ ($json.name ?? \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "email",
+              "name": "email",
+              "value": "={{ ($json.email ?? \"\").trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "company",
+              "name": "company",
+              "value": "={{ ($json.company ?? \"\").trim() || \"(not given)\" }}",
+              "type": "string"
+            },
+            {
+              "id": "size",
+              "name": "company_size",
+              "value": "={{ $json.company_size ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "budget",
+              "name": "budget",
+              "value": "={{ $json.budget ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "timeline",
+              "name": "timeline",
+              "value": "={{ $json.timeline ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "message",
+              "name": "message",
+              "value": "={{ ($json.message ?? \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "source",
+              "name": "source",
+              "value": "={{ $json.formMode === \"demo\" ? \"demo data\" : \"website form\" }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fd186a2a-43b0-43d9-8fe5-d98f39f0f2d0",
+      "name": "Run Demo With Sample Leads",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "302255b3-03fe-4d3e-a71e-bce83dcfeac0",
+      "name": "Sample Leads (made-up data)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Five made-up leads for the demo. No real people or companies.\nconst leads = [\n  { name: 'Anna Keller', email: 'anna@northpeak-demo.com', company: 'NorthPeak Outdoor', company_size: '11-50', budget: '$5,000 - $20,000', timeline: 'This month', message: 'We sell hiking gear on Shopify. Our team copies every order into a Google Sheet and emails the warehouse by hand. We want this automated before the Christmas rush. Can you start next week?' },\n  { name: 'Tom Briggs', email: 'tom.briggs@example.com', company: '', company_size: '1-10', budget: 'Under $1,000', timeline: 'Just researching', message: 'hi, just looking what AI can do. maybe later' },\n  { name: 'Laura Mendes', email: 'laura@brightdental-demo.com', company: 'Bright Dental Clinic', company_size: '11-50', budget: '$1,000 - $5,000', timeline: 'In 1-3 months', message: 'Patients book by phone and email. We would like booking requests from our website form to go to our calendar and a confirmation email to be sent. Not urgent, planning for Q1.' },\n  { name: 'Mark Olsen', email: 'm.olsen@fjordlogistics-demo.com', company: 'Fjord Logistics', company_size: '200+', budget: 'Over $20,000', timeline: 'This month', message: 'We receive about 400 supplier invoices per month as PDF. We need them read automatically and pushed into our ERP with a review step for anything unusual. Decision this month, I am the operations director.' },\n  { name: 'Free Crypto', email: 'win@promo-demo.biz', company: 'Promo', company_size: '1-10', budget: 'Under $1,000', timeline: 'This month', message: 'Earn 500% returns now!!! Click our link to invest' }\n];\nconst now = new Date().toISOString();\nreturn leads.map(l => ({ json: { ...l, submittedAt: now, formMode: 'demo' } }));"
+      }
+    },
+    {
+      "id": "5dd96c35-dfe5-4b0c-96ef-1e9a885cdbff",
+      "name": "AI Lead Scorer",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        660,
+        150
+      ],
+      "parameters": {
+        "promptType": "define",
+        "hasOutputParser": true,
+        "text": "=Score this inbound lead.\n\nName: {{ $json.name }}\nEmail: {{ $json.email }}\nCompany: {{ $json.company }} ({{ $json.company_size }} employees)\nBudget: {{ $json.budget }}\nTimeline: {{ $json.timeline }}\nMessage: {{ $json.message }}",
+        "options": {
+          "systemMessage": "You qualify inbound leads for a small automation agency that builds AI workflows, chatbots and data automations for small and mid-size businesses.\n\nScoring rubric (0-100):\n- Fit (0-40): a clear business process we can automate, a real company, a work email.\n- Budget (0-30): Over $20,000 = 30, $5,000-$20,000 = 25, $1,000-$5,000 = 15, Under $1,000 = 5.\n- Urgency (0-20): This month = 20, In 1-3 months = 10, Just researching = 2.\n- Authority (0-10): the person says they decide or own the budget.\n\nTiers: hot = 70+, warm = 40-69, cold = below 40, spam = promotions, scams, nonsense or no real request (score 0).\n\nWrite reply_draft in the lead's language, friendly and specific to what they wrote, ending with one question or a call booking suggestion. Never promise prices or dates. Leave reply_draft empty for spam.\n\nExamples:\n- \"We get 300 PDF invoices a month, need them in our ERP, I am the CFO, budget over $20k, this month\" -> hot, about 90.\n- \"just curious what AI can do\" with Under $1,000 and Just researching -> cold, about 15.",
+          "enableStreaming": false
+        }
+      }
+    },
+    {
+      "id": "a1d48828-a2c5-4ca3-8fc9-a14ecede0666",
+      "name": "OpenAI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        600,
+        380
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "options": {
+          "reasoningEffort": "low"
+        }
+      }
+    },
+    {
+      "id": "7faef795-ba27-4ee0-a754-fcba03b1aa53",
+      "name": "Lead Score Format",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        800,
+        380
+      ],
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"score\": { \"type\": \"integer\", \"minimum\": 0, \"maximum\": 100 },\n    \"tier\": { \"type\": \"string\", \"enum\": [\"hot\", \"warm\", \"cold\", \"spam\"] },\n    \"reasoning\": { \"type\": \"string\", \"description\": \"One or two sentences on why\" },\n    \"service_needed\": { \"type\": \"string\", \"description\": \"Short label, e.g. Shopify order automation\" },\n    \"next_step\": { \"type\": \"string\", \"description\": \"What the sales person should do next\" },\n    \"reply_subject\": { \"type\": \"string\" },\n    \"reply_draft\": { \"type\": \"string\", \"description\": \"Personal reply to the lead, max 120 words, empty for spam\" }\n  },\n  \"required\": [\"score\", \"tier\", \"reasoning\", \"service_needed\", \"next_step\", \"reply_subject\", \"reply_draft\"]\n}"
+      }
+    },
+    {
+      "id": "a55ff25f-b848-4893-baed-cb62197c8194",
+      "name": "Build Sheet Row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        900,
+        150
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r1",
+              "name": "Lead ID",
+              "value": "={{ $('Normalize Lead').item.json.lead_id }}",
+              "type": "string"
+            },
+            {
+              "id": "r2",
+              "name": "Received",
+              "value": "={{ $('Normalize Lead').item.json.received_at }}",
+              "type": "string"
+            },
+            {
+              "id": "r3",
+              "name": "Name",
+              "value": "={{ $('Normalize Lead').item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "r4",
+              "name": "Email",
+              "value": "={{ $('Normalize Lead').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "r5",
+              "name": "Company",
+              "value": "={{ $('Normalize Lead').item.json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "r6",
+              "name": "Budget",
+              "value": "={{ $('Normalize Lead').item.json.budget }}",
+              "type": "string"
+            },
+            {
+              "id": "r7",
+              "name": "Timeline",
+              "value": "={{ $('Normalize Lead').item.json.timeline }}",
+              "type": "string"
+            },
+            {
+              "id": "r8",
+              "name": "Message",
+              "value": "={{ $('Normalize Lead').item.json.message }}",
+              "type": "string"
+            },
+            {
+              "id": "r9",
+              "name": "Score",
+              "value": "={{ $json.output.score }}",
+              "type": "number"
+            },
+            {
+              "id": "r10",
+              "name": "Tier",
+              "value": "={{ $json.output.tier }}",
+              "type": "string"
+            },
+            {
+              "id": "r11",
+              "name": "Why",
+              "value": "={{ $json.output.reasoning }}",
+              "type": "string"
+            },
+            {
+              "id": "r12",
+              "name": "Service needed",
+              "value": "={{ $json.output.service_needed }}",
+              "type": "string"
+            },
+            {
+              "id": "r13",
+              "name": "Next step",
+              "value": "={{ $json.output.next_step }}",
+              "type": "string"
+            },
+            {
+              "id": "r14",
+              "name": "Reply subject",
+              "value": "={{ $json.output.reply_subject }}",
+              "type": "string"
+            },
+            {
+              "id": "r15",
+              "name": "Reply draft",
+              "value": "={{ $json.output.reply_draft }}",
+              "type": "string"
+            },
+            {
+              "id": "r16",
+              "name": "Source",
+              "value": "={{ $('Normalize Lead').item.json.source }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dc87e711-af22-4d70-a216-620dc4d8cc51",
+      "name": "Save Lead to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "authentication": "oAuth2",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "AI Lead Qualifier"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Received",
+              "displayName": "Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tier",
+              "displayName": "Tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Why",
+              "displayName": "Why",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service needed",
+              "displayName": "Service needed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Next step",
+              "displayName": "Next step",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply subject",
+              "displayName": "Reply subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply draft",
+              "displayName": "Reply draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "179ad23f-3b07-4673-b306-da540d3e8c5b",
+      "name": "Is Hot Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        260
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.Tier }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "hot"
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "66a8dc23-2630-4594-82cd-c677aae68ca7",
+      "name": "Alert Sales About Hot Lead",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1360,
+        240
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "authentication": "oAuth2",
+        "sendTo": "sales@example.com",
+        "subject": "=Hot lead ({{ $json.Score }}/100): {{ $json.Name }}, {{ $json.Company }}",
+        "emailType": "text",
+        "message": "=New hot lead from the website form.\n\nName: {{ $json.Name }}\nEmail: {{ $json.Email }}\nCompany: {{ $json.Company }}\nBudget: {{ $json.Budget }}\nTimeline: {{ $json.Timeline }}\n\nWhy hot: {{ $json.Why }}\nNext step: {{ $json[\"Next step\"] }}\n\nTheir message:\n{{ $json.Message }}\n\nSuggested reply (review before sending):\nSubject: {{ $json[\"Reply subject\"] }}\n{{ $json[\"Reply draft\"] }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "webhookId": "02bf6508-6600-4fb3-9284-c6dd544dc7d6"
+    },
+    {
+      "id": "1d60350b-8ffd-45e5-9d63-110e57e41289",
+      "name": "Sticky Note a0cb4f21",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -420
+      ],
+      "parameters": {
+        "content": "## AI Lead Qualifier\nA lead fills in the form (or run the demo with 5 made-up leads).\n1. Normalize the fields\n2. AI scores the lead 0-100: hot / warm / cold / spam, with the reason\n3. AI writes a personal reply draft (never sent automatically)\n4. Every lead is saved to Google Sheets\n5. Hot leads trigger an email alert to sales\n\n**Setup:** connect OpenAI, Google Sheets and Gmail credentials, pick your sheet (tab \"Leads\"), set your sales inbox.",
+        "color": 4,
+        "width": 520,
+        "height": 300
+      }
+    },
+    {
+      "id": "79d05120-fc7e-42a4-8b58-f5b8ec2a28e5",
+      "name": "Sticky Note 63f6bea8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        624,
+        48
+      ],
+      "parameters": {
+        "content": "### Scoring rubric\nFit 40 + Budget 30 + Urgency 20 + Authority 10.\nEdit the system message of **AI Lead Scorer** to match your ideal customer.",
+        "color": 7,
+        "width": 288,
+        "height": 224
+      }
+    }
+  ],
+  "connections": {
+    "Lead Form": {
+      "main": [
+        [
+          {
+            "node": "Normalize Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Lead": {
+      "main": [
+        [
+          {
+            "node": "AI Lead Scorer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Demo With Sample Leads": {
+      "main": [
+        [
+          {
+            "node": "Sample Leads (made-up data)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Leads (made-up data)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Lead Scorer": {
+      "main": [
+        [
+          {
+            "node": "Build Sheet Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Lead Scorer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Score Format": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Lead Scorer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Sheet Row": {
+      "main": [
+        [
+          {
+            "node": "Save Lead to Google Sheets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Is Hot Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Hot Lead?": {
+      "main": [
+        [
+          {
+            "node": "Alert Sales About Hot Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodeGroups": [
+    {
+      "id": "d0be8de3-f405-40fe-89bb-421167dfa8df",
+      "name": "Score with AI",
+      "nodeNames": [
+        "AI Lead Scorer",
+        "OpenAI Model",
+        "Lead Score Format"
+      ],
+      "description": "AI reads the lead and returns score, tier, reason, next step and a reply draft as structured JSON"
+    },
+    {
+      "id": "8c552326-1a01-42dc-bd13-236dc22fa43c",
+      "name": "Demo data",
+      "nodeNames": [
+        "Sample Leads (made-up data)"
+      ],
+      "description": "Five made-up leads (hot, warm, cold, spam) so the workflow can be tried without the form"
+    },
+    {
+      "id": "07264a28-85a1-45f9-a556-e648bcd83119",
+      "name": "Save and alert",
+      "nodeNames": [
+        "Build Sheet Row",
+        "Save Lead to Google Sheets",
+        "Is Hot Lead?",
+        "Alert Sales About Hot Lead"
+      ],
+      "description": "Every lead goes to Google Sheets; hot leads also send an email alert with the AI reply draft"
+    }
+  ],
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

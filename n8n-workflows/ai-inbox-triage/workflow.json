@@ -1,0 +1,754 @@
+{
+  "name": "AI Inbox Triage (demo)",
+  "nodes": [
+    {
+      "id": "a74bf290-f48f-4ede-8306-cef1960c4791",
+      "name": "New Unread Email",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "authentication": "oAuth2",
+        "event": "messageReceived",
+        "simple": false,
+        "maxResults": 10,
+        "filters": {
+          "q": "in:inbox -category:promotions -category:social",
+          "readStatus": "unread"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "dfa3e896-cfc0-44c5-8797-d92f0ccf1e2e",
+      "name": "Normalize Email",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        150
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "mid",
+              "name": "message_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "tid",
+              "name": "thread_id",
+              "value": "={{ $json.threadId ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "src",
+              "name": "source",
+              "value": "={{ $json.source ?? \"gmail\" }}",
+              "type": "string"
+            },
+            {
+              "id": "from",
+              "name": "from",
+              "value": "={{ $json.from_raw ?? (($json.from?.value?.[0]?.name ?? \"\") + \" <\" + ($json.from?.value?.[0]?.address ?? \"\") + \">\") }}",
+              "type": "string"
+            },
+            {
+              "id": "addr",
+              "name": "from_email",
+              "value": "={{ $json.from?.value?.[0]?.address ?? ($json.from_raw ?? \"\").match(/<([^>]+)>/)?.[1] ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "subj",
+              "name": "subject",
+              "value": "={{ $json.subject ?? \"(no subject)\" }}",
+              "type": "string"
+            },
+            {
+              "id": "body",
+              "name": "body",
+              "value": "={{ ($json.text ?? $json.snippet ?? \"\").slice(0, 4000) }}",
+              "type": "string"
+            },
+            {
+              "id": "date",
+              "name": "received_at",
+              "value": "={{ $json.date ?? $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "11a3222f-4421-4581-8362-ed26ad3c9f9e",
+      "name": "Run Demo With Sample Emails",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "01632d90-ab3e-40c5-968f-7ce6c34ebfa7",
+      "name": "Sample Emails (made-up data)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Six made-up emails for the demo. No real people or companies.\nconst emails = [\n  { from: 'Jane Doe <jane.doe@example.com>', subject: 'Order #4471 arrived damaged', text: 'Hi, my order #4471 (ceramic teapot) arrived today with a broken lid. The box was crushed. Can you send a replacement? I need it before Saturday, it is a gift. Thanks, Jane' },\n  { from: 'Peter Lang <peter@langbau-demo.de>', subject: 'Quote request: 40 custom mugs with logo', text: 'Hello, we are a construction company with 35 employees and would like 40 mugs with our logo for our Christmas party on 18 December. What would that cost and how fast can you deliver? Best regards, Peter Lang, Office Manager' },\n  { from: 'Accounts <billing@cloudhost-demo.com>', subject: 'Invoice INV-2026-1187 due 15 Dec', text: 'Dear customer, please find your invoice INV-2026-1187 for 249.00 USD for the Business hosting plan (December). Payment is due on 15 December 2026. Thank you.' },\n  { from: 'SEO Wizard <growth@rank-fast-demo.biz>', subject: 'Get #1 on Google in 7 days!!!', text: 'We guarantee page 1 rankings in one week. Reply YES for our 90% discount. Limited offer!!!' },\n  { from: 'Maria Rossi <maria.rossi@example.com>', subject: 'Re: return label', text: 'Hi again, I still have not received the return label you promised last week for order #4398. This is the third time I am asking. If I do not get it by Friday I will open a dispute.' },\n  { from: 'Newsletter <news@supplier-demo.com>', subject: 'November product update', text: 'Here is what is new this month: 3 new glaze colours, updated shipping times, holiday opening hours.' }\n];\nreturn emails.map((e, i) => ({ json: { id: 'demo-' + (i + 1), threadId: '', from_raw: e.from, subject: e.subject, text: e.text, date: new Date().toISOString(), source: 'demo data' } }));"
+      }
+    },
+    {
+      "id": "cca566b5-82f0-46ac-b83d-269b4e3dca56",
+      "name": "AI Email Triage",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        660,
+        150
+      ],
+      "parameters": {
+        "promptType": "define",
+        "hasOutputParser": true,
+        "text": "=Triage this email.\n\nFrom: {{ $json.from }}\nSubject: {{ $json.subject }}\nReceived: {{ $json.received_at }}\n\n{{ $json.body }}",
+        "options": {
+          "systemMessage": "You triage the shared inbox of a small online shop that sells handmade ceramics.\n\nCategories:\n- sales_lead: someone asks for a quote, bulk or custom order, partnership.\n- support: a customer needs help with an order, delivery or product.\n- complaint: an unhappy customer, repeated request, refund or dispute threat.\n- invoice: a bill, payment request or receipt from a supplier.\n- newsletter: updates or marketing from a known supplier or tool.\n- spam: unsolicited promotions, SEO offers, scams.\n- other: anything else.\n\nPriority: urgent = deadline within 3 days, dispute threat, or a big sales opportunity; low = newsletter, spam, other FYI; otherwise normal.\n\nExtract only what is written in the email. Never guess numbers or dates; leave the field empty instead. For company, use the name from the signature or text, or the sender's domain name if it is clearly a company domain.\n\nneeds_reply is true for sales_lead, support and complaint. Write reply_draft in the sender's language, polite and specific, signed \"The Clay & Co team\". Do not promise refunds, prices or delivery dates; say the team will confirm. Do not mention AI, drafts or reviews in the reply text.",
+          "enableStreaming": false
+        }
+      }
+    },
+    {
+      "id": "430f2f88-8519-46f9-9c7a-3509ad21379a",
+      "name": "OpenAI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        600,
+        380
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "options": {
+          "reasoningEffort": "low"
+        }
+      }
+    },
+    {
+      "id": "124b7ebd-47f9-4e7f-a5c9-c947f9e33641",
+      "name": "Triage Format",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        800,
+        380
+      ],
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"category\": { \"type\": \"string\", \"enum\": [\"sales_lead\", \"support\", \"complaint\", \"invoice\", \"newsletter\", \"spam\", \"other\"] },\n    \"priority\": { \"type\": \"string\", \"enum\": [\"urgent\", \"normal\", \"low\"] },\n    \"summary\": { \"type\": \"string\", \"description\": \"One sentence, max 25 words\" },\n    \"sender_name\": { \"type\": \"string\" },\n    \"company\": { \"type\": \"string\", \"description\": \"Empty if unknown\" },\n    \"order_or_invoice_number\": { \"type\": \"string\", \"description\": \"Empty if none\" },\n    \"amount\": { \"type\": \"string\", \"description\": \"With currency, empty if none\" },\n    \"due_date\": { \"type\": \"string\", \"description\": \"YYYY-MM-DD, empty if none\" },\n    \"needs_reply\": { \"type\": \"boolean\" },\n    \"reply_draft\": { \"type\": \"string\", \"description\": \"Reply in the sender language, max 120 words, empty if needs_reply is false\" },\n    \"reasoning\": { \"type\": \"string\", \"description\": \"Why this category and priority\" }\n  },\n  \"required\": [\"category\", \"priority\", \"summary\", \"sender_name\", \"company\", \"order_or_invoice_number\", \"amount\", \"due_date\", \"needs_reply\", \"reply_draft\", \"reasoning\"]\n}"
+      }
+    },
+    {
+      "id": "d2c85643-d87f-4745-bf54-e337407cfe6f",
+      "name": "Build Inbox Log Row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        900,
+        150
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "l1",
+              "name": "Message ID",
+              "value": "={{ $('Normalize Email').item.json.message_id }}",
+              "type": "string"
+            },
+            {
+              "id": "l2",
+              "name": "Received",
+              "value": "={{ $('Normalize Email').item.json.received_at }}",
+              "type": "string"
+            },
+            {
+              "id": "l3",
+              "name": "From",
+              "value": "={{ $('Normalize Email').item.json.from }}",
+              "type": "string"
+            },
+            {
+              "id": "l4",
+              "name": "Subject",
+              "value": "={{ $('Normalize Email').item.json.subject }}",
+              "type": "string"
+            },
+            {
+              "id": "l5",
+              "name": "Category",
+              "value": "={{ $json.output.category }}",
+              "type": "string"
+            },
+            {
+              "id": "l6",
+              "name": "Priority",
+              "value": "={{ $json.output.priority }}",
+              "type": "string"
+            },
+            {
+              "id": "l7",
+              "name": "Summary",
+              "value": "={{ $json.output.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "l8",
+              "name": "Company",
+              "value": "={{ $json.output.company }}",
+              "type": "string"
+            },
+            {
+              "id": "l9",
+              "name": "Order or invoice no",
+              "value": "={{ $json.output.order_or_invoice_number }}",
+              "type": "string"
+            },
+            {
+              "id": "l10",
+              "name": "Amount",
+              "value": "={{ $json.output.amount }}",
+              "type": "string"
+            },
+            {
+              "id": "l11",
+              "name": "Due date",
+              "value": "={{ $json.output.due_date }}",
+              "type": "string"
+            },
+            {
+              "id": "l12",
+              "name": "Needs reply",
+              "value": "={{ $json.output.needs_reply ? \"yes\" : \"no\" }}",
+              "type": "string"
+            },
+            {
+              "id": "l13",
+              "name": "Reply draft",
+              "value": "={{ $json.output.reply_draft }}",
+              "type": "string"
+            },
+            {
+              "id": "l14",
+              "name": "Why",
+              "value": "={{ $json.output.reasoning }}",
+              "type": "string"
+            },
+            {
+              "id": "l15",
+              "name": "Source",
+              "value": "={{ $('Normalize Email').item.json.source }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "18b81d45-3c20-47e9-bd9f-38cac8257552",
+      "name": "Log to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "authentication": "oAuth2",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "AI Inbox Triage"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Inbox log"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Received",
+              "displayName": "Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "From",
+              "displayName": "From",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Subject",
+              "displayName": "Subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Order or invoice no",
+              "displayName": "Order or invoice no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Amount",
+              "displayName": "Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Due date",
+              "displayName": "Due date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Needs reply",
+              "displayName": "Needs reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply draft",
+              "displayName": "Reply draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Why",
+              "displayName": "Why",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "bfbc4e20-bda5-463d-b026-2c0a2c71d770",
+      "name": "Real Gmail Message?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1340,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Build Inbox Log Row').item.json.Source }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "gmail"
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "a668652f-20c8-4a91-8653-4a429d65bc89",
+      "name": "Mark Email as Read",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1560,
+        -20
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "markAsRead",
+        "authentication": "oAuth2",
+        "messageId": "={{ $('Build Inbox Log Row').item.json['Message ID'] }}"
+      },
+      "webhookId": "80945f06-1d58-4821-83a2-ca037f83dcba"
+    },
+    {
+      "id": "d0b6b3a4-5c3f-4dba-8dc7-be03274986df",
+      "name": "Draft a Reply?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        260
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json[\"Needs reply\"] }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "yes"
+            },
+            {
+              "leftValue": "={{ $json.Source }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "gmail"
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "bdeb2997-1354-4aa2-ace9-f9fda6296216",
+      "name": "Save Reply as Gmail Draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1340,
+        240
+      ],
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "authentication": "oAuth2",
+        "subject": "={{ $json.Subject.startsWith(\"Re:\") ? $json.Subject : \"Re: \" + $json.Subject }}",
+        "emailType": "text",
+        "message": "={{ $json[\"Reply draft\"] }}",
+        "options": {
+          "threadId": "={{ $('Normalize Email').item.json.thread_id }}",
+          "sendTo": "={{ $('Normalize Email').item.json.from_email }}"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "webhookId": "75ca04d1-f7d8-4528-998c-91ddbb0fe64e"
+    },
+    {
+      "id": "97a00cc1-9c53-4c5d-af32-26016e6d3774",
+      "name": "Sticky Note a8d6ec55",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -440
+      ],
+      "parameters": {
+        "content": "## AI Inbox Triage\nEvery new unread email (or 6 made-up demo emails):\n1. AI sorts it: sales lead, support, complaint, invoice, newsletter, spam, other\n2. Sets priority and pulls out order/invoice no., amount, due date\n3. Logs everything to Google Sheets\n4. For leads, support and complaints it saves a reply **draft** in Gmail. Nothing is sent automatically.\n5. Marks the email as read only after it is logged.\n\n**Setup:** connect Gmail, Google Sheets and OpenAI, pick your sheet (tab \"Inbox log\").",
+        "color": 4,
+        "width": 540,
+        "height": 320
+      }
+    }
+  ],
+  "connections": {
+    "New Unread Email": {
+      "main": [
+        [
+          {
+            "node": "Normalize Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Email": {
+      "main": [
+        [
+          {
+            "node": "AI Email Triage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Demo With Sample Emails": {
+      "main": [
+        [
+          {
+            "node": "Sample Emails (made-up data)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Emails (made-up data)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Email Triage": {
+      "main": [
+        [
+          {
+            "node": "Build Inbox Log Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Email Triage",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triage Format": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Email Triage",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Inbox Log Row": {
+      "main": [
+        [
+          {
+            "node": "Log to Google Sheets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Draft a Reply?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Real Gmail Message?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Real Gmail Message?": {
+      "main": [
+        [
+          {
+            "node": "Mark Email as Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft a Reply?": {
+      "main": [
+        [
+          {
+            "node": "Save Reply as Gmail Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodeGroups": [
+    {
+      "id": "30caaa97-c201-48b5-9183-96dc961d4206",
+      "name": "Demo data",
+      "nodeNames": [
+        "Sample Emails (made-up data)"
+      ],
+      "description": "Six made-up emails covering every category, so the workflow can be tried without Gmail"
+    },
+    {
+      "id": "7678a42d-3b77-41fc-af29-892b5a52c015",
+      "name": "Classify with AI",
+      "nodeNames": [
+        "AI Email Triage",
+        "OpenAI Model",
+        "Triage Format"
+      ],
+      "description": "AI returns category, priority, summary, extracted fields and a reply draft as structured JSON"
+    },
+    {
+      "id": "9b1338fb-660f-4d22-be00-e45c8f620e57",
+      "name": "Log and mark as read",
+      "nodeNames": [
+        "Log to Google Sheets",
+        "Real Gmail Message?",
+        "Mark Email as Read"
+      ],
+      "description": "Every email goes to Google Sheets; real Gmail messages are marked read only after the row is saved"
+    },
+    {
+      "id": "8a83ce8b-ba00-46b8-be6c-1d6985c60a73",
+      "name": "Reply drafts",
+      "nodeNames": [
+        "Draft a Reply?",
+        "Save Reply as Gmail Draft"
+      ],
+      "description": "Leads, support and complaints get a reply saved as a Gmail draft for a human to review"
+    }
+  ],
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,599 @@
+{
+  "name": "Invoice PDF to Google Sheets (demo)",
+  "nodes": [
+    {
+      "id": "65bc1472-63a3-4fd0-aa29-f37204e2f903",
+      "name": "Upload Invoice PDF",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "Upload supplier invoices",
+        "formDescription": "Upload a supplier invoice as PDF. It is read, checked and added to the invoice sheet.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Invoice PDF",
+              "fieldName": "data",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".pdf",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Upload",
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "Thanks, the invoice is being processed."
+            }
+          }
+        }
+      },
+      "webhookId": "8de59d08-22cb-4338-a16f-c29703179cd4"
+    },
+    {
+      "id": "700e0472-8b0f-491e-be8b-5d0e07ed9bc6",
+      "name": "Read PDF Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        150
+      ],
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "data",
+        "options": {
+          "joinPages": true,
+          "keepSource": "both"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "86ce6207-c410-4289-9147-f8a3abf0f136",
+      "name": "Run Demo With Sample Invoices",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "62ca3e62-b518-44b1-a0c1-23df96dfeb19",
+      "name": "Sample Invoice Files",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Eight made-up supplier invoices from the public portfolio repo (data-extraction demo).\n// Planted problems: a wrong total, a duplicate, a scanned PDF.\nconst base = 'https://raw.githubusercontent.com/oskar-automates/fiverr-portfolio/main/data-extraction/invoice-pdf-to-excel/sample_data/invoices/';\nconst files = [\n  'Brightline_INV_BOS-1064.pdf',\n  'invoice-KP-2026-0194.pdf',\n  'summitstack-ssh-2026-1052.pdf',\n  'HC_0198_harbourside.pdf',\n  'Brightline_INV_BOS-1077.pdf',\n  'Pinecrest invoice 1044.pdf',\n  'Pinecrest invoice 1044 (1).pdf',\n  'scan_20261104_584.pdf'\n];\nreturn files.map(f => ({ json: { file_name: f, url: base + encodeURIComponent(f) } }));"
+      }
+    },
+    {
+      "id": "a32a973c-fbed-47d1-ade2-02ad67674864",
+      "name": "Download Sample PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "36401bf1-c486-4c46-b641-9a478129b772",
+      "name": "Has Text Layer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        150
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ ($json.text ?? \"\").trim().length }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "rightValue": 40
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "b85f0c2c-876d-48a9-91d7-3f2333f10cbb",
+      "name": "AI Invoice Reader",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1100,
+        140
+      ],
+      "parameters": {
+        "promptType": "define",
+        "hasOutputParser": true,
+        "text": "=Read this supplier invoice and return its fields.\n\n---\n{{ ($json.text ?? \"\").slice(0, 15000) }}\n---",
+        "options": {
+          "systemMessage": "You read supplier invoices for an accounts payable team.\n\nRules:\n- Copy values exactly as printed. Never correct, round or recalculate a number, even if the totals look wrong. Checks are done later.\n- Dates as YYYY-MM-DD. For dates written only with numbers, USD invoices are month first (09/05/2026 = 2026-09-05); GBP and EUR invoices are day first (31/10/2026 = 2026-10-31).\n- currency as an ISO code, guessed from the symbol: $ = USD, £ = GBP, € = EUR.\n- subtotal is the net amount before tax; tax is VAT or sales tax; total is the amount due. Use null if a value is not printed.\n- line_items: every billed line on every page. A discount is a line with a negative amount.\n- If something is unclear, say it in notes. Do not invent missing values; leave them empty.",
+          "enableStreaming": false
+        }
+      }
+    },
+    {
+      "id": "b1edbd46-1bcc-4f7b-b249-9fec66f9b0b9",
+      "name": "OpenAI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1040,
+        360
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "options": {
+          "reasoningEffort": "low"
+        }
+      }
+    },
+    {
+      "id": "6a325c6d-445d-4c5d-8cc2-0bd4ef9877d3",
+      "name": "Invoice Fields Format",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1240,
+        360
+      ],
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"vendor\": { \"type\": \"string\" },\n    \"invoice_number\": { \"type\": \"string\" },\n    \"invoice_date\": { \"type\": \"string\", \"description\": \"YYYY-MM-DD\" },\n    \"due_date\": { \"type\": \"string\", \"description\": \"YYYY-MM-DD, empty if not printed\" },\n    \"currency\": { \"type\": \"string\", \"description\": \"ISO code: USD, GBP, EUR\" },\n    \"subtotal\": { \"type\": [\"number\", \"null\"] },\n    \"tax\": { \"type\": [\"number\", \"null\"] },\n    \"total\": { \"type\": [\"number\", \"null\"] },\n    \"line_items\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"description\": { \"type\": \"string\" },\n          \"quantity\": { \"type\": [\"number\", \"null\"] },\n          \"unit_price\": { \"type\": [\"number\", \"null\"] },\n          \"amount\": { \"type\": \"number\" }\n        },\n        \"required\": [\"description\", \"quantity\", \"unit_price\", \"amount\"]\n      }\n    },\n    \"notes\": { \"type\": \"string\", \"description\": \"Anything unclear, empty if none\" }\n  },\n  \"required\": [\"vendor\", \"invoice_number\", \"invoice_date\", \"due_date\", \"currency\", \"subtotal\", \"tax\", \"total\", \"line_items\", \"notes\"]\n}"
+      }
+    },
+    {
+      "id": "a8b30839-5388-4f45-8d16-a1e953e8743c",
+      "name": "Check Totals and Duplicates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1340,
+        140
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Rule checks on what the AI read. The AI never decides if an invoice is OK.\nconst near = (a, b) => Math.abs(a - b) < 0.015;\nconst round2 = n => Math.round(n * 100) / 100;\nconst seen = new Map();\nconst rows = [];\n\nfor (let i = 0; i < $input.all().length; i++) {\n  const inv = $input.all()[i].json.output || {};\n  const src = $('Has Text Layer?').itemMatching(i);\n  let fileName = src?.binary?.data?.fileName || 'unknown.pdf';\n  try { fileName = decodeURIComponent(fileName); } catch (e) {}\n  const pages = src?.json?.numpages ?? '';\n  const lines = Array.isArray(inv.line_items) ? inv.line_items : [];\n  const issues = [];\n\n  for (const f of ['vendor', 'invoice_number', 'invoice_date']) {\n    if (!inv[f]) issues.push(f.replace('_', ' ') + ' missing');\n  }\n  if (inv.total == null) issues.push('total missing');\n\n  lines.forEach((l, n) => {\n    if (l.quantity != null && l.unit_price != null && !near(l.quantity * l.unit_price, l.amount)) {\n      issues.push('line ' + (n + 1) + ': ' + l.quantity + ' x ' + l.unit_price + ' is not ' + l.amount);\n    }\n  });\n  const linesSum = round2(lines.reduce((s, l) => s + (Number(l.amount) || 0), 0));\n  if (inv.subtotal != null && lines.length && !near(linesSum, inv.subtotal)) {\n    issues.push('lines add up to ' + linesSum.toFixed(2) + ', subtotal says ' + Number(inv.subtotal).toFixed(2));\n  }\n  if (inv.subtotal != null && inv.total != null && !near(inv.subtotal + (inv.tax || 0), inv.total)) {\n    issues.push('subtotal + tax = ' + round2(inv.subtotal + (inv.tax || 0)).toFixed(2) + ', total says ' + Number(inv.total).toFixed(2));\n  }\n  if (inv.due_date && inv.invoice_date && inv.due_date < inv.invoice_date) issues.push('due date before invoice date');\n\n  const key = (inv.vendor || '').toLowerCase().trim() + '|' + (inv.invoice_number || '').toLowerCase().trim();\n  if (inv.invoice_number && seen.has(key)) issues.push('duplicate of ' + seen.get(key));\n  else if (inv.invoice_number) seen.set(key, fileName);\n  if (inv.notes) issues.push('AI note: ' + inv.notes);\n\n  rows.push({ json: {\n    'File': fileName,\n    'Vendor': inv.vendor || '',\n    'Invoice number': inv.invoice_number || '',\n    'Invoice date': inv.invoice_date || '',\n    'Due date': inv.due_date || '',\n    'Currency': inv.currency || '',\n    'Subtotal': inv.subtotal ?? '',\n    'Tax': inv.tax ?? '',\n    'Total': inv.total ?? '',\n    'Lines': lines.length,\n    'Pages': pages,\n    'Line items': lines.map(l => (l.quantity ?? '') + ' x ' + l.description + ' = ' + l.amount).join('; '),\n    'Status': issues.length ? 'Check' : 'OK',\n    'Check': issues.join('; '),\n    'Processed': new Date().toISOString()\n  }, pairedItem: { item: i } });\n}\nreturn rows;"
+      }
+    },
+    {
+      "id": "3b11f05f-a0f6-4313-a873-aa911b92c6b8",
+      "name": "Save to Invoices Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1600,
+        300
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "authentication": "oAuth2",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "Invoice Inbox"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Invoices"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": [
+            {
+              "id": "File",
+              "displayName": "File",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Vendor",
+              "displayName": "Vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Invoice number",
+              "displayName": "Invoice number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Invoice date",
+              "displayName": "Invoice date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Due date",
+              "displayName": "Due date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Currency",
+              "displayName": "Currency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Subtotal",
+              "displayName": "Subtotal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tax",
+              "displayName": "Tax",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total",
+              "displayName": "Total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lines",
+              "displayName": "Lines",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pages",
+              "displayName": "Pages",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Line items",
+              "displayName": "Line items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Check",
+              "displayName": "Check",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Processed",
+              "displayName": "Processed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "870f176b-6e73-48d0-b40b-af6f002831a7",
+      "name": "Mark Scanned PDF for Review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        520
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "File",
+              "value": "={{ decodeURIComponent($binary.data?.fileName ?? \"unknown.pdf\") }}",
+              "type": "string"
+            },
+            {
+              "id": "s2",
+              "name": "Pages",
+              "value": "={{ $json.numpages ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "s3",
+              "name": "Status",
+              "value": "Check",
+              "type": "string"
+            },
+            {
+              "id": "s4",
+              "name": "Check",
+              "value": "scanned PDF (no text layer): type it in by hand or add the OCR step",
+              "type": "string"
+            },
+            {
+              "id": "s5",
+              "name": "Processed",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "4d99e025-3b1e-4e63-9999-9516b853ada8",
+      "name": "Sticky Note 32cf0cbc",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -460
+      ],
+      "parameters": {
+        "content": "## Invoice PDF to Google Sheets\nUpload a PDF in the form (or run the demo: 8 made-up invoices from the portfolio repo).\n1. Read the text from the PDF\n2. Scanned PDFs with no text go straight to the sheet as **Check**\n3. AI reads vendor, number, dates, currency, totals and every line\n4. Rule checks (not AI): lines x price, lines = subtotal, subtotal + tax = total, due date, duplicates\n5. One row per invoice in Google Sheets, with Status OK / Check and the reason\n\n**Setup:** connect Google Sheets and OpenAI, pick your sheet (tab \"Invoices\").",
+        "color": 4,
+        "width": 560,
+        "height": 340
+      }
+    }
+  ],
+  "connections": {
+    "Upload Invoice PDF": {
+      "main": [
+        [
+          {
+            "node": "Read PDF Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read PDF Text": {
+      "main": [
+        [
+          {
+            "node": "Has Text Layer?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Demo With Sample Invoices": {
+      "main": [
+        [
+          {
+            "node": "Sample Invoice Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Invoice Files": {
+      "main": [
+        [
+          {
+            "node": "Download Sample PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Sample PDF": {
+      "main": [
+        [
+          {
+            "node": "Read PDF Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Text Layer?": {
+      "main": [
+        [
+          {
+            "node": "AI Invoice Reader",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Scanned PDF for Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Invoice Reader": {
+      "main": [
+        [
+          {
+            "node": "Check Totals and Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Invoice Reader",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invoice Fields Format": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Invoice Reader",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Totals and Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Save to Invoices Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Scanned PDF for Review": {
+      "main": [
+        [
+          {
+            "node": "Save to Invoices Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodeGroups": [
+    {
+      "id": "ca046ecd-ccf4-41d4-bc40-c15a0b92b414",
+      "name": "Demo data",
+      "nodeNames": [
+        "Sample Invoice Files",
+        "Download Sample PDF"
+      ],
+      "description": "Downloads 8 made-up invoices (incl. a wrong total, a duplicate and a scan) from the public portfolio repo"
+    },
+    {
+      "id": "b5f35f08-b7b3-4f9b-b821-839df1e47bad",
+      "name": "Read with AI and check",
+      "nodeNames": [
+        "AI Invoice Reader",
+        "OpenAI Model",
+        "Invoice Fields Format",
+        "Check Totals and Duplicates"
+      ],
+      "description": "AI copies the fields as printed; code checks line sums, totals, dates and duplicates and sets OK / Check"
+    }
+  ],
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
