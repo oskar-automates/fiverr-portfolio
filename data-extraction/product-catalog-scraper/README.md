@@ -54,6 +54,14 @@ Sheet `Products` (1,000 rows, the product URL is clickable):
 
 ![shopify_products.csv](screenshots/shopify-csv.png)
 
+Sheet `Data quality`: how complete every column is, plus the facts of the run (requests, retries, pages that failed, robots.txt).
+
+![products.xlsx, sheet Data quality](screenshots/data-quality-xlsx-live.png)
+
+Sheet `By category`: products, stock and price range for each of the 50 categories.
+
+![products.xlsx, sheet By category](screenshots/by-category-xlsx-live.png)
+
 ## What you get
 
 `output/products.xlsx` with 3 sheets:

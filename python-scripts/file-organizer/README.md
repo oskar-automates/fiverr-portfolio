@@ -53,6 +53,20 @@ sample_files/
 └── desktop.ini
 ```
 
+## Screenshots
+
+Before: `sample_files/` with 41 loose files (`IMG_1234`, `Invoice final (2)`, `Contract - Copy` ...).
+
+![sample_files before](screenshots/before-sample-files.png)
+
+After `python main.py --apply`: 5 folders. System files (`desktop.ini`, `.DS_Store`) are left alone.
+
+![sample_files after](screenshots/after-folders.png)
+
+Inside `Spreadsheets/`: every file is named `YYYY-MM-DD_type_name`, so they sort by date.
+
+![Spreadsheets folder after](screenshots/after-spreadsheets.png)
+
 ## What you get
 
 - **Dry run (default):** `python main.py` only prints the plan and saves it to `output/rename_plan.csv`. Nothing is changed. Open the CSV in Excel to check every new name first.

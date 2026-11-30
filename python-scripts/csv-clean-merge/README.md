@@ -33,6 +33,24 @@ Chloe Davis was in both files, so the newsletter copy went to `duplicates_remove
 **Totals for the sample data:** 500 rows in, 10 empty rows removed, 72 duplicates removed, 8 rows sent for review, **410 clean rows out**.
 See [`output/change_report.md`](output/change_report.md) for the full report.
 
+## Screenshots
+
+Before: `customers_shop.csv` opened in Excel. Mixed upper and lower case, spaces in front of names, phone numbers and dates in many formats, an empty row.
+
+![customers_shop.csv before cleaning](screenshots/before-customers-shop-csv.png)
+
+After: `clean_customers.xlsx`, sheet `clean`. One format for names, phones and dates, sorted, and every row says where it came from.
+
+![clean_customers.xlsx, sheet clean](screenshots/clean-xlsx.png)
+
+Sheet `duplicates_removed`: every duplicate that was dropped and the row it was merged into (`kept_from`).
+
+![clean_customers.xlsx, sheet duplicates_removed](screenshots/duplicates-removed-xlsx.png)
+
+Sheet `needs_review`: rows the script did not guess, with the reason.
+
+![clean_customers.xlsx, sheet needs_review](screenshots/needs-review-xlsx.png)
+
 ## What you get
 
 `output/clean_customers.xlsx` with 3 sheets:
