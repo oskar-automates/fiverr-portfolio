@@ -133,7 +133,7 @@ Without a key the bot works in offline mode (quotes sentences). For written answ
 2. Copy `.env.example` to `.env` and paste the key after `ANTHROPIC_API_KEY=`. The `.env` file is never uploaded anywhere.
 3. Run `python main.py serve` again. The first line now says `claude mode`.
 
-The model is set in `config.json` (`"model": "claude-opus-5-5"`). Every answer reports its tokens and cost, and `python main.py eval` adds them up, so you see what a question costs on your own documents before going live.
+The model is set in `config.json`. The default is Claude Haiku 5.5 (`"model": "claude-haiku-5-5"`), the fastest and cheapest model: a typical question costs well under 0.1 cent. For long or complicated documents, switch to `claude-sonnet-5-5` or `claude-opus-5-5` (about 1 to 2 cents per question). Every answer reports its tokens and cost, and `python main.py eval` adds them up, so you see what a question costs on your own documents before going live.
 
 ## Use it on your own documents
 
@@ -165,7 +165,7 @@ Scanned PDFs (images without a text layer) and password-protected files are skip
 pytest
 ```
 
-The tests check that all 6 documents are read with their headings, that `make_sample_data.py` produces exactly the committed documents, that the 25 test questions meet the bar (right document for at least 18 of 20, all 5 refusals right), that legal questions go to a person, that the demo page serves the widget and the chat API, and that a new document is picked up without reading the others again. The engine itself has 53 more tests in [`../docbot/tests`](../docbot/tests).
+The tests check that all 6 documents are read with their headings, that `make_sample_data.py` produces exactly the committed documents, that the 25 test questions meet the bar (right document for at least 18 of 20, all 5 refusals right), that legal questions go to a person, that the demo page serves the widget and the chat API, and that a new document is picked up without reading the others again. The engine itself has 54 more tests in [`../docbot/tests`](../docbot/tests).
 
 ## What this bot does not do
 

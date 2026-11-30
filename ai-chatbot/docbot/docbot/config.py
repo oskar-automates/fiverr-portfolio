@@ -13,7 +13,7 @@ DEFAULTS: dict = {
     "docs_dir": "sample_data/docs",
     "documents_language": "en",
     "index_dir": "output/index",
-    "model": "claude-opus-5-5",
+    "model": "claude-haiku-5-5",
     "effort": "low",
     "server_side_fallbacks": True,
     "max_answer_words": 120,

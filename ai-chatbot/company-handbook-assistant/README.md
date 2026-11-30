@@ -139,7 +139,7 @@ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 2. Copy `.env.example` to `.env` and paste the key after `ANTHROPIC_API_KEY=`. The `.env` file is never uploaded anywhere.
 3. Run `python main.py serve` again. The first line now says `claude mode`.
 
-A question in another language than the documents costs two short calls (translation and answer) instead of one. Every answer reports its tokens and cost.
+The default model is Claude Haiku 5.5 (`"model"` in `config.json`), where a question costs well under 0.1 cent. A question in another language than the documents costs two short calls (translation and answer) instead of one. Every answer reports its tokens and cost.
 
 ### Turn on Telegram
 

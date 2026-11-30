@@ -21,7 +21,7 @@ All three demos use one small engine, [`docbot/`](docbot/). A client's bot is th
 2. **Passages:** about 140 words each, never across a heading, so a source reads `Returns and refunds, p. 1, Return shipping costs`.
 3. **Search:** exact words (BM25) and meaning (vectors computed locally, no extra service or key) at the same time, merged into one ranking.
 4. **Relevance gate:** if no passage covers enough of the question, the bot says it doesn't know, before any API call. Subjects in `handoff.topics` (legal questions, salary, harassment ...) always go to a person.
-5. **Answer:** Claude (Anthropic API, the client's own key) gets the 5 best passages with strict rules: only these facts, cite every sentence, `NO_ANSWER` when the answer isn't there, amounts and deadlines exactly as written. The answer comes back in the language of the question.
+5. **Answer:** Claude (Anthropic API, the client's own key; Claude Haiku 5.5 by default, one line in `config.json` to change) gets the 5 best passages with strict rules: only these facts, cite every sentence, `NO_ANSWER` when the answer isn't there, amounts and deadlines exactly as written. The answer comes back in the language of the question.
 6. **Channels:** a web API (`/api/chat`), a chat widget (`/widget.js`, Shadow DOM, no cookies) and a Telegram webhook, with a question limit per visitor and per day to protect the API budget.
 7. **Updates:** a SHA-256 fingerprint per file, so only new or changed documents are read again.
 
@@ -30,7 +30,7 @@ All three demos use one small engine, [`docbot/`](docbot/). A client's bot is th
 - `main.py` and `config.json`: bot name, documents folder, model, limits, handoff link and topics, all without changing code.
 - `make_sample_data.py`: writes the made-up documents (same result every time).
 - `eval_questions.json`: 25 test questions with the expected document and facts.
-- `tests/`: `pytest` tests on the sample documents, plus 53 engine tests in `docbot/tests/` (all file formats, damaged files, empty folder, broken config, updates, API, question limits, Telegram with a mock, answers with a stand-in for Claude).
+- `tests/`: `pytest` tests on the sample documents, plus 54 engine tests in `docbot/tests/` (all file formats, damaged files, empty folder, broken config, updates, API, question limits, Telegram with a mock, answers with a stand-in for Claude).
 - `.env.example`: the API key goes in `.env` or the host's settings, never in the repository.
 - `render.yaml`: a free web service on Render from the demo folder.
 - A README with how to run it, how to use it on your own documents and what it does not do.
