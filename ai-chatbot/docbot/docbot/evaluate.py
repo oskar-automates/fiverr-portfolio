@@ -6,10 +6,13 @@ A test file is JSON:
      "questions": [
         {"id": "Q01", "question": "How long do I have to return an item?",
          "expect_file": "returns_and_refunds.pdf", "facts": ["30 days"]},
+        {"id": "Q02", "question": "Can I return a plant?",
+         "expect_file": ["returns_and_refunds.pdf", "faq.html"], "facts": ["cannot be returned"]},
         {"id": "X01", "question": "Can you recommend a lawyer?", "expect": "refuse"}
      ]}
 
-For an answerable question the bot passes when it cites the expected file and
+For an answerable question the bot passes when it cites the expected file (or one
+of several, when the answer is in more than one document) and
 the answer contains every fact (case does not matter). For a question that is
 not covered by the documents ("expect": "refuse") it passes when the bot says
 it doesn't know or hands over to a person instead of answering.
@@ -42,7 +45,7 @@ class CaseResult:
     facts_total: int
     missing_facts: list[str] = field(default_factory=list)
     cited_files: list[str] = field(default_factory=list)
-    expect_file: str = ""
+    expect_file: str = ""     # one file, or several joined with " or "
     answer: str = ""
     latency_ms: int = 0
     cost_usd: float = 0.0
@@ -91,6 +94,10 @@ def load_cases(path: Path | str) -> tuple[str, list[dict]]:
     return data.get("bot", Path(path).stem), questions
 
 
+def _files(value) -> str:
+    return " or ".join(value) if isinstance(value, list) else str(value)
+
+
 def grade(case: dict, answer: dict) -> CaseResult:
     """Grade one answer (the dict returned by Answer.to_dict or by /api/chat)."""
     status = answer.get("status", ERROR)
@@ -103,7 +110,7 @@ def grade(case: dict, answer: dict) -> CaseResult:
     result = CaseResult(
         id=case["id"], question=case["question"], kind=kind, status=status, passed=False,
         source_hit=None, facts_found=len(facts) - len(missing), facts_total=len(facts),
-        missing_facts=missing, cited_files=files, expect_file=case.get("expect_file", ""),
+        missing_facts=missing, cited_files=files, expect_file=_files(case.get("expect_file", "")),
         answer=text, latency_ms=int(answer.get("latency_ms", 0) or 0),
         cost_usd=float(answer.get("cost_usd", 0) or 0), mode=answer.get("mode", ""),
     )
@@ -116,14 +123,15 @@ def grade(case: dict, answer: dict) -> CaseResult:
         return result
 
     expected = case["expect_file"]
-    result.source_hit = any(Path(f).name == Path(expected).name for f in files)
+    allowed = {Path(e).name for e in (expected if isinstance(expected, list) else [expected])}
+    result.source_hit = any(Path(f).name in allowed for f in files)
     result.passed = status == ANSWERED and result.source_hit and not missing
     if status in (NO_ANSWER, HANDOFF):
         result.note = "said it doesn't know, but the answer is in the documents"
     elif status == ERROR:
         result.note = "error"
     elif not result.source_hit:
-        result.note = f"cited {', '.join(sorted(set(files))) or 'nothing'} instead of {expected}"
+        result.note = f"cited {', '.join(sorted(set(files))) or 'nothing'} instead of {' or '.join(sorted(allowed))}"
     elif missing:
         result.note = "missing: " + ", ".join(missing)
     return result

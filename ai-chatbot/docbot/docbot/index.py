@@ -54,6 +54,7 @@ class Hit:
     score: float
     bm25: float
     cosine: float
+    coverage: float = 0.0  # share of the question's words (weighted by rarity) found in the passage
 
 
 @dataclass
@@ -221,7 +222,23 @@ class Index:
                 if scores[j] > 0:
                     rrf[j] += 1.0 / (60 + rank)
         order = [j for j in np.argsort(-rrf) if rrf[j] > 0][:k]
-        return [Hit(self.chunks[j], float(rrf[j]), float(bm25[j]), float(cos[j])) for j in order]
+        words = set(tokenize(query))
+        return [Hit(self.chunks[j], float(rrf[j]), float(bm25[j]), float(cos[j]), self.coverage(words, j))
+                for j in order]
+
+    def coverage(self, words: set[str], j: int) -> float:
+        """How much of the question passage j answers: 1.0 = every word is in it.
+
+        Words are weighted by how rare they are, and a word that appears in no document
+        at all counts as the rarest. "What is the weather in Utrecht tomorrow?" only
+        matches "Utrecht", so it scores low even though Utrecht is in the documents.
+        """
+        if not words:
+            return 0.0
+        unknown = math.log(1 + (len(self.chunks) + 0.5) / 0.5)
+        total = sum(self.idf.get(w, unknown) for w in words)
+        found = sum(self.idf[w] for w in words if w in self.tf[j])
+        return found / total if total else 0.0
 
     # ---------------------------------------------------------------- persistence
 

@@ -98,24 +98,36 @@ def load_pdf(path: Path, rel: str) -> tuple[list[Section], int]:
             sections.append(Section(rel, title, heading, text, page_no))
         buf = []
 
-    for page_no, runs in enumerate(page_runs, start=1):
-        if buf:
-            flush(buf_page)
-        buf_page = page_no
+    page_lines: list[list[tuple[float, str]]] = []
+    for runs in page_runs:
         line_size, line = None, ""
         lines: list[tuple[float, str]] = []
         for size, text in runs:
             for i, piece in enumerate(text.split("\n")):
                 if i > 0:
-                    lines.append((line_size or body, line))
+                    lines.append((line_size or body, line.strip()))
                     line, line_size = "", None
                 if piece.strip():
                     line += piece
                     line_size = max(line_size or 0, size)
-        lines.append((line_size or body, line))
+        lines.append((line_size or body, line.strip()))
+        page_lines.append([(sz, ln) for sz, ln in lines if ln])
+
+    # Page headers and footers ("Company · Policy name", "Page 3") repeat on every
+    # page and would end up inside the passages, so lines found on most pages go.
+    def shape(line: str) -> str:
+        return re.sub(r"\d+", "#", line.lower())
+
+    repeats = Counter(shape(ln) for lines in page_lines for ln in {ln for _, ln in lines})
+    min_repeat = max(2, (len(page_lines) + 1) // 2)
+    drop = {k for k, n in repeats.items() if n >= min_repeat and len(k) <= 120}
+
+    for page_no, lines in enumerate(page_lines, start=1):
+        if buf:
+            flush(buf_page)
+        buf_page = page_no
         for size, line in lines:
-            line = line.strip()
-            if not line:
+            if shape(line) in drop or re.fullmatch(r"(page )?# ?(of #)?", shape(line)):
                 continue
             if size >= body * 1.15 and len(line) <= 120:
                 flush(page_no)
@@ -165,7 +177,9 @@ def load_docx(path: Path, rel: str) -> tuple[list[Section], int]:
         header = [c.text.strip() for c in rows[0].cells]
         for row in rows[1:]:
             cells = [c.text.strip() for c in row.cells]
-            out.append("; ".join(f"{h}: {v}" for h, v in zip(header, cells) if v))
+            line = "; ".join(f"{h}: {v}" for h, v in zip(header, cells) if v)
+            if line:
+                out.append(line if line.endswith((".", "!", "?")) else line + ".")
         return out
 
     body = document.element.body

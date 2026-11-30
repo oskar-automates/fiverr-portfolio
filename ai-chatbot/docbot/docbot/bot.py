@@ -44,7 +44,8 @@ Rules:
 - Keep names, amounts, time limits and form names exactly as the sources write them.
 - Answer in at most {max_words} words: plain sentences or a short list, no headings, no greeting, no closing offer."""
 
-TRANSLATE_PROMPT = "Translate the user's question into English for a search over company documents. Reply with the English question only."
+TRANSLATE_PROMPT = ("Translate the user's question into {language} for a search over company documents. "
+                    "Keep names, numbers and product names as they are. Reply with the translated question only.")
 
 
 @dataclass
@@ -132,10 +133,14 @@ class Bot:
     def relevant(self, hits: list[Hit]) -> bool:
         if not hits:
             return False
+        """A cheap first filter before any API call: is any passage about this question?
+
+        Claude still answers NO_ANSWER when the passages don't contain the answer; this
+        only stops questions that share one or two words with the documents.
+        """
         limits = self.cfg["min_relevance"]
-        best_bm25 = max(h.bm25 for h in hits)
-        best_cos = max(h.cosine for h in hits)
-        return best_bm25 >= limits["bm25"] or best_cos >= limits["cosine"]
+        return (max(h.coverage for h in hits) >= limits.get("coverage", 0.25)
+                and max(h.bm25 for h in hits) >= limits.get("bm25", 1.0))
 
     def answer(self, question: str) -> Answer:
         started = time.perf_counter()
@@ -150,11 +155,12 @@ class Bot:
 
         try:
             search_query = question
-            if lang != "en" and self.llm is not None:
-                t = self.llm.complete(TRANSLATE_PROMPT, question, max_tokens=1000)
+            if lang != self.cfg.get("documents_language", "en") and self.llm is not None:
+                docs_lang = LANGUAGE_NAMES.get(self.cfg.get("documents_language", "en"), "English")
+                t = self.llm.complete(TRANSLATE_PROMPT.format(language=docs_lang), question, max_tokens=1000)
                 completions.append(t)
                 if t.text:
-                    search_query = f"{question} {t.text}"
+                    search_query = t.text
             hits = self.index.search(search_query, k=self.cfg["top_k"])
 
             if not self.relevant(hits):
@@ -202,12 +208,13 @@ class Bot:
         return completion
 
     def _answer_offline(self, result: Answer, question: str, search_query: str, hits: list[Hit]):
-        """No API key: quote the two sentences that match the question best."""
+        """No API key: quote the two sentences of the best passage that match the question best."""
         q = set(tokenize(search_query))
+        idf = self.index.idf
         best = hits[0]
         sentences = split_sentences(best.chunk.text)
-        scored = sorted(range(len(sentences)), key=lambda i: -len(q & set(tokenize(sentences[i]))))
-        keep = sorted(scored[:2])
+        scores = [sum(idf.get(w, 0) for w in q & set(tokenize(s))) for s in sentences]
+        keep = sorted(sorted(range(len(sentences)), key=lambda i: -scores[i])[:2])
         text = " ".join(sentences[i] for i in keep) if sentences else best.chunk.text
         result.status, result.text = ANSWERED, f"{text} [1]"
         result.sources = [_source(best)]

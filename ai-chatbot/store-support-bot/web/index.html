@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alderbrook Home &amp; Garden (demo shop)</title>
+<style>
+  :root { --green: #2f6f4f; --ink: #1d2521; --muted: #5d6b64; --sand: #f4efe6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: #fff; }
+  .demo { background: #1d2521; color: #e9efe9; font: 13px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 8px 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; border-bottom: 1px solid #e6e1d7; }
+  .logo { font-size: 24px; font-weight: bold; color: var(--green); letter-spacing: .02em; }
+  .logo small { display: block; font: 12px -apple-system, "Segoe UI", sans-serif; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  nav a { margin-left: 26px; color: var(--ink); text-decoration: none; font: 15px -apple-system, "Segoe UI", sans-serif; }
+  .hero { background: var(--sand); padding: 70px 40px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: 46px; line-height: 1.1; margin: 0 0 18px; }
+  .hero p { font: 18px/1.6 -apple-system, "Segoe UI", sans-serif; color: var(--muted); max-width: 520px; }
+  .btn { display: inline-block; margin-top: 14px; background: var(--green); color: #fff; padding: 13px 22px; border-radius: 8px; text-decoration: none; font: 600 15px -apple-system, "Segoe UI", sans-serif; }
+  .art { height: 300px; border-radius: 18px; background:
+      radial-gradient(circle at 30% 70%, #7fb38f 0 22%, transparent 23%),
+      radial-gradient(circle at 62% 58%, #4f8f68 0 26%, transparent 27%),
+      radial-gradient(circle at 80% 76%, #a9cf9a 0 16%, transparent 17%),
+      linear-gradient(#cfe3d6, #e9f1e4); }
+  .usp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #e6e1d7; border-bottom: 1px solid #e6e1d7; }
+  .usp div { background: #fff; padding: 18px 40px; font: 14px -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+  .usp b { color: var(--ink); display: block; font-size: 15px; }
+  section { padding: 50px 40px; }
+  h2 { font-size: 28px; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .card { border: 1px solid #e6e1d7; border-radius: 14px; overflow: hidden; font-family: -apple-system, "Segoe UI", sans-serif; }
+  .card .img { height: 150px; }
+  .card .body { padding: 14px; }
+  .card .name { font-weight: 600; font-size: 15px; }
+  .card .price { color: var(--green); font-weight: 700; margin-top: 6px; }
+  footer { background: var(--sand); padding: 30px 40px; font: 13px -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+  @media (max-width: 800px) { .hero, .usp, .grid { grid-template-columns: 1fr; } header, .hero, section, footer, .usp div { padding-left: 18px; padding-right: 18px; } nav { display: none; } }
+</style>
+</head>
+<body>
+<div class="demo">Demo shop. Alderbrook Home &amp; Garden is a made-up company: the chat assistant in the corner answers from its help documents.</div>
+<header>
+  <div class="logo">Alderbrook<small>Home &amp; Garden</small></div>
+  <nav><a href="#">Garden furniture</a><a href="#">Plants</a><a href="#">Tools</a><a href="#">Pots</a><a href="#">Help</a></nav>
+</header>
+<div class="hero">
+  <div>
+    <h1>Everything for a garden you want to sit in.</h1>
+    <p>Teak lounge sets, Alderbrook Pro battery tools and 900 kinds of plants, delivered across the Benelux, Germany, France, Austria and Denmark.</p>
+    <a class="btn" href="#">Shop the autumn range</a>
+  </div>
+  <div class="art" aria-hidden="true"></div>
+</div>
+<div class="usp">
+  <div><b>Free delivery from 75 EUR</b>Standard delivery in the Netherlands and Belgium in 2 to 4 days</div>
+  <div><b>30 days to return</b>Free returns from the Netherlands and Belgium</div>
+  <div><b>Plant Promise</b>A plant dies within 60 days? We replace it</div>
+</div>
+<section>
+  <h2>Popular this week</h2>
+  <div class="grid">
+    <div class="card"><div class="img" style="background:linear-gradient(135deg,#c89f73,#8a6240)"></div><div class="body"><div class="name">Sorrento teak bench, 150 cm</div><div class="price">349 EUR</div></div></div>
+    <div class="card"><div class="img" style="background:linear-gradient(135deg,#9fb6a8,#4c6b5a)"></div><div class="body"><div class="name">Alderbrook Pro 36V lawn mower</div><div class="price">429 EUR</div></div></div>
+    <div class="card"><div class="img" style="background:linear-gradient(135deg,#d9886a,#a4513a)"></div><div class="body"><div class="name">Terracotta pot set, 3 pieces</div><div class="price">59 EUR</div></div></div>
+    <div class="card"><div class="img" style="background:linear-gradient(135deg,#a8cf8e,#5e9152)"></div><div class="body"><div class="name">Hydrangea 'Annabelle', 3 l pot</div><div class="price">14.95 EUR</div></div></div>
+  </div>
+</section>
+<footer>Alderbrook Home &amp; Garden · Garden centre in Utrecht · alderbrook.example.com · This page exists only to show the chat widget.</footer>
+
+<!-- The whole chatbot on a website is this one line: -->
+<script src="/widget.js" defer></script>
+</body>
+</html>

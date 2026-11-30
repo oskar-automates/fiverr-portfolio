@@ -5,6 +5,7 @@
     python main.py ask "question"     answer one question in the terminal
     python main.py chat               ask questions in a loop (empty line to stop)
     python main.py serve              start the web API, widget and demo page
+    python main.py eval               check the bot against eval_questions.json
     python main.py telegram-webhook --url https://...   connect the Telegram bot
 """
 
@@ -58,6 +59,37 @@ def write_index_report(cfg: dict, report, path: Path):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def print_eval(summary) -> None:
+    for r in summary.results:
+        mark = "PASS" if r.passed else "FAIL"
+        line = f"{mark}  {r.id:<4} {r.status:<9} {r.question}"
+        print(line + (f"  <- {r.note}" if r.note else ""))
+    a, x = summary.answer_cases, summary.refuse_cases
+    print()
+    print(f"Right source:   {summary.source_hits}/{a}")
+    print(f"Facts found:    {summary.fact_hits}/{a}")
+    print(f"Refused right:  {summary.refusals_correct}/{x}")
+    print(f"Passed:         {summary.passed}/{summary.total} ({summary.mode} mode, "
+          f"median {summary.median_latency_ms} ms, ${summary.total_cost_usd:.4f} in total)")
+
+
+def _run_eval(cfg: dict, args) -> int:
+    from dataclasses import asdict
+
+    from .evaluate import load_cases, run_local, run_remote
+
+    name, cases = load_cases(args.questions)
+    if args.url:
+        summary = run_remote(args.url, cases, name)
+    else:
+        summary = run_local(Bot.from_config(cfg), cases, name)
+    print_eval(summary)
+    if args.json:
+        Path(args.json).write_text(json.dumps(asdict(summary), ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Saved {args.json}")
+    return 0
+
+
 def main(demo_dir: Path | str, argv: list[str] | None = None) -> int:
     demo_dir = Path(demo_dir)
     parser = argparse.ArgumentParser(prog="main.py", description=__doc__,
@@ -73,6 +105,10 @@ def main(demo_dir: Path | str, argv: list[str] | None = None) -> int:
     s = sub.add_parser("serve", help="start the web API and widget")
     s.add_argument("--host", default=None)
     s.add_argument("--port", type=int, default=None)
+    e = sub.add_parser("eval", help="check the bot against test questions with known answers")
+    e.add_argument("--questions", default=str(demo_dir / "eval_questions.json"))
+    e.add_argument("--url", default=None, help="ask a deployed bot instead of the local one")
+    e.add_argument("--json", default=None, help="also save the full results to this JSON file")
     t = sub.add_parser("telegram-webhook", help="point the Telegram bot at this server")
     t.add_argument("--url", required=True, help="public address of the server, e.g. https://my-bot.onrender.com")
     args = parser.parse_args(argv)
@@ -95,6 +131,9 @@ def main(demo_dir: Path | str, argv: list[str] | None = None) -> int:
             write_index_report(cfg, report, out)
             print(f"Saved {out}")
             return 0
+
+        if args.command == "eval":
+            return _run_eval(cfg, args)
 
         bot = Bot.from_config(cfg)
         if args.command == "ask":

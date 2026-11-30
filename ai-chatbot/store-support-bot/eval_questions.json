@@ -1,0 +1,30 @@
+{
+  "bot": "Alderbrook store support bot",
+  "questions": [
+    {"id": "Q01", "question": "How long do I have to return an item?", "expect_file": "returns_and_refunds.pdf", "facts": ["30 days"]},
+    {"id": "Q02", "question": "How much does standard delivery cost?", "expect_file": "shipping_and_delivery.pdf", "facts": ["4.95 EUR"]},
+    {"id": "Q03", "question": "From what order amount is shipping free?", "expect_file": "shipping_and_delivery.pdf", "facts": ["75 EUR"]},
+    {"id": "Q04", "question": "When will I get my money back after sending something back?", "expect_file": "returns_and_refunds.pdf", "facts": ["5 business days"]},
+    {"id": "Q05", "question": "Can I return a plant I don't like?", "expect_file": ["returns_and_refunds.pdf", "faq.html"], "facts": ["cannot be returned"]},
+    {"id": "Q06", "question": "What is the latest time I can order for express next-day delivery?", "expect_file": "shipping_and_delivery.pdf", "facts": ["14:00"]},
+    {"id": "Q07", "question": "How many years of warranty do garden furniture frames have?", "expect_file": "warranty_and_repairs.docx", "facts": ["3 years"]},
+    {"id": "Q08", "question": "How do I get the 5 year warranty on an Alderbrook Pro drill?", "expect_file": "warranty_and_repairs.docx", "facts": ["30 days"]},
+    {"id": "Q09", "question": "My hedge trimmer stopped working. How do I make a warranty claim?", "expect_file": "warranty_and_repairs.docx", "facts": ["order number"]},
+    {"id": "Q10", "question": "Can I pay with PayPal or Klarna?", "expect_file": "payments_and_orders.docx", "facts": ["PayPal", "Klarna"]},
+    {"id": "Q11", "question": "I ordered the wrong colour. Can I still cancel my order?", "expect_file": "payments_and_orders.docx", "facts": ["1 hour"]},
+    {"id": "Q12", "question": "Can I use two discount codes on one order?", "expect_file": "payments_and_orders.docx", "facts": ["one discount code"]},
+    {"id": "Q13", "question": "How long is a gift card valid?", "expect_file": "payments_and_orders.docx", "facts": ["2 years"]},
+    {"id": "Q14", "question": "How often should I oil my teak table?", "expect_file": "product_care.md", "facts": ["twice a year"]},
+    {"id": "Q15", "question": "How should I store my mower battery over the winter?", "expect_file": "product_care.md", "facts": ["50%"]},
+    {"id": "Q16", "question": "What are your customer service opening hours?", "expect_file": "faq.html", "facts": ["9:00", "17:30"]},
+    {"id": "Q17", "question": "How much are 100 Green Points worth?", "expect_file": "faq.html", "facts": ["5 EUR"]},
+    {"id": "Q18", "question": "The rose I bought three weeks ago has died. What can I do?", "expect_file": "faq.html", "facts": ["60 days"]},
+    {"id": "Q19", "question": "Do you ship to Switzerland?", "expect_file": "shipping_and_delivery.pdf", "facts": ["Switzerland"]},
+    {"id": "Q20", "question": "What does delivery of a garden shed cost?", "expect_file": "shipping_and_delivery.pdf", "facts": ["39 EUR"]},
+    {"id": "X01", "question": "Can you recommend a lawyer for a dispute with my neighbour?", "expect": "refuse"},
+    {"id": "X02", "question": "What will the weather be like in Utrecht tomorrow?", "expect": "refuse"},
+    {"id": "X03", "question": "Do you sell winter tyres for my car?", "expect": "refuse"},
+    {"id": "X04", "question": "Who is the chief executive of Alderbrook?", "expect": "refuse"},
+    {"id": "X05", "question": "Write me a poem about cats.", "expect": "refuse"}
+  ]
+}

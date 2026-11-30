@@ -10,4 +10,4 @@ __pycache__/
 # Excel lock files
 ~$*.xlsx
 *.egg-info/
-output/index/
+**/output/index/

@@ -23,7 +23,8 @@ STOPWORDS = frozenset(
     through to too under until up very was wasn't we were weren't what what's when where which
     while who whom why will with won't would wouldn't you your yours yourself yourselves
     also please get got need want know tell like may might must shall us one ok hi hello thanks
-    """.split()
+    many much often still really just
+    """.replace("'", "").split()
 )
 
 # A few very common words per language. Enough to tell a question in Polish or
@@ -53,6 +54,8 @@ def normalize(text: str) -> str:
 
 def stem(word: str) -> str:
     """Very light suffix stripping: 'refunds', 'refunded', 'refunding' -> 'refund'."""
+    if len(word) == 4 and word.endswith(("ies", "ied")):
+        return word[:3]  # dies, died -> die
     if len(word) <= 4 or word.isdigit():
         return word
     for suffix in _SUFFIXES:

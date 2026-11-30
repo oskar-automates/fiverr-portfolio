@@ -11,6 +11,7 @@ DEFAULTS: dict = {
     "company": "our company",
     "audience": "customers",
     "docs_dir": "sample_data/docs",
+    "documents_language": "en",
     "index_dir": "output/index",
     "model": "claude-opus-5-5",
     "effort": "low",
@@ -18,7 +19,7 @@ DEFAULTS: dict = {
     "max_answer_words": 120,
     "top_k": 5,
     "chunk_words": 140,
-    "min_relevance": {"bm25": 3.0, "cosine": 0.32},
+    "min_relevance": {"coverage": 0.25, "bm25": 1.0},
     "handoff": {
         "label": "Talk to a person",
         "url": "",
