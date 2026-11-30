@@ -39,11 +39,11 @@ The reply draft for Jane, saved in Gmail as a draft in the same thread:
 
 The workflow in n8n: new unread email → AI triage → Google Sheets, mark as read, and a Gmail draft for emails that need a reply.
 
-_Coming soon: `screenshots/workflow.png` (Workflow in n8n)._
+![Workflow in n8n](screenshots/workflow.png)
 
 Sheet `Inbox log` after the demo run.
 
-_Coming soon: `screenshots/inbox-log-sheet.png` (Inbox log sheet)._
+![Inbox log sheet](screenshots/inbox-log-sheet.png)
 
 ## How it works
 

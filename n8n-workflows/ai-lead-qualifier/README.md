@@ -17,17 +17,17 @@ All data in this demo is made up. The people and companies do not exist and e-ma
 | Mark Olsen | Fjord Logistics (200+) | Over $20,000 | This month | 400 PDF invoices a month into the ERP, decision this month, operations director |
 | Free Crypto | Promo | Under $1,000 | This month | "Earn 500% returns now!!! Click our link to invest" |
 
-**After:** sheet `Leads`, one row per lead (some columns left out). Real output of a test run on 30.11.2026 (gpt-5-mini, 28 seconds for all 5):
+**After:** sheet `Leads`, one row per lead (some columns left out). Real output of a test run on 30.11.2026 (gpt-5-mini, about 30 seconds for all 5). Scores move by a few points between runs; the tiers stay the same.
 
 | Name | Score | Tier | Service needed | Alert to sales |
 |---|---:|---|---|---|
-| Anna Keller | 85 | hot | Shopify order automation & warehouse notification workflow | yes |
+| Anna Keller | 88 | hot | Shopify order automation & warehouse notification workflow | yes |
 | Tom Briggs | 12 | cold | Introductory AI consultation | no |
-| Laura Mendes | 60 | warm | Website booking form → calendar + confirmation emails | no |
+| Laura Mendes | 65 | warm | Website booking form → calendar + confirmation emails | no |
 | Mark Olsen | 100 | hot | Automated invoice extraction + ERP integration with human review | yes |
 | Free Crypto | 0 | spam | N/A (no reply draft) | no |
 
-The reply draft the AI wrote for Anna (it is saved in the sheet and in the alert, never sent automatically):
+The reply draft the AI wrote for Anna in an earlier run (it is saved in the sheet and in the alert, never sent automatically):
 
 > Hi Anna — thanks, that's a clear use case and totally doable: automating Shopify orders into your Google Sheet and sending automated warehouse notifications before the Christmas rush. We'll need a quick look at typical order volume and a sample of your current sheet plus how you email the warehouse today. Can we book a 15-minute call this week to review those details and confirm who signs off on the work?
 
@@ -35,11 +35,11 @@ The reply draft the AI wrote for Anna (it is saved in the sheet and in the alert
 
 The workflow in n8n: form or demo data → AI score → Google Sheets, and an email alert for hot leads.
 
-_Coming soon: `screenshots/workflow.png` (Workflow in n8n)._
+![Workflow in n8n](screenshots/workflow.png)
 
 Sheet `Leads` after the demo run: score, tier, reason and reply draft for each lead.
 
-_Coming soon: `screenshots/leads-sheet.png` (Leads sheet)._
+![Leads sheet](screenshots/leads-sheet.png)
 
 ## How it works
 

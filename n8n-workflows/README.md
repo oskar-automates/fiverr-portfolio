@@ -7,7 +7,7 @@ Each demo is one exported workflow (`workflow.json`) that can be imported into a
 
 | Demo | What it does | Before → After | Package |
 |---|---|---|---|
-| [ai-lead-qualifier](ai-lead-qualifier/) | Scores every new form lead 0-100 with AI (hot / warm / cold / spam), saves it to Google Sheets with the reason and a reply draft, and emails sales when a lead is hot. | 5 form leads → sheet `Leads`: 2 hot (85, 100), 1 warm, 1 cold, 1 spam, 2 alerts | Standard |
+| [ai-lead-qualifier](ai-lead-qualifier/) | Scores every new form lead 0-100 with AI (hot / warm / cold / spam), saves it to Google Sheets with the reason and a reply draft, and emails sales when a lead is hot. | 5 form leads → sheet `Leads`: 2 hot (88, 100), 1 warm, 1 cold, 1 spam, 2 alerts | Standard |
 | [ai-inbox-triage](ai-inbox-triage/) | Sorts every new email by category and priority, pulls out order or invoice number, amount and due date, logs it to Google Sheets and saves a reply draft in Gmail. | 6 unread emails → sheet `Inbox log`: 2 urgent complaints, 1 sales lead, 1 invoice, 1 spam, 1 newsletter, 3 reply drafts | Standard |
 | [invoice-pdf-to-sheets](invoice-pdf-to-sheets/) | Reads PDF invoices with AI into Google Sheets, then checks lines, totals, dates and duplicates with code and marks anything doubtful. | 8 PDF invoices from 5 suppliers → sheet `Invoices`: 5 OK, 3 to check (wrong total, duplicate, scan) | Standard |
 
