@@ -111,7 +111,7 @@ python main.py --url "Store support bot=https://alderbrook-support-bot.onrender.
 python main.py --only "Handbook assistant"
 ```
 
-With `--url` the questions go through the bot's public API (`POST /api/chat`), exactly like a visitor's. They count towards the bot's question limit (25 questions fit in the demo bots' limit of 30 per hour), and every question costs what a visitor's question costs: with Claude Opus 5.5 about 1 to 2 cents each, so a full run of 25 questions is roughly 0.25 to 0.50 USD.
+With `--url` the questions go through the bot's public API (`POST /api/chat`), exactly like a visitor's. They count towards the bot's question limit (25 questions fit in the demo bots' limit of 30 per hour), and every question costs what a visitor's question costs: with Claude Haiku 5.5 (the default in the demo bots) well under 0.1 cent each, so a full run of 25 questions costs about 1 cent. With Claude Opus 5.5 it is about 1 to 2 cents per question, roughly 0.25 to 0.50 USD per run.
 
 ## Use it on your own chatbot
 

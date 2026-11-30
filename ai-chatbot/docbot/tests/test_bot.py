@@ -15,7 +15,7 @@ def offline_bot(cfg):
 # ---------------------------------------------------------------- config
 
 def test_config_defaults_and_paths(cfg, tmp_path):
-    assert cfg["model"] == "claude-opus-5-5"
+    assert cfg["model"] == "claude-haiku-5-5"
     assert cfg["top_k"] == 5
     assert cfg["docs_dir"] == str(tmp_path / "docs")
     assert cfg["limits"]["per_ip_per_hour"] == 3
@@ -143,3 +143,12 @@ def test_answer_serializes_to_json(offline_bot):
     d = offline_bot.answer("Do you accept PayPal?").to_dict()
     json.dumps(d)
     assert d["sources"][0]["file"] == "payments.docx"
+
+
+def test_default_model_is_haiku_without_server_side_fallback(cfg):
+    from docbot.llm import PRICES, ClaudeLLM
+
+    llm = ClaudeLLM(cfg["model"], cfg["effort"], cfg["server_side_fallbacks"], api_key="test-key-not-used")
+    assert llm.model == "claude-haiku-5-5"
+    assert llm.fallbacks is False  # the refusal fallback is only offered on larger models
+    assert cfg["model"] in PRICES
