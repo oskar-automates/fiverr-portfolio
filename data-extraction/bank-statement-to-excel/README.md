@@ -55,6 +55,20 @@ What the two checks found:
 **Totals for the sample data:** 5 statements (10 pages), **158 transactions**, 3 statements reconcile, 2 to check.
 See [`output/reconciliation_report.md`](output/reconciliation_report.md).
 
+## Screenshots
+
+Sheet `Statements`: one row per PDF, 3 reconcile and 2 to check.
+
+![transactions.xlsx, sheet Statements](screenshots/statements-xlsx.png)
+
+Sheet `Transactions`: row 52 is where the missing page shows up (yellow balance and the reason in `Check`).
+
+![transactions.xlsx, sheet Transactions](screenshots/transactions-xlsx.png)
+
+Sheet `By category`:
+
+![transactions.xlsx, sheet By category](screenshots/by-category-xlsx.png)
+
 ## What you get
 
 `output/transactions.xlsx` with 3 sheets:

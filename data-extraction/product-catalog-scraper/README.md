@@ -40,6 +40,20 @@ See [`output/scrape_report.md`](output/scrape_report.md).
 
 **On books.toscrape.com** (`python main.py`, live run on 30 Nov 2026): 50 categories, 80 category pages, **1,000 products**, 1,082 requests, 0 retries, 0 pages failed. Every column is 100% filled except Description (998 of 1,000: two books on the site have no description). With product pages and a 1-second pause between requests this takes about 20 minutes; with `--no-details` (category pages only) about 2 minutes.
 
+## Screenshots
+
+Live run on books.toscrape.com: 50 categories, 1,000 product pages, 0 failed.
+
+![Live run in the terminal](screenshots/terminal-live-run.png)
+
+Sheet `Products` (1,000 rows, the product URL is clickable):
+
+![products.xlsx, sheet Products](screenshots/products-xlsx-live.png)
+
+`shopify_products.csv` opened in Excel: every product is a `draft`, with SKU, stock, price and image.
+
+![shopify_products.csv](screenshots/shopify-csv.png)
+
 ## What you get
 
 `output/products.xlsx` with 3 sheets:
