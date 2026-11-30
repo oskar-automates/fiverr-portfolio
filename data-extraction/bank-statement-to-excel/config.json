@@ -1,0 +1,55 @@
+{
+  "input_dir": "sample_data/statements",
+  "output_dir": "output",
+  "banks": [
+    {
+      "name": "Fernhill Bank",
+      "detect": "Fernhill Bank",
+      "currency": "GBP",
+      "date_format": "%d %b",
+      "day_first": true,
+      "columns": {
+        "date": "Date",
+        "description": "Description",
+        "money_out": "Money out",
+        "money_in": "Money in",
+        "balance": "Balance"
+      },
+      "opening_labels": ["Balance brought forward"],
+      "closing_labels": ["Balance carried forward"],
+      "period_label": "Statement period",
+      "account_label": "Account number ending"
+    },
+    {
+      "name": "Bluewater Credit Union",
+      "detect": "Bluewater Credit Union",
+      "currency": "USD",
+      "date_format": "%m/%d",
+      "day_first": false,
+      "columns": {
+        "date": "Date",
+        "description": "Description",
+        "amount": "Amount",
+        "balance": "Balance"
+      },
+      "opening_labels": ["Beginning Balance"],
+      "closing_labels": ["Ending Balance"],
+      "period_label": "Statement Period",
+      "account_label": "Account ending in"
+    }
+  ],
+  "categories": {
+    "Income": ["PAYMENT FROM"],
+    "Rent and utilities": ["RENT", "ENERGY"],
+    "Payroll": ["PAYROLL"],
+    "Software and hosting": ["CLOUDDESK", "PIXELFORGE", "SUMMITSTACK", "PINECREST"],
+    "Office and print": ["STATIONERS", "KESTREL PRINT", "BRIGHTLINE OFFICE", "COURIERS"],
+    "Travel": ["CITYRAIL", "TAXIFLOW", "AIRLINES", "HOTEL"],
+    "Food and drink": ["COFFEE", "CAFE"],
+    "Bank fees": ["ACCOUNT FEE", "SERVICE FEE", "WIRE FEE"]
+  },
+  "tolerance": 0.01,
+  "limits": {
+    "max_pages": 50
+  }
+}
