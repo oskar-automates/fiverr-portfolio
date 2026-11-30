@@ -67,7 +67,7 @@ A question the documents don't cover: no guessing, a button to customer service 
 - **"I don't know" instead of guessing:** a question that the documents don't cover gets a fixed reply and a button to a person. Questions about legal matters (lawyers, court, chargebacks) always go to a person.
 - **PDF, Word, Markdown, text and HTML** in one folder. Headings are kept, so a source reads `Returns and refunds, p. 1, Return shipping costs`, not `chunk 17`.
 - **Easy updates:** add or replace a file and run `python main.py build`. Only changed files are read again.
-- **Limits that protect your budget:** 20 questions per visitor per hour and 100 per day by default, questions up to 500 characters.
+- **Limits that protect your budget:** 30 questions per visitor per hour and 100 per day in this demo, questions up to 500 characters.
 - **A test set:** 25 questions with the expected document and facts, so you can check the bot after every change (`python main.py eval`).
 - `output/index_report.md`: which files were read, how many pages and passages, and which files were skipped and why.
 
@@ -150,7 +150,7 @@ The model is set in `config.json` (`"model": "claude-opus-5-5"`). Every answer r
   "url": "https://alderbrook.example.com/contact",
   "topics": ["\\blawyers?\\b", "\\bsue\\b", "\\bcourt\\b", "legal advice", "chargeback"]
 },
-"limits": {"per_ip_per_hour": 20, "per_day": 100, "max_question_chars": 500}
+"limits": {"per_ip_per_hour": 30, "per_day": 100, "max_question_chars": 500}
 ```
 
 Scanned PDFs (images without a text layer) and password-protected files are skipped and listed in `output/index_report.md` with the reason. If something is wrong, you get a one-line message such as `Error: No documents in C:\...\docs. Supported: PDF, DOCX, MD, TXT, HTML.`

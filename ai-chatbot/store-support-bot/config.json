@@ -26,7 +26,7 @@
     "What is the warranty on garden furniture?"
   ],
   "accent_color": "#2f6f4f",
-  "limits": {"per_ip_per_hour": 20, "per_day": 100, "max_question_chars": 500},
+  "limits": {"per_ip_per_hour": 30, "per_day": 100, "max_question_chars": 500},
   "allowed_origins": ["*"],
   "telegram": {"enabled": false}
 }

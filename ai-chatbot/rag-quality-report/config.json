@@ -1,0 +1,20 @@
+{
+  "report_title": "Chatbot answer quality report",
+  "bots": [
+    {
+      "name": "Store support bot",
+      "config": "../store-support-bot/config.json",
+      "questions": "../store-support-bot/eval_questions.json",
+      "url": ""
+    },
+    {
+      "name": "Handbook assistant",
+      "config": "../company-handbook-assistant/config.json",
+      "questions": "../company-handbook-assistant/eval_questions.json",
+      "url": ""
+    }
+  ],
+  "targets": {"source_hit": 0.9, "fact_hit": 0.8, "refusal": 1.0, "median_latency_ms": 4000},
+  "pause_seconds_between_remote_questions": 1,
+  "output_dir": "output"
+}
