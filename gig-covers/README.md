@@ -16,3 +16,10 @@ Designed in Canva, 1280x769 px (Fiverr recommends 1280x769; min 712x430, max 400
 
 ## Status
 Designs are saved in Canva. PNG exports are added here as `YYYY-MM-DD_GIG_okladka-opis_vNN.png` once downloaded.
+
+## Logotypy narzędzi (decyzja Oskara, 01.12.2026)
+Oryginalne, niezmienione logo narzędzi w białej pigułce pod diagramem (neutralne oznaczenie technologii, bez sugerowania współpracy):
+- N8N: n8n, Gmail, Google Sheets
+- PY: Python, Excel
+- EXT: Python, Excel
+- RAG: bez logo (brak jednego oczywistego narzędzia).
