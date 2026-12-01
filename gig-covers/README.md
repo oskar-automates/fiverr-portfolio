@@ -18,5 +18,13 @@ All four live in one Canva design ("Fiverr gig cover image", 4 pages): [edit](ht
 - No contact details, prices, ratings or awards on any cover.
 - Original, unmodified tool logos are used as neutral technology markers (decision of the owner, 01.12.2026): Gmail, Google Sheets, Excel, Python, Acrobat, Chrome, Supabase, OpenAI, n8n. Drawn natively: vector-space icon (RAG), AI-agent robot and CRM database (N8N), New lead form (N8N).
 
+## Files
+| Gig | PNG (1280x769) |
+| --- | --- |
+| PY | [2026-12-01_PY_okladka-excel-csv_v01.png](2026-12-01_PY_okladka-excel-csv_v01.png) |
+| EXT | [2026-12-01_EXT_okladka-pdf-web-excel_v01.png](2026-12-01_EXT_okladka-pdf-web-excel_v01.png) |
+| RAG | [2026-12-01_RAG_okladka-chatbot-docs_v01.png](2026-12-01_RAG_okladka-chatbot-docs_v01.png) |
+| N8N | [2026-12-01_N8N_okladka-lead-follow-up_v01.png](2026-12-01_N8N_okladka-lead-follow-up_v01.png) |
+
 ## Status
-Designs are final in Canva (01.12.2026). PNG exports are added here as `YYYY-MM-DD_GIG_okladka-opis_vNN.png` after download from Canva (Share → Download → PNG, all pages).
+Final (01.12.2026). Source design in Canva (links above); PNG exports are in this folder.
