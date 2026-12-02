@@ -1,0 +1,1642 @@
+{
+  "name": "Estate Agency Leads Automation",
+  "nodes": [
+    {
+      "name": "Listing enquiry (portal lead)",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        208,
+        250
+      ],
+      "webhookId": "0ea5e109-0a82-4709-a735-14528b727839",
+      "parameters": {
+        "formTitle": "Listing enquiry",
+        "formDescription": "Enquiry about a specific property listing.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Listing URL",
+              "fieldType": "text",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e2f58aed-545f-4f4f-8b50-c8caebf8865c"
+    },
+    {
+      "name": "Section: 1. Intake and understanding",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 1. Intake and understanding",
+        "width": 1200,
+        "height": 1150,
+        "color": 2
+      },
+      "position": [
+        80,
+        80
+      ],
+      "id": "8b061983-7161-4923-aaa2-c4be3b18aa96"
+    },
+    {
+      "name": "Label: Listing enquiry (portal lead)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Listing enquiry (portal lead)**\nStarts here when a buyer or tenant enquires about a specific listing, with name, email, message and the listing link.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        128,
+        444
+      ],
+      "id": "1077c097-29fb-408b-b66f-c3e206479b50"
+    },
+    {
+      "name": "General enquiry (agency inbox)",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        208,
+        750
+      ],
+      "parameters": {
+        "formTitle": "General enquiry",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "webhookId": "66d94780-dfc0-4c43-be4d-6519c1f7fb7f",
+      "id": "c16bb19c-77f2-41ab-bf68-cf7f1f3fa5c7"
+    },
+    {
+      "name": "Label: General enquiry (agency inbox)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**General enquiry (agency inbox)**\nStarts here when a general enquiry arrives in the agency inbox, without a specific listing.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        128,
+        944
+      ],
+      "id": "51a76222-d5cc-4afa-859a-5950cb50a46c"
+    },
+    {
+      "name": "Normalise enquiry",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        458,
+        500
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "name",
+              "value": "={{ String($json.Name).trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "email",
+              "value": "={{ String($json.Email).trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "message",
+              "value": "={{ $json.Message }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "created_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "listing_url",
+              "value": "={{ String($json['Listing URL'] || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "channel",
+              "value": "={{ $json['Listing URL'] ? 'Listing enquiry' : 'General enquiry' }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "feee767a-9ff4-429e-aede-8005a6468e14"
+    },
+    {
+      "name": "Label: Normalise enquiry",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Normalise enquiry**\nBoth forms meet here. Tidies the fields (trim, lowercase email), adds the time and marks the channel: listing or general.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        378,
+        694
+      ],
+      "id": "4a09e3eb-aa24-4734-9131-29d40cbf69b7"
+    },
+    {
+      "name": "AI model (understand)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        708,
+        1000
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0
+        }
+      },
+      "id": "3a06b4c2-5291-4bf9-9da2-09cbcfeb7759"
+    },
+    {
+      "name": "Understand request",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        708,
+        500
+      ],
+      "parameters": {
+        "text": "={{ $json.message }}",
+        "schemaType": "fromAttributes",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "intent",
+              "type": "string",
+              "description": "One of: buy, rent, viewing, question, offer",
+              "required": true
+            },
+            {
+              "name": "budget",
+              "type": "number",
+              "description": "Maximum budget as a plain number in digits, no separators. If the person says the budget is above the most expensive property or has no limit, use 99999999. 0 if no budget is mentioned.",
+              "required": true
+            },
+            {
+              "name": "district",
+              "type": "string",
+              "description": "District or area mentioned, empty if none",
+              "required": false
+            },
+            {
+              "name": "bedrooms",
+              "type": "number",
+              "description": "Number of bedrooms, 0 if not mentioned",
+              "required": false
+            },
+            {
+              "name": "urgency",
+              "type": "string",
+              "description": "One of: low, medium, high. high = needs to move or view within about a month or says it is urgent; medium = within 1 to 3 months; low = just looking.",
+              "required": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "180f5e91-6571-44b3-b26b-2db5cdafb67c"
+    },
+    {
+      "name": "Label: Understand request",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Understand request**\nOne AI step for both channels. Reads the free-text message and pulls out intent, budget, district, bedrooms and urgency.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        705,
+        300
+      ],
+      "id": "6fd900b4-3c33-470b-8fdf-aefb1fe7e985"
+    },
+    {
+      "name": "Specific listing?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        958,
+        500
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Normalise enquiry').first().json.listing_url }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "a86f01ac-605f-4e25-a269-62171158f85f"
+    },
+    {
+      "name": "Label: Specific listing?",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Specific listing?**\nSplits the flow: enquiries with a listing link go to path A (portal and demand logic), the rest to path B (match listings).",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        878,
+        694
+      ],
+      "id": "bc387351-18f1-4539-a57a-93f5add4608c"
+    },
+    {
+      "name": "Section: Paths A and B",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 2A. Listing enquiries (portal leads)\n\n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n&nbsp;  \n\n## 2B. General enquiries (agency inbox)",
+        "width": 1870,
+        "height": 1260,
+        "color": 4
+      },
+      "position": [
+        1330,
+        80
+      ],
+      "id": "ce3bc80b-8588-4d50-b228-61ba82fba50a"
+    },
+    {
+      "name": "Detect source portal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1450,
+        250
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const n = $('Normalise enquiry').first().json;\nconst x = $('Understand request').first().json.output || {};\nconst url = n.listing_url;\nconst u = url.toLowerCase();\nconst portals = { zoopla: 'Zoopla', rightmove: 'Rightmove', onthemarket: 'OnTheMarket', spareroom: 'SpareRoom', openrent: 'OpenRent' };\nlet source = 'Direct';\nfor (const k in portals) { if (u.includes(k)) { source = portals[k]; break; } }\nconst parts = url.split('?')[0].split('/').filter(Boolean);\nconst listing_ref = (parts[parts.length - 1] || '').toUpperCase();\nreturn [{ json: { ...n, source, listing_ref, intent: x.intent || '', budget: x.budget || 0, district: x.district || '', bedrooms: x.bedrooms || 0, urgency: x.urgency || 'low' } }];"
+      },
+      "id": "27ad1fbe-82f4-4857-b260-3788c1dc25ee"
+    },
+    {
+      "name": "Label: Detect source portal",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Detect source portal**\nReads the listing link and identifies where the enquiry came from (Zoopla, Rightmove, OnTheMarket, SpareRoom, OpenRent or direct), and extracts the listing reference.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        1370,
+        444
+      ],
+      "id": "407cf4e1-a813-4acc-85f7-2e8e7e34e3b9"
+    },
+    {
+      "name": "Log source to sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1700,
+        250
+      ],
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Enquiry_Log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "value": {
+            "received_at": "={{ $json.created_at }}",
+            "source": "={{ $json.source }}",
+            "listing_ref": "={{ $json.listing_ref }}",
+            "name": "={{ $json.name }}",
+            "email": "={{ $json.email }}",
+            "message": "={{ $json.message }}",
+            "listing_url": "={{ $json.listing_url }}",
+            "enquiry_type": "={{ $json.intent }}"
+          },
+          "schema": [
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "listing_ref",
+              "displayName": "listing_ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "listing_url",
+              "displayName": "listing_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "enquiry_type",
+              "displayName": "enquiry_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "11088f48-ce5b-47e1-b42d-bb36c6ab4e1b"
+    },
+    {
+      "name": "Label: Log source to sheet",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Log source to sheet**\nSaves every enquiry with its source portal, listing reference and enquiry type in the Enquiry_Log sheet.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        1620,
+        444
+      ],
+      "id": "5074a921-addd-4440-865d-728596132606"
+    },
+    {
+      "name": "Count enquiries for listing",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1950,
+        250
+      ],
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Enquiry_Log"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "listing_ref",
+              "lookupValue": "={{ $('Detect source portal').first().json.listing_ref }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "82aeee3e-2232-491b-8a5e-aca08567cbe0",
+      "alwaysOutputData": true
+    },
+    {
+      "name": "Label: Count enquiries for listing",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Count enquiries for listing**\nLooks up all enquiries for the same listing, including this one.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        1870,
+        444
+      ],
+      "id": "fd5e8e35-be53-434c-bcb4-96c68c1e4ba4"
+    },
+    {
+      "name": "Analyse demand",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        250
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const cur = $('Detect source portal').first().json;\nconst rows = $input.all().map(i => i.json).filter(r => r.listing_ref);\nconst by = {};\nrows.forEach(r => { by[r.source] = (by[r.source] || 0) + 1; });\nconst portals_text = Object.entries(by).map(([k, v]) => k + ' ' + v).join(', ');\nconst n = rows.length;\nconst demand_level = n >= 3 ? 'High' : n === 2 ? 'Medium' : 'Low';\nreturn [{ json: { ...cur, enquiry_count: n, portals_text, demand_level } }];"
+      },
+      "id": "7ddb6971-52c1-4767-9503-87d833e4f08b"
+    },
+    {
+      "name": "Label: Analyse demand",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Analyse demand**\nCounts the enquiries, shows which portals they came from and rates the demand: Low (1), Medium (2), High (3 or more).",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        2120,
+        444
+      ],
+      "id": "ed63d551-0980-44c7-8363-4fb9900ea17f"
+    },
+    {
+      "name": "Get listing details",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2450,
+        250
+      ],
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Listings"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "id",
+              "lookupValue": "={{ $json.listing_ref }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "43df7d83-232c-476a-ad4e-603e9317a564",
+      "alwaysOutputData": true
+    },
+    {
+      "name": "Label: Get listing details",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Get listing details**\nLoads the listing's price, size, district and availability.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        2370,
+        444
+      ],
+      "id": "1e172b4f-2657-43a1-bda1-b0bb2d0e1b47"
+    },
+    {
+      "name": "Sort by priority",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        2700,
+        234
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Priority: high demand",
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Analyse demand').first().json.demand_level }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "High"
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "Priority: urgent viewing",
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Analyse demand').first().json.intent }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "viewing"
+                  },
+                  {
+                    "leftValue": "={{ $('Analyse demand').first().json.urgency }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "high"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Standard"
+        }
+      },
+      "id": "5a79643e-b7a6-49da-8022-f28027fd01c3"
+    },
+    {
+      "name": "Label: Sort by priority",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Sort by priority**\nSeparates high-demand listings and urgent viewing requests from standard enquiries.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        2620,
+        444
+      ],
+      "id": "187cd31b-3bec-4492-9c5b-443d15303c8d"
+    },
+    {
+      "name": "Prepare reply brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2950,
+        250
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const num = v => { const s = String(v == null ? '' : v).trim(); if (/^\\d{1,3}(\\.\\d{3})+$/.test(s)) return Number(s.replace(/\\./g, '')); return Number(s.replace(/,/g, '')) || 0; };\nconst d = $('Analyse demand').first().json;\nconst l = $('Get listing details').first().json || {};\nconst high = d.demand_level === 'High';\nconst urgentViewing = d.intent === 'viewing' && d.urgency === 'high';\nconst budget = Number(d.budget) || 0;\nconst price = num(l.price);\nconst affordable = budget > 0 && price > 0 && price <= budget;\nconst priority = (high || urgentViewing || (affordable && d.urgency !== 'low')) ? 'Priority' : 'Standard';\nconst offers_text = l.title ? l.title + ', ' + l.district + ', ' + (l.type === 'rent' ? 'rent ' : 'price ') + l.price + ', ' + l.bedrooms + ' bed, ' + l.size_m2 + ' m2, available from ' + l.available_from : 'Listing details not found';\nconst extra_note = high ? 'This listing has had ' + d.enquiry_count + ' enquiries (' + d.portals_text + '). Suggest offering an open viewing.' : '';\nreturn [{ json: { name: d.name, email: d.email, message: d.message, created_at: d.created_at, channel: 'Listing enquiry', source: d.source, listing_ref: d.listing_ref, intent: d.intent, budget: d.budget || '', district: l.district || d.district || '', bedrooms: l.bedrooms || d.bedrooms || '', urgency: d.urgency, priority, hot_lead: priority === 'Priority', offers_text, top_offers: l.title || '', extra_note, slots_text: 'Tomorrow at 10:00; The day after tomorrow at 14:00' } }];"
+      },
+      "id": "3fceb31c-2cb0-4b60-9860-34cb7669667a"
+    },
+    {
+      "name": "Label: Prepare reply brief",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Prepare reply brief**\nBuilds the brief for the reply: priority, next action (for example, offer an open viewing for a high-demand listing) and the listing facts.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        2870,
+        444
+      ],
+      "id": "c26acc28-0f83-4615-bfe9-8e6e538a5d33"
+    },
+    {
+      "name": "Route by intent",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1450,
+        900
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "outputKey": "buy",
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "buy"
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "rent",
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "rent"
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "viewing",
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "viewing"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Other"
+        }
+      },
+      "id": "83ec8851-afa2-45b4-83c5-9cb07a80c1af"
+    },
+    {
+      "name": "Label: Route by intent",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Route by intent**\nSends each general enquiry down the right path depending on the intent: buy, rent or viewing.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        1370,
+        1126
+      ],
+      "id": "7977f408-d4bc-40d4-bd5f-093bf86771be"
+    },
+    {
+      "name": "Get listings",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1700,
+        900
+      ],
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Listings"
+        },
+        "options": {}
+      },
+      "id": "4b2886c8-2074-4f5b-a0c9-09c8de8fabf9",
+      "alwaysOutputData": true
+    },
+    {
+      "name": "Label: Get listings",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Get listings**\nLoads the property listings from a spreadsheet.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        1620,
+        1126
+      ],
+      "id": "97fc15d8-bcad-48fc-8b53-39957e5160c5"
+    },
+    {
+      "name": "Match and score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1950,
+        900
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const num = v => { const s = String(v == null ? '' : v).trim(); if (/^\\d{1,3}(\\.\\d{3})+$/.test(s)) return Number(s.replace(/\\./g, '')); return Number(s.replace(/,/g, '')) || 0; };\nconst enq = $('Understand request').first().json.output || {};\nconst p = $('Normalise enquiry').first().json;\nconst want = enq.intent === 'rent' ? 'rent' : (enq.intent === 'buy' ? 'sale' : null);\nconst budget = Number(enq.budget) || 0;\nconst scored = $input.all().map(i => i.json).filter(l => l && l.id).filter(l => !want || l.type === want).map(l => {\n  let s = 0; const price = num(l.price);\n  if (budget > 0) { s += price <= budget ? 40 : (price <= budget * 1.1 ? 20 : 0); } else { s += 20; }\n  if (enq.district && String(l.district).toLowerCase() === String(enq.district).toLowerCase()) s += 30;\n  if (enq.bedrooms > 0) { s += Number(l.bedrooms) === Number(enq.bedrooms) ? 30 : (Math.abs(Number(l.bedrooms) - Number(enq.bedrooms)) === 1 ? 15 : 0); } else { s += 15; }\n  return { ...l, score: s };\n}).sort((a, b) => b.score - a.score).slice(0, 3);\nconst affordable = budget > 0 && scored.some(o => num(o.price) <= budget);\nconst hot = affordable && enq.urgency !== 'low';\nconst offers_text = scored.map((o, n) => (n + 1) + '. ' + o.title + ', ' + o.district + ', ' + o.bedrooms + ' bed, ' + o.size_m2 + ' m2, price ' + o.price + ', available from ' + o.available_from).join('\\n');\nreturn [{ json: { name: p.name, email: p.email, message: p.message, created_at: p.created_at, channel: 'General enquiry', source: 'Agency inbox', listing_ref: '', intent: enq.intent, budget: budget || '', district: enq.district || '', bedrooms: enq.bedrooms || '', urgency: enq.urgency, priority: hot ? 'Priority' : 'Standard', hot_lead: hot, offers_text, top_offers: scored.map(o => o.id).join(', '), extra_note: '', slots_text: 'Tomorrow at 10:00; Tomorrow at 14:00; The day after tomorrow at 11:00' } }];"
+      },
+      "id": "84e35177-31e6-4418-b8a9-a6f53c9e2f23"
+    },
+    {
+      "name": "Label: Match and score",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Match and score**\nScores every listing against the budget, district and bedrooms and keeps the best 3, with 3 sample viewing slots.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        1870,
+        1126
+      ],
+      "id": "69f18445-bf5c-4317-9497-b4d3f46e124a"
+    },
+    {
+      "name": "Section: C. Reply and log (shared)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## 3. Reply and log (shared)",
+        "width": 1720,
+        "height": 820,
+        "color": 6
+      },
+      "position": [
+        3280,
+        330
+      ],
+      "id": "cf501a18-65af-452b-8303-4b1ff0d272d9"
+    },
+    {
+      "name": "Lead brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3500,
+        575
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return $input.all();"
+      },
+      "id": "6af967fb-1df8-4038-aa29-bf74e72dbc9e"
+    },
+    {
+      "name": "Label: Lead brief",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Lead brief**\nBoth paths meet here: one common lead brief for the reply and the CRM.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        3452,
+        737
+      ],
+      "id": "d7a2d47d-75c6-4daa-9bfd-4cbf1d344959"
+    },
+    {
+      "name": "AI model (reply)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        3750,
+        875
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.4
+        }
+      },
+      "id": "2d16aa6d-e552-46e8-9235-6e7cb45adc10"
+    },
+    {
+      "name": "Draft reply",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        3750,
+        575
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a short, friendly email reply in English to {{ $json.name }}. Use ONLY the facts below, never invent prices or details. Sign as \"The agency team\". No subject line.\n\nChannel: {{ $json.channel }}\nTheir message: {{ $json.message }}\nClient wants: {{ $json.intent }}, budget {{ $json.budget }}, district {{ $json.district }}, bedrooms {{ $json.bedrooms }}.\n\nProperties:\n{{ $json.offers_text }}\n\nNote for the agent: {{ $json.extra_note }}\n\nViewing slots: {{ $json.slots_text }}",
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessagePromptTemplate",
+              "message": "You write concise emails for a real estate agency. Never invent facts that are not in the data you are given."
+            }
+          ]
+        }
+      },
+      "id": "51bde3f1-8c59-4982-a9e3-a4f5b8b205d4"
+    },
+    {
+      "name": "Label: Draft reply",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Draft reply**\nWrites a personalised reply. For a specific listing it uses that listing's facts and the demand level, for a general enquiry it uses the three best matches.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        3747,
+        375
+      ],
+      "id": "f0eecaac-db17-44a8-a094-693e15ecb6e1"
+    },
+    {
+      "name": "Save draft for agent",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        4000,
+        575
+      ],
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "draft",
+        "operation": "create",
+        "subject": "=Your property enquiry, {{ $('Lead brief').first().json.name }}",
+        "emailType": "text",
+        "message": "={{ $json.text }}",
+        "options": {
+          "sendTo": "={{ $('Lead brief').first().json.email }}"
+        }
+      },
+      "id": "818fe502-5657-4fa1-a62a-a3d930342eb0"
+    },
+    {
+      "name": "Label: Save draft for agent",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Save draft for agent**\nSaves the reply as a Gmail draft for a person to check and send. Nothing is sent automatically.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        3920,
+        769
+      ],
+      "id": "63d015e0-0dd5-4bae-bf00-bf55e25f6fa4"
+    },
+    {
+      "name": "Log to CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4250,
+        575
+      ],
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads_CRM"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "value": {
+            "created_at": "={{ $('Lead brief').first().json.created_at }}",
+            "name": "={{ $('Lead brief').first().json.name }}",
+            "email": "={{ $('Lead brief').first().json.email }}",
+            "intent": "={{ $('Lead brief').first().json.intent }}",
+            "budget": "={{ $('Lead brief').first().json.budget }}",
+            "district": "={{ $('Lead brief').first().json.district }}",
+            "bedrooms": "={{ $('Lead brief').first().json.bedrooms }}",
+            "urgency": "={{ $('Lead brief').first().json.urgency }}",
+            "hot_lead": "={{ $('Lead brief').first().json.hot_lead }}",
+            "top_offers": "={{ $('Lead brief').first().json.top_offers }}",
+            "status": "Draft ready",
+            "channel": "={{ $('Lead brief').first().json.channel }}",
+            "source": "={{ $('Lead brief').first().json.source }}",
+            "listing_ref": "={{ $('Lead brief').first().json.listing_ref }}",
+            "priority": "={{ $('Lead brief').first().json.priority }}"
+          },
+          "schema": [
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "intent",
+              "displayName": "intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "district",
+              "displayName": "district",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "bedrooms",
+              "displayName": "bedrooms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "urgency",
+              "displayName": "urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hot_lead",
+              "displayName": "hot_lead",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "top_offers",
+              "displayName": "top_offers",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "listing_ref",
+              "displayName": "listing_ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b6b22ac2-b4bc-45b4-9eb2-af4f9a869ca5"
+    },
+    {
+      "name": "Label: Log to CRM",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Log to CRM**\nAdds the lead with its channel, source portal, listing, priority and reply status as a new row.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        4170,
+        769
+      ],
+      "id": "c88ea5bd-8c25-4c96-b857-cfb50a60d665"
+    },
+    {
+      "name": "Hot lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4500,
+        575
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Lead brief').first().json.hot_lead }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "28e1fa57-f51f-48a0-a835-5f32bb89d8ec"
+    },
+    {
+      "name": "Label: Hot lead?",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Hot lead?**\nChecks if the lead is urgent, high-priority or has a high budget.\nCold Leads are labeled as Low Quality so agents can handle them later.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        4420,
+        769
+      ],
+      "id": "b2e1337a-28b5-4c5d-8a1b-b95cce3d9d21"
+    },
+    {
+      "name": "Alert agent",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        4750,
+        559
+      ],
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "draft",
+        "operation": "create",
+        "subject": "=HOT LEAD: {{ $('Lead brief').first().json.name }}",
+        "emailType": "text",
+        "message": "=Hot lead.\nChannel: {{ $('Lead brief').first().json.channel }}\nSource: {{ $('Lead brief').first().json.source }}\nListing: {{ $('Lead brief').first().json.listing_ref }}\nIntent: {{ $('Lead brief').first().json.intent }}\nBudget: {{ $('Lead brief').first().json.budget }}\nPriority: {{ $('Lead brief').first().json.priority }}\nA reply draft is ready in Gmail.",
+        "options": {
+          "sendTo": "agent@example.com"
+        }
+      },
+      "id": "fe9d66c2-5d2b-42c1-90c2-e8c6f64681f9"
+    },
+    {
+      "name": "Label: Alert agent",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "**Alert agent**\nPrepares a short HOT LEAD summary for the agent.",
+        "width": 230,
+        "height": 170,
+        "color": 7
+      },
+      "position": [
+        4670,
+        359
+      ],
+      "id": "e64adfdd-6afe-4c3d-b119-def54d09fe41"
+    }
+  ],
+  "connections": {
+    "Listing enquiry (portal lead)": {
+      "main": [
+        [
+          {
+            "node": "Normalise enquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "General enquiry (agency inbox)": {
+      "main": [
+        [
+          {
+            "node": "Normalise enquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise enquiry": {
+      "main": [
+        [
+          {
+            "node": "Understand request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI model (understand)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Understand request",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Understand request": {
+      "main": [
+        [
+          {
+            "node": "Specific listing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Specific listing?": {
+      "main": [
+        [
+          {
+            "node": "Detect source portal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Route by intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Detect source portal": {
+      "main": [
+        [
+          {
+            "node": "Log source to sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log source to sheet": {
+      "main": [
+        [
+          {
+            "node": "Count enquiries for listing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count enquiries for listing": {
+      "main": [
+        [
+          {
+            "node": "Analyse demand",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyse demand": {
+      "main": [
+        [
+          {
+            "node": "Get listing details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get listing details": {
+      "main": [
+        [
+          {
+            "node": "Sort by priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort by priority": {
+      "main": [
+        [
+          {
+            "node": "Prepare reply brief",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare reply brief",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare reply brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by intent": {
+      "main": [
+        [
+          {
+            "node": "Get listings",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get listings",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get listings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get listings": {
+      "main": [
+        [
+          {
+            "node": "Match and score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare reply brief": {
+      "main": [
+        [
+          {
+            "node": "Lead brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Match and score": {
+      "main": [
+        [
+          {
+            "node": "Lead brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead brief": {
+      "main": [
+        [
+          {
+            "node": "Draft reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI model (reply)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Draft reply",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft reply": {
+      "main": [
+        [
+          {
+            "node": "Save draft for agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save draft for agent": {
+      "main": [
+        [
+          {
+            "node": "Log to CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log to CRM": {
+      "main": [
+        [
+          {
+            "node": "Hot lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot lead?": {
+      "main": [
+        [
+          {
+            "node": "Alert agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

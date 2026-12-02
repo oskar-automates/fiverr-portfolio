@@ -10,10 +10,13 @@ Each demo is one exported workflow (`workflow.json`) that can be imported into a
 | [ai-lead-qualifier](ai-lead-qualifier/) | Scores every new form lead 0-100 with AI (hot / warm / cold / spam), saves it to Google Sheets with the reason and a reply draft, and emails sales when a lead is hot. | 5 form leads → sheet `Leads`: 2 hot (88, 100), 1 warm, 1 cold, 1 spam, 2 alerts | Standard |
 | [ai-inbox-triage](ai-inbox-triage/) | Sorts every new email by category and priority, pulls out order or invoice number, amount and due date, logs it to Google Sheets and saves a reply draft in Gmail. | 6 unread emails → sheet `Inbox log`: 2 urgent complaints, 1 sales lead, 1 invoice, 1 spam, 1 newsletter, 3 reply drafts | Standard |
 | [invoice-pdf-to-sheets](invoice-pdf-to-sheets/) | Reads PDF invoices with AI into Google Sheets, then checks lines, totals, dates and duplicates with code and marks anything doubtful. | 8 PDF invoices from 5 suppliers → sheet `Invoices`: 5 OK, 3 to check (wrong total, duplicate, scan) | Standard |
+| [estate-agency-leads-automation](estate-agency-leads-automation/) | Takes portal and general property enquiries through one flow: AI reads the request, the source portal and demand per listing are worked out, a personal reply is saved as a Gmail draft, the lead is logged to Google Sheets and hot leads are flagged for the agent. | Built; test run results to be added | Standard |
 
 All results in the READMEs come from real test runs of these workflows on 30.11.2026 with `gpt-5-mini`.
 
 ## What every workflow has
+
+(The estate agency automation starts from two forms instead of a `Run Demo` button.)
 
 - **Two ways to start:** the real trigger (form or Gmail) and a `Run Demo` button with made-up data built in, so it can be tried in one click as soon as the AI model and the sheet are connected, without a real form, inbox or invoice.
 - **AI with a fixed answer format** (structured output), so the next steps always get the same fields.
