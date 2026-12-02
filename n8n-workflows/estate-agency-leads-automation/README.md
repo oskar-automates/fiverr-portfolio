@@ -29,7 +29,7 @@ General form ─┘                                                 │
 - **Specific listing?** decides the path: with a listing link it goes to 2A, without one to 2B.
 - **2A, listing enquiries.** The portal is read from the link, every enquiry is logged in `Enquiry_Log`, the enquiries for that listing are counted and the demand is rated: Low (1), Medium (2), High (3 or more). A high-demand listing or an urgent viewing request gets priority, and the reply suggests an open viewing.
 - **2B, general enquiries.** The enquiry is routed by intent and scored against the listings (budget, district, bedrooms). The best 3 go into the reply, with sample viewing slots.
-- **Rules in code, not in the AI:** demand level, priority, scoring and "hot lead" are decided by plain code. The AI only writes the reply and reads the message.
+- **Rules in code, not in the AI:** demand level, priority, scoring and "hot lead" are decided by plain code. A lead is hot when the budget covers a matching listing and the urgency is not low, when demand for a listing is High, or for an urgent viewing request. The AI only writes the reply and reads the message.
 - **A person stays in control:** the reply is a Gmail draft. The hot-lead alert is also only a draft.
 
 ## Setup
