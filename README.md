@@ -9,9 +9,9 @@ All demos use sample or public data only. No client data is stored in this repos
 
 ### 1. n8n workflows (`n8n-workflows/`)
 
-Three AI automations in n8n, each with the exported workflow JSON, a one-click demo with made-up data and a setup guide:
-an AI lead qualifier (form → score → Google Sheets → alert for hot leads), an AI inbox triage (Gmail → category, priority, fields → Google Sheets → reply drafts)
-and invoice PDFs to Google Sheets with total and duplicate checks. See [`n8n-workflows/README.md`](n8n-workflows/README.md).
+Four AI automations in n8n, each with the exported workflow JSON and a setup guide:
+an AI lead qualifier (form → score → Google Sheets → alert for hot leads), an AI inbox triage (Gmail → category, priority, fields → Google Sheets → reply drafts),
+invoice PDFs to Google Sheets with total and duplicate checks, and an estate agency leads automation (portal and general enquiries → source, demand and matching → reply drafts → CRM sheet). See [`n8n-workflows/README.md`](n8n-workflows/README.md).
 
 ### 2. AI chatbot (`ai-chatbot/`)
 
@@ -32,4 +32,4 @@ Only publicly available data is scraped. See [`data-extraction/README.md`](data-
 
 ## Status
 
-All four folders have working demos: 3 n8n workflows, 3 chatbot demos, 3 Python scripts and 3 data extraction scripts.
+All four folders have working demos: 3 tested n8n workflows (a 4th, the estate agency automation, is built and waiting for its first test run), 3 chatbot demos, 3 Python scripts and 3 data extraction scripts.
